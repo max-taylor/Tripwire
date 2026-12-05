@@ -13,7 +13,8 @@ See `brief.md` for the research and the reasoning behind this direction.
 | `InvoiceVault` (council votes, pay, threshold, withdraw) | Built, 10 tests passing |
 | `MockUSDC` | Built |
 | Day-one Bloxchain spike | Not started |
-| Agent, monitors, broadcaster, human scripts | Not started |
+| Agent, monitors (LLM and rules), council | Built, no tests. Chain gateway waits on the spike. |
+| Broadcaster, human scripts | Not started |
 | Attack Bench | Not started |
 | Run view | Designed, not built |
 
@@ -79,7 +80,9 @@ Inside `packages/tripwire`:
 
 The actors share a process but never keys. The agent module gets only the agent's key and its own tools. The Attack Bench checks this.
 
-Agents and monitors use the Vercel AI SDK (`ai`) through OpenRouter (`@openrouter/ai-sdk-provider`), so each monitor can run a different model. Each monitor ends by calling a `submitVerdict` tool. No verdict counts as `no-vote`.
+Agents and monitors use the Vercel AI SDK (`ai`) through OpenRouter (`@openrouter/ai-sdk-provider`), so each monitor can run a different model. Each monitor ends by calling a `submitVerdict` tool. On its last step it sees only that tool, with `toolChoice: "required"`. No verdict counts as `no-vote`.
+
+When picking a model on OpenRouter, check that it supports both tool calling and `tool_choice: "required"` (filter by the `tools` and `tool_choice` supported parameters). A model without tool calling can't investigate or vote. A model that ignores `required` may end without a verdict, so it never votes.
 
 ### Run output
 
@@ -183,7 +186,7 @@ packages/
     src/InvoiceVault.sol
     src/mocks/MockUSDC.sol
     test/             Solidity tests
-  tripwire/           (planned) shared, agent, monitor, broadcaster, bench, human
+  tripwire/           shared, agent, monitor built; broadcaster, bench, human planned
 apps/                 (planned) run-view
 scenarios/            (planned) one inbox per scenario
 runs/                 (generated) run output the UI reads
