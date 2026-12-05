@@ -166,7 +166,7 @@ importers:
 
   .: {}
 
-  contracts:
+  packages/contracts:
     dependencies:
       '@bloxchain/contracts':
         specifier: 2.0.0

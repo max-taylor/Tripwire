@@ -1,6 +1,6 @@
 node_modules/
 .env
-contracts/artifacts/
-contracts/cache/
-contracts/types/
-contracts/ignition/deployments/chain-31337/
+packages/contracts/artifacts/
+packages/contracts/cache/
+packages/contracts/types/
+packages/contracts/ignition/deployments/chain-31337/
