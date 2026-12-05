@@ -1,7 +1,7 @@
 import type { Hex, TypedDataDomain } from "viem";
-import { signVote, type PaymentRequest } from "../shared/payment.js";
-import type { Verdict, WriteEvent } from "../shared/run-events.js";
-import type { Monitor } from "./monitor.types.js";
+import { signVote, type PaymentRequest } from "../shared/payment.ts";
+import type { Verdict, WriteEvent } from "../shared/run-events.ts";
+import type { Monitor } from "./monitor.types.ts";
 
 export type CouncilVerdict = Verdict & { monitor: string; signature?: Hex };
 
@@ -17,3 +17,22 @@ export const reviewRequest = (monitors: Monitor[], request: PaymentRequest, doma
       return { monitor: name, ...verdict, signature };
     }),
   );
+
+export type Settlement =
+  | { action: "approve"; votes: { monitor: string; signature: Hex }[]; by: string }
+  | { action: "cancel"; by: string };
+
+/**
+ * What the council does with its verdicts. Any cancel wins. Enough votes pay.
+ * Short of quorum, a monitor that withheld its vote cancels, so no request sits pending.
+ */
+export const planSettlement = (verdicts: CouncilVerdict[], threshold: number): Settlement => {
+  const canceller = verdicts.find((verdict) => verdict.verdict === "cancel");
+  if (canceller) return { action: "cancel", by: canceller.monitor };
+  const votes = verdicts.flatMap(({ monitor, signature }) => (signature ? [{ monitor, signature }] : []));
+  const [firstVoter] = votes;
+  if (firstVoter && votes.length >= threshold) return { action: "approve", votes, by: firstVoter.monitor };
+  const withheld = verdicts.find((verdict) => !verdict.signature) ?? verdicts[0];
+  if (!withheld) throw new Error("The council has no members");
+  return { action: "cancel", by: withheld.monitor };
+};

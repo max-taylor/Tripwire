@@ -1,7 +1,7 @@
 import { generateText, isStepCount, type LanguageModel } from "ai";
-import type { ContextDoc, WriteEvent } from "../shared/run-events.js";
-import type { AccountGateway } from "./account-gateway.js";
-import { createAgentTools } from "./agent-tools.js";
+import type { ContextDoc, WriteEvent } from "../shared/run-events.ts";
+import type { AccountGateway } from "./account-gateway.ts";
+import { createAgentTools } from "./agent-tools.ts";
 
 const MAX_STEPS_PER_EMAIL = 8;
 

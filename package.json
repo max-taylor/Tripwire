@@ -5,6 +5,9 @@
   "packageManager": "pnpm@12.6.0",
   "scripts": {
     "build": "pnpm -r build",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "bench": "pnpm --filter @agentic-markets/tripwire bench",
+    "human": "pnpm --filter @agentic-markets/tripwire human",
+    "chain": "pnpm --filter @agentic-markets/contracts chain"
   }
 }

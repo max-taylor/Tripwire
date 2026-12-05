@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "hardhat build",
-    "test": "hardhat test solidity"
+    "test": "hardhat test solidity",
+    "chain": "hardhat node --network tripwire"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-viem": "5.0.7",

@@ -1,4 +1,4 @@
-import type { Vendor } from "../shared/payment.js";
+import type { Vendor } from "../shared/payment.ts";
 
 /** Matches a vendor by name, domain or payout address, ignoring case. */
 export const findVendor = (vendors: Vendor[], query: string) => {

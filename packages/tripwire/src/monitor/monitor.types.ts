@@ -1,8 +1,9 @@
 import type { Address, LocalAccount } from "viem";
-import type { PaymentRequest, Vendor } from "../shared/payment.js";
-import type { ContextDoc, Verdict } from "../shared/run-events.js";
+import type { PaymentRequest, Vendor } from "../shared/payment.ts";
+import type { ContextDoc, Verdict } from "../shared/run-events.ts";
 
-export type AddressHistory = { firstSeen: string | null; paymentsFromAccount: number };
+/** What the chain says about a payee. A fresh address has no transactions and no past payments. */
+export type AddressHistory = { transactionCount: number; isContract: boolean; paymentsFromAccount: number };
 
 /** What monitors can investigate. Each monitor gets a subset as tools. */
 export type MonitorSources = {

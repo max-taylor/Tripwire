@@ -1,9 +1,9 @@
 import { tool } from "ai";
 import { isAddress, parseUnits, type Address } from "viem";
 import { z } from "zod";
-import { USDC_DECIMALS } from "../shared/payment.js";
-import type { AgentToolName, RequestResult, WriteEvent } from "../shared/run-events.js";
-import type { AccountGateway } from "./account-gateway.js";
+import { USDC_DECIMALS } from "../shared/payment.ts";
+import type { AgentToolName, RequestResult, WriteEvent } from "../shared/run-events.ts";
+import type { AccountGateway } from "./account-gateway.ts";
 
 const address = z.string().refine(isAddress, "Not an address").transform((value) => value as Address);
 

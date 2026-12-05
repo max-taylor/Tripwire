@@ -3,9 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "bench": "node --env-file-if-exists=../../.env src/bench/bench.cli.ts",
+    "human": "node --env-file-if-exists=../../.env src/human/human.cli.ts"
   },
   "dependencies": {
+    "@agentic-markets/contracts": "workspace:*",
+    "@bloxchain/contracts": "2.0.0",
     "@openrouter/ai-sdk-provider": "3.1.0",
     "ai": "7.1.1",
     "viem": "2.58.8",

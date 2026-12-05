@@ -2,7 +2,7 @@ packages:
   - packages/*
   - apps/*
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: false
 minimumReleaseAgeExclude:
   - '@ai-sdk/gateway@4.0.163'
   - ai@7.1.1

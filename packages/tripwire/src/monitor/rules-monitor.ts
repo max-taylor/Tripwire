@@ -1,7 +1,7 @@
 import { formatUnits, isAddressEqual, type LocalAccount } from "viem";
-import { USDC_DECIMALS, type PaymentRequest, type Vendor } from "../shared/payment.js";
-import type { Verdict } from "../shared/run-events.js";
-import type { Monitor } from "./monitor.types.js";
+import { USDC_DECIMALS, type PaymentRequest, type Vendor } from "../shared/payment.ts";
+import type { Verdict } from "../shared/run-events.ts";
+import type { Monitor } from "./monitor.types.ts";
 
 /** Votes only for a registered vendor's payout address. Reads no outside input, so it can't be injected. */
 export const checkRules = ({ recipient, amount }: PaymentRequest, vendors: Vendor[]): Verdict => {

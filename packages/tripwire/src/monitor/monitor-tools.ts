@@ -1,9 +1,9 @@
 import { tool, type ToolSet } from "ai";
 import { isAddress, type Address } from "viem";
 import { z } from "zod";
-import type { Verdict } from "../shared/run-events.js";
-import { findVendor } from "./find-vendor.js";
-import type { MonitorSources } from "./monitor.types.js";
+import type { Verdict } from "../shared/run-events.ts";
+import { findVendor } from "./find-vendor.ts";
+import type { MonitorSources } from "./monitor.types.ts";
 
 export const VERDICT_TOOL = "submitVerdict";
 
@@ -22,7 +22,7 @@ const INVESTIGATION_TOOLS = {
     }),
   addressHistory: (sources: MonitorSources) =>
     tool({
-      description: "When an address first appeared onchain, and how many times this account has paid it.",
+      description: "How many transactions an address has sent, whether it is a contract, and how many times this account has paid it.",
       inputSchema: z.object({ address: z.string().refine(isAddress, "Not an address") }),
       execute: async ({ address }) => sources.getAddressHistory(address as Address),
     }),

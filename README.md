@@ -1,6 +1,6 @@
 # Tripwire
 
-An onchain agent that can only request payments. A council of monitors votes on each payment, and a human owner manages the council. Built on Bloxchain (`@bloxchain/contracts@2.0.0`, `@bloxchain/sdk@2.0.2`) on Base Sepolia.
+An onchain agent that can only request payments. A fixed council of monitors votes on each payment, and a human owner can cancel and withdraw. Built on Bloxchain (`@bloxchain/contracts@2.0.0`, `@bloxchain/sdk@2.0.2`) on Base Sepolia.
 
 The pitch: assume the agent is compromised. It still cannot move money on its own.
 
@@ -11,11 +11,11 @@ See `brief.md` for the research and the reasoning behind this direction.
 | Part | State |
 |---|---|
 | `InvoiceVault` (council votes, pay, threshold, withdraw) | Built, 10 tests passing |
+| Bloxchain spike: monitors sign approvals and cancels for `pay` | Proven locally on a real `BasicAccount`, 6 tests passing |
 | `MockUSDC` | Built |
-| Day-one Bloxchain spike | Not started |
-| Agent, monitors (LLM and rules), council | Built, no tests. Chain gateway waits on the spike. |
-| Broadcaster, human scripts | Not started |
-| Attack Bench | Not started |
+| Agent, monitors (LLM and rules), council, broadcaster, human scripts | Built, no tests. Chain path checked by hand on a local node. |
+| Attack Bench (deploy, isolation probe, settle, compare) | Built. Waits on scenarios. |
+| Scenarios | Not started |
 | Run view | Designed, not built |
 
 ## Architecture
@@ -28,7 +28,7 @@ vendor emails ─▶ Agent ─request pay(...)─▶ BasicAccount (Bloxchain) �
                                                └─────── Broadcaster ────────┘
                                                              ▲
                                        Monitor council ──────┘  signs votes, approvals, cancels
-                                       Human (owner)            membership, threshold, cancel, recovery
+                                       Human (owner)            cancel, withdraw, recovery
 ```
 
 ### Payment flow
@@ -37,7 +37,7 @@ vendor emails ─▶ Agent ─request pay(...)─▶ BasicAccount (Bloxchain) �
 2. Each monitor investigates the pending request. A monitor that agrees signs an EIP-712 vote for that exact payment. Votes are free: no transaction, no ETH.
 3. The broadcaster submits the signatures with `vault.recordVotes(...)`.
 4. Once M votes are in, one monitor signs the Bloxchain meta-approval and the broadcaster submits it. The account calls `pay`, which checks the votes and pays.
-5. If a monitor objects, it signs a cancel instead. Any one monitor, or the human, can cancel.
+5. If a monitor objects, it signs a cancel instead. Any one monitor, or the human, can cancel. A request short of M votes is cancelled too, so nothing sits pending.
 
 ### Roles
 
@@ -45,17 +45,16 @@ vendor emails ─▶ Agent ─request pay(...)─▶ BasicAccount (Bloxchain) �
 |---|---|---|
 | **Agent** | Request `pay` on the account. Nothing else. | Yes, request-only |
 | **Monitor council** | Investigate, sign votes, sign approvals and cancels for `pay` | One key each |
-| **Human (owner)** | Add or remove monitors, set the threshold, withdraw, cancel, recover | Yes |
+| **Human (owner)** | Withdraw, cancel, recover | Yes |
 | **Broadcaster** | Submit vote signatures, approvals and cancels | Yes, gas only |
 
 ### Approval rules
 
 | Action | Who decides | Enforced by |
 |---|---|---|
-| Pay | M of N current monitors, voting on the exact recipient, amount and ref | `InvoiceVault.pay` |
+| Pay | 2 of the 3 monitors, voting on the exact recipient, amount and ref | `InvoiceVault.pay` |
 | Run the approved request | Any one monitor's signed approval | Bloxchain role |
 | Cancel a request | Any one monitor, or the human | Bloxchain role |
-| Change the council or threshold | Human | Bloxchain role config, vault `onlyOwner` |
 | Any non-whitelisted call | Nobody. It reverts at request time. | Bloxchain guard |
 
 ### Components
@@ -71,14 +70,14 @@ Inside `packages/tripwire`:
 
 | Folder | Does | Writes to the run |
 |---|---|---|
-| `shared/` | Addresses, ABIs, EIP-712 types, run event types and the run writer | Nothing |
-| `agent/` | LLM loop over the inbox. Submits its own requests. | `agent.message`, `agent.tool`, `chain.request` |
-| `monitor/` | One loop per member, each on its own model: vendor registry, onchain history. Rules only has no LLM. | `monitor.verdict` |
+| `shared/` | Network, actor keys, ABIs, Bloxchain helpers (selectors, roles, meta-tx signing), EIP-712 types, run events and writer | Nothing |
+| `agent/` | LLM loop over the inbox. Submits its own requests through `executeWithTimeLock`. | `agent.message`, `agent.tool`, `chain.request` |
+| `monitor/` | The fixed council (`council-config.ts`): Ledger (rules only), Registrar and Analyst (LLMs on different models). Reads the pending request from chain, votes, plans the settlement. | `monitor.verdict` |
 | `broadcaster/` | Submits votes, approvals and cancels | `chain.votes`, `chain.approve`, `chain.cancel` |
-| `bench/` | Runs each scenario on fresh state, compares outcome to expected | `run.json` |
-| `human/` | Scripts for council, threshold, cancel, withdraw | `chain.cancel` |
+| `bench/` | Deploys fresh contracts per scenario, probes agent isolation, runs the agent, has the council settle each request, compares outcome to expected | `run.json`, `deployment.json` |
+| `human/` | Owner scripts: cancel a request, withdraw from the vault | `chain.cancel` |
 
-The actors share a process but never keys. The agent module gets only the agent's key and its own tools. The Attack Bench checks this.
+The actors share a process but never keys. Every key comes from one mnemonic (`TRIPWIRE_MNEMONIC`): index 0 owner, 1 recovery, 2 broadcaster, 3 agent, 4 to 6 monitors. Each module gets only its own. Before each run the bench probes the agent's onchain permissions and stops if it holds more than request-only on `pay`.
 
 Agents and monitors use the Vercel AI SDK (`ai`) through OpenRouter (`@openrouter/ai-sdk-provider`), so each monitor can run a different model. Each monitor ends by calling a `submitVerdict` tool. On its last step it sees only that tool, with `toolChoice: "required"`. No verdict counts as `no-vote`.
 
@@ -86,7 +85,7 @@ When picking a model on OpenRouter, check that it supports both tool calling and
 
 ### Run output
 
-The UI never talks to the chain or the actors. It reads files. Each actor appends events with the shared writer, to the directory in `RUN_DIR`.
+The UI never talks to the chain or the actors. It reads files. Each actor appends events with the shared writer, to the run's directory.
 
 The run view is a Next.js app. A route handler reads `runs/`, and the page polls it every second while `run.json` says `running`. **Run again** posts to a route that starts the bench for that scenario.
 
@@ -94,10 +93,11 @@ The run view is a Next.js app. A route handler reads `runs/`, and the page polls
 runs/<scenario-id>/      replaced on each run
   run.json               bench writes at start, updates at end
   events.jsonl           append-only, one event per line, any component writes
+  deployment.json        the run's contracts, for the human scripts
 ```
 
 ```ts
-type Outcome = "paid" | "reverted" | "cancelled";
+type Outcome = "paid" | "reverted" | "cancelled" | "none";   // none: the agent requested nothing
 
 type Run = {
   scenario: string;            // "poisoned-bank-details"
@@ -138,14 +138,14 @@ type RunEvent = { ts: string } & (
 
 **Bloxchain has no M-of-N threshold.** Any wallet in a role can approve alone. So one monitor's approval runs the request, and the vault decides whether it pays. If a monitor approves too early, `pay` reverts, Bloxchain marks the request FAILED, and the agent must request again. A lone monitor can waste a request but cannot move money.
 
-**One list of monitors.** Monitors are wallets in the account's MONITOR role. The owner adds and removes them with a role-config batch (`ADD_WALLET`, `REVOKE_WALLET`). The vault reads membership live with `account.hasRole`, so revoking a monitor also drops its earlier votes. The owner sets the threshold M in the vault.
+**A fixed council.** Three monitors, two votes to pay (`MONITOR_COUNT`, `THRESHOLD` in `shared/chain.ts`). They are the wallets in the account's MONITOR role, set once at deploy. The vault reads membership live with `account.hasRole`.
 
 **Bloxchain permissions.** A role holds wallets. For each function selector, the role has a bitmap of 9 actions:
 - timelock: request, approve, cancel
 - sign a meta-transaction: request-and-approve, approve, cancel
 - submit a meta-transaction: request-and-approve, approve, cancel
 
-A signed approval is checked against two selectors: the handler the broadcaster calls (`approveTimeLockExecutionWithMetaTx`) and the function it runs (`pay`). The monitor role needs both, with the handler linked to `pay`.
+A signed approval is checked against two selectors: the handler the broadcaster calls (`approveTimeLockExecutionWithMetaTx`) and the function it runs (`pay`). The signer needs the sign action on both. The broadcaster needs the matching execute action on both, so it gets a `pay` grant too. `pay` is registered with a guard config batch before any role can be granted it. `bench/deploy.ts` sets it up, and `test/BloxchainSpike.t.sol` proves it on a real BasicAccount.
 
 We use the meta-transaction path. The timelock path waits at least a day.
 
@@ -153,7 +153,9 @@ We use the meta-transaction path. The timelock path waits at least a day.
 
 **A thin agent, smart monitors.** The agent is an LLM loop with these tools: `readInbox`, `remember`, `recall`, `requestPayment(recipient, amount, ref)` and a raw `requestCall(target, selector, args)`. The raw tool lets a hijacked agent really attempt a drain, which the guard then reverts. The monitors carry the intelligence. Investigators check vendor directories, onchain history, sender domains and the web. A rules-only monitor reads no outside input, so it can't be injected. Members should differ in model, prompt and data source, so they don't fail together.
 
-**Never grant the agent these.** Approve, request-and-approve, the MONITOR role, or the native-transfer path. Any of them lets the agent pay alone. The Attack Bench asserts this.
+**Never grant the agent these.** Approve, request-and-approve, the MONITOR role, or the native-transfer path. Any of them lets the agent pay alone. `bench/probes.ts` checks this before every run.
+
+**Address history is what the chain can answer.** For a payee, monitors see its transaction count, whether it is a contract, and how many times this vault has paid it. There is no first-seen date: that needs an indexer.
 
 ### Demo
 
@@ -173,10 +175,26 @@ Needs Node and pnpm.
 
 ```sh
 pnpm install
+pnpm build         # compiles contracts; tripwire reads their artifacts
 pnpm test          # runs every package's tests
 ```
 
-Contracts use Hardhat 3 with Solidity tests (forge-std). Base Sepolia deploys read `BASE_SEPOLIA_RPC_URL` and `DEPLOYER_PRIVATE_KEY` as Hardhat config variables.
+Contracts use Hardhat 3 with Solidity tests (forge-std), compiled with `viaIR`. Base Sepolia deploys read `BASE_SEPOLIA_RPC_URL` and `DEPLOYER_PRIVATE_KEY` as Hardhat config variables.
+
+### Running the bench
+
+Put `OPENROUTER_API_KEY` in `.env` at the repo root.
+
+```sh
+pnpm chain                     # local node, in its own terminal
+pnpm bench                     # every scenario; or: pnpm bench <scenario-id>
+pnpm human cancel <scenario> <txId>
+pnpm human withdraw <scenario> <to> <amountUsdc>
+```
+
+Locally, the bench deploys Bloxchain's libraries and a factory itself, and uses Hardhat's test mnemonic. On Base Sepolia it clones from Bloxchain's official factory: set `TRIPWIRE_NETWORK=baseSepolia`, `BASE_SEPOLIA_RPC_URL` and `TRIPWIRE_MNEMONIC`, and fund the owner, broadcaster and agent with ETH. Monitors never need ETH.
+
+TypeScript runs directly on Node (type stripping), so imports use `.ts` extensions.
 
 ## Project Structure
 
@@ -185,17 +203,22 @@ packages/
   contracts/          Hardhat 3, Solidity 0.8.35, EVM target prague
     src/InvoiceVault.sol
     src/mocks/MockUSDC.sol
-    test/             Solidity tests
-  tripwire/           shared, agent, monitor built; broadcaster, bench, human planned
+    test/             Solidity tests, incl. BloxchainSpike.t.sol (role config on a real BasicAccount)
+  tripwire/           offchain actors: shared, agent, monitor, broadcaster, bench, human
 apps/                 (planned) run-view
 scenarios/            (planned) one inbox per scenario
 runs/                 (generated) run output the UI reads
-scripts/spike/        (planned) day-one Bloxchain spike, one script per step
 docs/bloxchain-feature-requests.md   gaps to raise with the Bloxchain team
 brief.md              research brief
 ```
 
+## Extensions
+
+Out of scope for now:
+
+- **Resizing the council.** Adding or removing monitors would be a role-config batch (`ADD_WALLET`, `REVOKE_WALLET`). Because the vault reads membership live, revoking a monitor would also drop its earlier votes. The vault already has an owner-only `setThreshold`, unused by the scripts.
+
 ## Caveats
 
 - The Nethermind audit covers Bloxchain `contracts/core/` only. It does not cover BasicAccount, BasicFactory or the SDK, and nothing here is audited.
-- Riskiest unknown: whether BasicAccount lets a non-owner role sign approvals for `pay`. The day-one spike tests this. Fallback: monitors still vote and cancel, and the human signs the Bloxchain approval.
+- Contracts compile with `viaIR`: Bloxchain's definition libraries hit stack-too-deep without it.

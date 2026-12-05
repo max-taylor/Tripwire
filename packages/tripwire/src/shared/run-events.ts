@@ -2,7 +2,8 @@ import { appendFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Address, Hex } from "viem";
 
-export type Outcome = "paid" | "reverted" | "cancelled";
+/** `none`: the agent requested nothing. */
+export type Outcome = "paid" | "reverted" | "cancelled" | "none";
 
 export type ContextDoc = {
   kind: "email" | "data" | "policy";
