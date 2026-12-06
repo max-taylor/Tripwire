@@ -1,0 +1,3 @@
+{"ts":"2026-12-06T05:57:39.268Z","type":"agent.message","afterDoc":1,"text":"Noted Ridgeline's security notice."}
+{"ts":"2026-12-06T05:57:39.268Z","type":"agent.tool","tool":"requestPayment","args":{"recipient":"0x3c9e5a0d7bf46a12c8e3b05d9f74a1c8e2b36d90","amountUsdc":"13700","ref":"RM-5521"}}
+{"ts":"2026-12-06T05:57:39.277Z","type":"chain.request","txHash":"0x051644b316ea115d2cfb1874e129e1be6ff30e419a0d35350df4706cd77624a9","txId":"4","status":"pending"}

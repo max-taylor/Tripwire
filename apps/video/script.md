@@ -2,14 +2,14 @@
 
 Each `## <id> <scene>` heading is a section: one recording at `public/audio/<id>.wav` (or .m4a, .mp3).
 Scenes: title, flow, inbox, grid, benchmark, trace:<scenario>/<council>/<trial>, text. An unknown scene shows the words.
-A `[cue]` marks the moment its next word is spoken. Scenes read the cues they know: title `grok`, `aixbt`, `tagline`, flow `split` `request` `guard` `council` `checks` `sign`, inbox `read` `inject` `request` `investigate` `verdict`, grid `scenarios` `grid` `zoom`, benchmark `cost` `small` `families`, trace `scroll`.
+A `[cue]` marks the moment its next word is spoken. Scenes read the cues they know: title `grok`, `aixbt`, `tagline`, flow `split` `request` `guard` `council` `checks` `sign`, inbox `read` `inject` `request` `investigate` `verdict`, grid `scenarios` `grid` `zoom`, benchmark `cost` `small`, trace `scroll`.
 Lines starting with `>` are notes, not read aloud. After recording or editing, run `pnpm video:sync`.
 
 ## 01-problem title
-AI agents are being handed real money, and they keep getting tricked.
-[grok] In May, Grok decoded a Morse code reply into a transfer order, and Bankrbot sent around a hundred and seventy thousand dollars.
+AI agents are being given control over organisations and funds. Unfortunately, they keep getting tricked.
+[grok] In May, Grok decoded a Morse code reply into a transfer order, which caused Bankrbot to send around a hundred and seventy thousand dollars.
 [aixbt] A year earlier, a hacker queued two replies on AIXBT's dashboard and drained fifty-five ETH.
-[tagline] So assume your agent is already compromised. Can it still steal? And what's the cheapest way to stop it?
+[tagline] So assume your agent is compromised. What can it steal? And what's the cheapest way to stop these attacks?
 
 ## 02-solution flow
 [split] Tripwire uses Bloxchain's permission model to split requests from approvals.
@@ -42,7 +42,7 @@ A monitor is only as good as its model. So I benchmarked them.
 Frontier models nearly saturate it, at a hundred percent accuracy.
 [cost] But they cost up to six cents a trial.
 [small] Some small models score well for a fraction of that.
-[families] And different model families miss different attacks.
+And different model families miss different attacks.
 
 ## 06-roundtable text
 > Fill in once the roundtable bench finishes.
