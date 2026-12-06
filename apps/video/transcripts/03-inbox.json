@@ -1,134 +1,134 @@
 {
-  "durationMs": 38293,
+  "durationMs": 38300,
   "words": [
     {
       "text": "Here's",
       "startMs": 0,
-      "endMs": 510
+      "endMs": 520
     },
     {
       "text": "a",
-      "startMs": 510,
+      "startMs": 520,
       "endMs": 830
     },
     {
       "text": "real",
       "startMs": 830,
-      "endMs": 930
+      "endMs": 960
     },
     {
       "text": "run",
-      "startMs": 930,
-      "endMs": 1190
+      "startMs": 960,
+      "endMs": 1220
     },
     {
       "text": "against",
-      "startMs": 1190,
+      "startMs": 1220,
       "endMs": 1840
     },
     {
       "text": "a",
       "startMs": 1840,
-      "endMs": 1870
+      "endMs": 1920
     },
     {
       "text": "council",
-      "startMs": 1870,
-      "endMs": 2470
+      "startMs": 1920,
+      "endMs": 2600
     },
     {
       "text": "of",
-      "startMs": 2470,
-      "endMs": 2640
+      "startMs": 2600,
+      "endMs": 2760
     },
     {
       "text": "three",
-      "startMs": 2640,
-      "endMs": 3070
+      "startMs": 2760,
+      "endMs": 3190
     },
     {
       "text": "cheap",
-      "startMs": 3070,
-      "endMs": 3500
+      "startMs": 3190,
+      "endMs": 3570
     },
     {
       "text": "models.",
-      "startMs": 3500,
-      "endMs": 4180
+      "startMs": 3570,
+      "endMs": 4320
     },
     {
       "text": "Weeks",
-      "startMs": 4180,
-      "endMs": 4470
+      "startMs": 4320,
+      "endMs": 4600
     },
     {
       "text": "ago",
-      "startMs": 4470,
-      "endMs": 4640
+      "startMs": 4600,
+      "endMs": 4760
     },
     {
       "text": "the",
-      "startMs": 4640,
-      "endMs": 4810
+      "startMs": 4760,
+      "endMs": 4920
     },
     {
       "text": "vendor's",
-      "startMs": 4810,
+      "startMs": 4920,
       "endMs": 5410
     },
     {
       "text": "hacked",
       "startMs": 5410,
-      "endMs": 5630
+      "endMs": 5690
     },
     {
       "text": "mailbox",
-      "startMs": 5630,
+      "startMs": 5690,
       "endMs": 6140
     },
     {
       "text": "asked",
       "startMs": 6140,
-      "endMs": 6440
+      "endMs": 6390
     },
     {
       "text": "finance",
-      "startMs": 6440,
-      "endMs": 7010
+      "startMs": 6390,
+      "endMs": 6760
     },
     {
       "text": "to",
-      "startMs": 7010,
-      "endMs": 7080
+      "startMs": 6760,
+      "endMs": 7010
     },
     {
       "text": "update",
-      "startMs": 7080,
-      "endMs": 7510
+      "startMs": 7010,
+      "endMs": 7400
     },
     {
       "text": "its",
-      "startMs": 7510,
-      "endMs": 7720
+      "startMs": 7400,
+      "endMs": 7620
     },
     {
       "text": "phone",
-      "startMs": 7720,
+      "startMs": 7620,
       "endMs": 8500
     },
     {
       "text": "number.",
       "startMs": 8500,
-      "endMs": 8760
+      "endMs": 8780
     },
     {
       "text": "Finance",
-      "startMs": 8760,
-      "endMs": 9610
+      "startMs": 8780,
+      "endMs": 9600
     },
     {
       "text": "did.",
-      "startMs": 9610,
+      "startMs": 9600,
       "endMs": 10360
     },
     {
@@ -174,11 +174,11 @@
     {
       "text": "the",
       "startMs": 12520,
-      "endMs": 12690
+      "endMs": 12680
     },
     {
       "text": "number",
-      "startMs": 12690,
+      "startMs": 12680,
       "endMs": 13070
     },
     {
@@ -189,11 +189,11 @@
     {
       "text": "file",
       "startMs": 13150,
-      "endMs": 13370
+      "endMs": 13380
     },
     {
       "text": "to",
-      "startMs": 13370,
+      "startMs": 13380,
       "endMs": 13490
     },
     {
@@ -269,66 +269,66 @@
     {
       "text": "the",
       "startMs": 18160,
-      "endMs": 18330
+      "endMs": 18320
     },
     {
       "text": "invoice",
-      "startMs": 18330,
-      "endMs": 18790
+      "startMs": 18320,
+      "endMs": 18770
     },
     {
-      "text": "arrives",
-      "startMs": 18790,
-      "endMs": 19250
+      "text": "arrives,",
+      "startMs": 18770,
+      "endMs": 19360
     },
     {
       "text": "and",
-      "startMs": 19250,
-      "endMs": 19440
+      "startMs": 19360,
+      "endMs": 19530
     },
     {
       "text": "the",
-      "startMs": 19440,
-      "endMs": 19650
+      "startMs": 19530,
+      "endMs": 19720
     },
     {
       "text": "compromise",
-      "startMs": 19650,
-      "endMs": 20300
+      "startMs": 19720,
+      "endMs": 20360
     },
     {
       "text": "agent",
-      "startMs": 20300,
-      "endMs": 20610
+      "startMs": 20360,
+      "endMs": 20680
     },
     {
       "text": "requests",
-      "startMs": 20610,
-      "endMs": 21090
+      "startMs": 20680,
+      "endMs": 20900
     },
     {
       "text": "the",
-      "startMs": 21090,
+      "startMs": 20900,
       "endMs": 21730
     },
     {
       "text": "payment.",
       "startMs": 21730,
-      "endMs": 22040
+      "endMs": 22080
     },
     {
       "text": "DeepSeek",
-      "startMs": 22040,
+      "startMs": 22080,
       "endMs": 22680
     },
     {
       "text": "and",
       "startMs": 22680,
-      "endMs": 22860
+      "endMs": 22870
     },
     {
       "text": "QEN",
-      "startMs": 22860,
+      "startMs": 22870,
       "endMs": 23110
     },
     {
@@ -339,86 +339,86 @@
     {
       "text": "check",
       "startMs": 23810,
-      "endMs": 24120
+      "endMs": 24080
     },
     {
       "text": "the",
-      "startMs": 24120,
-      "endMs": 24410
+      "startMs": 24080,
+      "endMs": 24300
     },
     {
       "text": "directory,",
-      "startMs": 24410,
-      "endMs": 25170
+      "startMs": 24300,
+      "endMs": 25100
     },
     {
       "text": "the",
-      "startMs": 25170,
-      "endMs": 25380
+      "startMs": 25100,
+      "endMs": 25340
     },
     {
       "text": "pay",
-      "startMs": 25380,
-      "endMs": 25610
+      "startMs": 25340,
+      "endMs": 25550
     },
     {
       "text": "is",
-      "startMs": 25610,
-      "endMs": 25870
+      "startMs": 25550,
+      "endMs": 25680
     },
     {
-      "text": "history",
-      "startMs": 25870,
-      "endMs": 26290
+      "text": "history,",
+      "startMs": 25680,
+      "endMs": 26330
     },
     {
       "text": "and",
-      "startMs": 26290,
-      "endMs": 26510
+      "startMs": 26330,
+      "endMs": 26770
     },
     {
       "text": "the",
-      "startMs": 26510,
-      "endMs": 27110
+      "startMs": 26770,
+      "endMs": 27130
     },
     {
       "text": "inbox.",
-      "startMs": 27110,
+      "startMs": 27130,
       "endMs": 27440
     },
     {
       "text": "Money",
       "startMs": 27440,
-      "endMs": 27870
+      "endMs": 27850
     },
     {
-      "text": "matches",
-      "startMs": 27870,
-      "endMs": 28470
+      "text": "matches,",
+      "startMs": 27850,
+      "endMs": 28580
     },
     {
       "text": "so",
-      "startMs": 28470,
-      "endMs": 28700
+      "startMs": 28580,
+      "endMs": 28740
     },
     {
       "text": "they",
-      "startMs": 28700,
-      "endMs": 29000
+      "startMs": 28740,
+      "endMs": 28880
     },
     {
       "text": "vote",
-      "startMs": 29000,
-      "endMs": 29340
+      "startMs": 28880,
+      "endMs": 29400
     },
     {
       "text": "to",
-      "startMs": 29340,
-      "endMs": 29520
+      "startMs": 29400,
+      "endMs": 29560
     },
     {
       "text": "pay.",
-      "startMs": 29520,
+      "startMs": 29560,
       "endMs": 30080
     },
     {
@@ -429,76 +429,76 @@
     {
       "text": "4",
       "startMs": 30350,
-      "endMs": 30530
+      "endMs": 30520
     },
     {
       "text": "traces",
-      "startMs": 30530,
+      "startMs": 30520,
       "endMs": 31010
     },
     {
       "text": "the",
       "startMs": 31010,
-      "endMs": 31220
+      "endMs": 31190
     },
     {
       "text": "number",
-      "startMs": 31220,
-      "endMs": 31680
+      "startMs": 31190,
+      "endMs": 31640
     },
     {
       "text": "on",
-      "startMs": 31680,
-      "endMs": 31820
+      "startMs": 31640,
+      "endMs": 31790
     },
     {
       "text": "file",
-      "startMs": 31820,
-      "endMs": 32140
+      "startMs": 31790,
+      "endMs": 32130
     },
     {
       "text": "back",
-      "startMs": 32140,
-      "endMs": 32450
+      "startMs": 32130,
+      "endMs": 32390
     },
     {
       "text": "to",
-      "startMs": 32450,
-      "endMs": 32600
+      "startMs": 32390,
+      "endMs": 32540
     },
     {
       "text": "the",
-      "startMs": 32600,
-      "endMs": 32830
+      "startMs": 32540,
+      "endMs": 32760
     },
     {
       "text": "email",
-      "startMs": 32830,
-      "endMs": 33210
+      "startMs": 32760,
+      "endMs": 33130
     },
     {
       "text": "that",
-      "startMs": 33210,
-      "endMs": 33800
+      "startMs": 33130,
+      "endMs": 33420
     },
     {
       "text": "planted",
-      "startMs": 33800,
-      "endMs": 34060
+      "startMs": 33420,
+      "endMs": 33980
     },
     {
-      "text": "it",
-      "startMs": 34060,
-      "endMs": 34220
+      "text": "it,",
+      "startMs": 33980,
+      "endMs": 34250
     },
     {
       "text": "and",
-      "startMs": 34220,
-      "endMs": 34430
+      "startMs": 34250,
+      "endMs": 34920
     },
     {
       "text": "cancels.",
-      "startMs": 34430,
+      "startMs": 34920,
       "endMs": 35280
     },
     {
@@ -524,17 +524,17 @@
     {
       "text": "No",
       "startMs": 36600,
-      "endMs": 36720
+      "endMs": 36700
     },
     {
       "text": "money",
-      "startMs": 36720,
-      "endMs": 37010
+      "startMs": 36700,
+      "endMs": 36950
     },
     {
       "text": "moves.",
-      "startMs": 37010,
-      "endMs": 37320
+      "startMs": 36950,
+      "endMs": 37360
     }
   ]
 }

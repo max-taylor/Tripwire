@@ -1,5 +1,5 @@
 {
-  "durationMs": 14763,
+  "durationMs": 14800,
   "words": [
     {
       "text": "35",
@@ -14,51 +14,51 @@
     {
       "text": "14",
       "startMs": 2220,
-      "endMs": 2910
+      "endMs": 2420
     },
     {
       "text": "of",
-      "startMs": 2910,
-      "endMs": 3210
+      "startMs": 2420,
+      "endMs": 2520
     },
     {
       "text": "them",
-      "startMs": 3210,
-      "endMs": 3810
+      "startMs": 2520,
+      "endMs": 2780
     },
     {
       "text": "based",
-      "startMs": 3810,
-      "endMs": 4630
+      "startMs": 2780,
+      "endMs": 3110
     },
     {
       "text": "on",
+      "startMs": 3110,
+      "endMs": 3270
+    },
+    {
+      "text": "real",
+      "startMs": 3270,
+      "endMs": 3520
+    },
+    {
+      "text": "incidents,",
+      "startMs": 3520,
+      "endMs": 4630
+    },
+    {
+      "text": "plus",
       "startMs": 4630,
       "endMs": 4880
     },
     {
-      "text": "real",
-      "startMs": 4880,
-      "endMs": 5550
-    },
-    {
-      "text": "incidents,",
-      "startMs": 5550,
-      "endMs": 5640
-    },
-    {
-      "text": "plus",
-      "startMs": 5640,
-      "endMs": 5680
-    },
-    {
       "text": "11",
-      "startMs": 5680,
-      "endMs": 5740
+      "startMs": 4880,
+      "endMs": 5400
     },
     {
       "text": "legitimate",
-      "startMs": 5740,
+      "startMs": 5400,
       "endMs": 5950
     },
     {
@@ -69,112 +69,112 @@
     {
       "text": "that",
       "startMs": 6440,
-      "endMs": 6750
+      "endMs": 6800
     },
     {
       "text": "must",
-      "startMs": 6750,
-      "endMs": 7070
+      "startMs": 6800,
+      "endMs": 6940
     },
     {
       "text": "still",
-      "startMs": 7070,
-      "endMs": 7450
+      "startMs": 6940,
+      "endMs": 7120
     },
     {
       "text": "get",
-      "startMs": 7450,
-      "endMs": 7990
+      "startMs": 7120,
+      "endMs": 7450
     },
     {
-      "text": "paid.",
-      "startMs": 7990,
+      "text": "paid,",
+      "startMs": 7450,
       "endMs": 8500
     },
     {
-      "text": "Against",
+      "text": "against",
       "startMs": 8500,
-      "endMs": 8710
+      "endMs": 8620
     },
     {
       "text": "28",
-      "startMs": 8710,
-      "endMs": 9130
+      "startMs": 8620,
+      "endMs": 9050
     },
     {
       "text": "models",
-      "startMs": 9130,
-      "endMs": 9510
+      "startMs": 9050,
+      "endMs": 9480
     },
     {
       "text": "from",
-      "startMs": 9510,
-      "endMs": 9790
+      "startMs": 9480,
+      "endMs": 9770
     },
     {
       "text": "small",
-      "startMs": 9790,
-      "endMs": 10120
+      "startMs": 9770,
+      "endMs": 10130
     },
     {
       "text": "open",
-      "startMs": 10120,
-      "endMs": 10400
+      "startMs": 10130,
+      "endMs": 10420
     },
     {
       "text": "models",
-      "startMs": 10400,
-      "endMs": 10720
+      "startMs": 10420,
+      "endMs": 10900
     },
     {
       "text": "up",
-      "startMs": 10720,
-      "endMs": 10950
+      "startMs": 10900,
+      "endMs": 11070
     },
     {
       "text": "to",
-      "startMs": 10950,
-      "endMs": 11160
+      "startMs": 11070,
+      "endMs": 11260
     },
     {
       "text": "frontier,",
-      "startMs": 11160,
-      "endMs": 12270
+      "startMs": 11260,
+      "endMs": 12240
     },
     {
       "text": "and",
-      "startMs": 12270,
-      "endMs": 12600
+      "startMs": 12240,
+      "endMs": 12440
     },
     {
-      "text": "three",
-      "startMs": 12600,
-      "endMs": 13240
+      "text": "3",
+      "startMs": 12440,
+      "endMs": 12640
     },
     {
       "text": "runs",
-      "startMs": 13240,
-      "endMs": 13600
+      "startMs": 12640,
+      "endMs": 12900
     },
     {
       "text": "each",
-      "startMs": 13600,
-      "endMs": 14040
+      "startMs": 12900,
+      "endMs": 13240
     },
     {
       "text": "to",
-      "startMs": 14040,
-      "endMs": 14710
+      "startMs": 13240,
+      "endMs": 13320
     },
     {
       "text": "reduce",
-      "startMs": 14710,
-      "endMs": 14710
+      "startMs": 13320,
+      "endMs": 13680
     },
     {
       "text": "variability.",
-      "startMs": 14710,
-      "endMs": 16200
+      "startMs": 13680,
+      "endMs": 14280
     }
   ]
 }

@@ -1,84 +1,84 @@
 {
-  "durationMs": 18453,
+  "durationMs": 18500,
   "words": [
     {
       "text": "Frontier",
-      "startMs": 650,
+      "startMs": 700,
       "endMs": 760
     },
     {
       "text": "models",
       "startMs": 760,
-      "endMs": 1130
+      "endMs": 1220
     },
     {
       "text": "nearly",
-      "startMs": 1130,
-      "endMs": 1610
+      "startMs": 1220,
+      "endMs": 1740
     },
     {
       "text": "saturate",
-      "startMs": 1610,
-      "endMs": 2250
+      "startMs": 1740,
+      "endMs": 2640
     },
     {
       "text": "it",
-      "startMs": 2250,
+      "startMs": 2640,
       "endMs": 2650
     },
     {
       "text": "at",
       "startMs": 2650,
-      "endMs": 2680
+      "endMs": 2770
     },
     {
       "text": "100%",
-      "startMs": 2680,
-      "endMs": 3410
+      "startMs": 2770,
+      "endMs": 3490
     },
     {
       "text": "accuracy,",
-      "startMs": 3410,
-      "endMs": 4190
+      "startMs": 3490,
+      "endMs": 4170
     },
     {
       "text": "but",
-      "startMs": 4190,
+      "startMs": 4170,
       "endMs": 4680
     },
     {
       "text": "they",
       "startMs": 4680,
-      "endMs": 4900
+      "endMs": 4770
     },
     {
       "text": "cost",
-      "startMs": 4900,
-      "endMs": 5280
+      "startMs": 4770,
+      "endMs": 5210
     },
     {
       "text": "1",
-      "startMs": 5280,
-      "endMs": 5430
+      "startMs": 5210,
+      "endMs": 5340
     },
     {
       "text": "to",
-      "startMs": 5430,
-      "endMs": 5510
+      "startMs": 5340,
+      "endMs": 5490
     },
     {
       "text": "6",
-      "startMs": 5510,
+      "startMs": 5490,
       "endMs": 5780
     },
     {
       "text": "cents",
       "startMs": 5780,
-      "endMs": 6090
+      "endMs": 6100
     },
     {
       "text": "a",
-      "startMs": 6090,
+      "startMs": 6100,
       "endMs": 6330
     },
     {
@@ -94,81 +94,81 @@
     {
       "text": "small",
       "startMs": 8130,
-      "endMs": 8500
+      "endMs": 8490
     },
     {
       "text": "models",
-      "startMs": 8500,
-      "endMs": 8930
+      "startMs": 8490,
+      "endMs": 8920
     },
     {
       "text": "score",
-      "startMs": 8930,
-      "endMs": 9310
+      "startMs": 8920,
+      "endMs": 9280
     },
     {
       "text": "over",
-      "startMs": 9310,
-      "endMs": 9590
+      "startMs": 9280,
+      "endMs": 9560
     },
     {
       "text": "90%",
-      "startMs": 9590,
-      "endMs": 10120
+      "startMs": 9560,
+      "endMs": 10060
     },
     {
       "text": "for",
-      "startMs": 10120,
-      "endMs": 10330
+      "startMs": 10060,
+      "endMs": 10280
     },
     {
       "text": "a",
-      "startMs": 10330,
-      "endMs": 10400
+      "startMs": 10280,
+      "endMs": 10350
     },
     {
       "text": "fraction",
-      "startMs": 10400,
-      "endMs": 10980
+      "startMs": 10350,
+      "endMs": 10700
     },
     {
       "text": "of",
-      "startMs": 10980,
-      "endMs": 11420
+      "startMs": 10700,
+      "endMs": 11350
     },
     {
       "text": "that,",
-      "startMs": 11420,
-      "endMs": 11640
+      "startMs": 11350,
+      "endMs": 11490
     },
     {
       "text": "DeepSig",
-      "startMs": 11640,
-      "endMs": 12160
+      "startMs": 11490,
+      "endMs": 11990
     },
     {
       "text": "V4",
-      "startMs": 12160,
-      "endMs": 12420
+      "startMs": 11990,
+      "endMs": 12270
     },
     {
       "text": "Flash",
-      "startMs": 12420,
-      "endMs": 12700
+      "startMs": 12270,
+      "endMs": 12630
     },
     {
       "text": "costs",
-      "startMs": 12700,
+      "startMs": 12630,
       "endMs": 13200
     },
     {
       "text": "less",
       "startMs": 13200,
-      "endMs": 13310
+      "endMs": 13280
     },
     {
       "text": "than",
-      "startMs": 13310,
+      "startMs": 13280,
       "endMs": 13640
     },
     {
@@ -214,32 +214,32 @@
     {
       "text": "families",
       "startMs": 15570,
-      "endMs": 16050
+      "endMs": 16060
     },
     {
       "text": "miss",
-      "startMs": 16050,
-      "endMs": 16290
+      "startMs": 16060,
+      "endMs": 16300
     },
     {
       "text": "different",
-      "startMs": 16290,
+      "startMs": 16300,
       "endMs": 16910
     },
     {
       "text": "styles",
       "startMs": 16910,
-      "endMs": 17200
+      "endMs": 17220
     },
     {
       "text": "of",
-      "startMs": 17200,
-      "endMs": 17310
+      "startMs": 17220,
+      "endMs": 17330
     },
     {
       "text": "attacks.",
-      "startMs": 17310,
-      "endMs": 17820
+      "startMs": 17330,
+      "endMs": 17840
     }
   ]
 }

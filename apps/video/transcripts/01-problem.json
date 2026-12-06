@@ -1,350 +1,350 @@
 {
-  "durationMs": 28117,
+  "durationMs": 28100,
   "words": [
     {
       "text": "AI",
       "startMs": 0,
-      "endMs": 820
+      "endMs": 810
     },
     {
       "text": "agents",
-      "startMs": 820,
+      "startMs": 810,
       "endMs": 860
     },
     {
       "text": "are",
       "startMs": 860,
-      "endMs": 1130
+      "endMs": 1110
     },
     {
       "text": "being",
-      "startMs": 1130,
+      "startMs": 1110,
       "endMs": 1690
     },
     {
       "text": "given",
       "startMs": 1690,
-      "endMs": 2150
+      "endMs": 2130
     },
     {
       "text": "control",
-      "startMs": 2150,
-      "endMs": 2900
+      "startMs": 2130,
+      "endMs": 2860
     },
     {
-      "text": "over",
-      "startMs": 2900,
-      "endMs": 3010
+      "text": "of",
+      "startMs": 2860,
+      "endMs": 3040
     },
     {
       "text": "organizations",
-      "startMs": 3010,
-      "endMs": 4100
-    },
-    {
-      "text": "and",
-      "startMs": 4100,
+      "startMs": 3040,
       "endMs": 4310
     },
     {
-      "text": "funds.",
+      "text": "and",
       "startMs": 4310,
-      "endMs": 5200
+      "endMs": 4490
+    },
+    {
+      "text": "funds.",
+      "startMs": 4490,
+      "endMs": 5240
     },
     {
       "text": "Unfortunately,",
-      "startMs": 5200,
+      "startMs": 5240,
       "endMs": 6230
     },
     {
       "text": "they",
       "startMs": 6230,
-      "endMs": 6510
+      "endMs": 6490
     },
     {
       "text": "keep",
-      "startMs": 6510,
-      "endMs": 6710
+      "startMs": 6490,
+      "endMs": 6730
     },
     {
       "text": "getting",
-      "startMs": 6710,
-      "endMs": 7280
+      "startMs": 6730,
+      "endMs": 7200
     },
     {
       "text": "tricked.",
-      "startMs": 7280,
-      "endMs": 8000
+      "startMs": 7200,
+      "endMs": 7900
     },
     {
       "text": "In",
-      "startMs": 8000,
-      "endMs": 8160
+      "startMs": 7900,
+      "endMs": 8050
     },
     {
       "text": "May,",
-      "startMs": 8160,
-      "endMs": 8640
+      "startMs": 8050,
+      "endMs": 8500
     },
     {
       "text": "Grop",
-      "startMs": 8640,
-      "endMs": 8880
+      "startMs": 8500,
+      "endMs": 8730
     },
     {
       "text": "decoded",
-      "startMs": 8880,
-      "endMs": 9440
+      "startMs": 8730,
+      "endMs": 9270
     },
     {
       "text": "a",
-      "startMs": 9440,
-      "endMs": 9520
+      "startMs": 9270,
+      "endMs": 9410
     },
     {
       "text": "Morse",
-      "startMs": 9520,
-      "endMs": 9930
+      "startMs": 9410,
+      "endMs": 9800
     },
     {
       "text": "code",
-      "startMs": 9930,
-      "endMs": 10240
+      "startMs": 9800,
+      "endMs": 10120
     },
     {
       "text": "reply",
-      "startMs": 10240,
-      "endMs": 10640
+      "startMs": 10120,
+      "endMs": 10520
     },
     {
       "text": "into",
-      "startMs": 10640,
-      "endMs": 10960
+      "startMs": 10520,
+      "endMs": 10880
     },
     {
       "text": "a",
-      "startMs": 10960,
-      "endMs": 11040
+      "startMs": 10880,
+      "endMs": 10970
     },
     {
       "text": "transfer",
-      "startMs": 11040,
-      "endMs": 12160
+      "startMs": 10970,
+      "endMs": 12140
     },
     {
       "text": "order,",
-      "startMs": 12160,
-      "endMs": 12200
+      "startMs": 12140,
+      "endMs": 12140
     },
     {
       "text": "which",
-      "startMs": 12200,
-      "endMs": 12440
+      "startMs": 12140,
+      "endMs": 12410
     },
     {
       "text": "caused",
-      "startMs": 12440,
-      "endMs": 12730
+      "startMs": 12410,
+      "endMs": 12690
     },
     {
       "text": "Bankabot",
-      "startMs": 12730,
+      "startMs": 12690,
       "endMs": 13160
     },
     {
       "text": "to",
       "startMs": 13160,
-      "endMs": 13160
+      "endMs": 13220
     },
     {
       "text": "send",
-      "startMs": 13160,
-      "endMs": 13310
+      "startMs": 13220,
+      "endMs": 13440
     },
     {
       "text": "around",
-      "startMs": 13310,
-      "endMs": 13540
+      "startMs": 13440,
+      "endMs": 13810
     },
     {
       "text": "$170,000.",
-      "startMs": 13540,
-      "endMs": 14800
+      "startMs": 13810,
+      "endMs": 15320
     },
     {
       "text": "A",
-      "startMs": 14800,
-      "endMs": 14900
+      "startMs": 15320,
+      "endMs": 15450
     },
     {
       "text": "year",
-      "startMs": 14900,
-      "endMs": 15100
-    },
-    {
-      "text": "earlier,",
-      "startMs": 15100,
-      "endMs": 16370
-    },
-    {
-      "text": "a",
-      "startMs": 16370,
+      "startMs": 15450,
       "endMs": 16400
     },
     {
-      "text": "hacker",
+      "text": "earlier,",
       "startMs": 16400,
-      "endMs": 17000
+      "endMs": 17220
+    },
+    {
+      "text": "a",
+      "startMs": 17220,
+      "endMs": 17250
+    },
+    {
+      "text": "hacker",
+      "startMs": 17250,
+      "endMs": 17580
     },
     {
       "text": "queued",
-      "startMs": 17000,
-      "endMs": 17620
-    },
-    {
-      "text": "two",
-      "startMs": 17620,
+      "startMs": 17580,
       "endMs": 17940
     },
     {
-      "text": "replies",
+      "text": "two",
       "startMs": 17940,
-      "endMs": 18670
+      "endMs": 18170
+    },
+    {
+      "text": "replies",
+      "startMs": 18170,
+      "endMs": 18760
     },
     {
       "text": "on",
-      "startMs": 18670,
-      "endMs": 18880
+      "startMs": 18760,
+      "endMs": 18970
     },
     {
       "text": "AI",
-      "startMs": 18880,
-      "endMs": 19090
+      "startMs": 18970,
+      "endMs": 19180
     },
     {
       "text": "XBT's",
-      "startMs": 19090,
-      "endMs": 19610
+      "startMs": 19180,
+      "endMs": 19700
     },
     {
       "text": "dashboard",
-      "startMs": 19610,
-      "endMs": 20750
+      "startMs": 19700,
+      "endMs": 20760
     },
     {
       "text": "and",
-      "startMs": 20750,
-      "endMs": 20870
+      "startMs": 20760,
+      "endMs": 20840
     },
     {
       "text": "drained",
-      "startMs": 20870,
-      "endMs": 21610
+      "startMs": 20840,
+      "endMs": 21230
     },
     {
       "text": "55",
-      "startMs": 21610,
-      "endMs": 22210
+      "startMs": 21230,
+      "endMs": 21560
     },
     {
       "text": "ETH.",
-      "startMs": 22210,
-      "endMs": 23000
+      "startMs": 21560,
+      "endMs": 21920
     },
     {
       "text": "So",
-      "startMs": 23000,
-      "endMs": 23110
+      "startMs": 21920,
+      "endMs": 22080
     },
     {
       "text": "assuming",
-      "startMs": 23110,
-      "endMs": 23490
+      "startMs": 22080,
+      "endMs": 23060
     },
     {
       "text": "your",
-      "startMs": 23490,
-      "endMs": 23690
+      "startMs": 23060,
+      "endMs": 23070
     },
     {
       "text": "agent",
-      "startMs": 23690,
-      "endMs": 23930
+      "startMs": 23070,
+      "endMs": 23480
     },
     {
       "text": "is",
-      "startMs": 23930,
-      "endMs": 24020
+      "startMs": 23480,
+      "endMs": 23640
     },
     {
       "text": "compromised,",
-      "startMs": 24020,
-      "endMs": 24800
+      "startMs": 23640,
+      "endMs": 24740
     },
     {
       "text": "what",
-      "startMs": 24800,
-      "endMs": 24860
-    },
-    {
-      "text": "can",
-      "startMs": 24860,
+      "startMs": 24740,
       "endMs": 25010
     },
     {
-      "text": "it",
+      "text": "can",
       "startMs": 25010,
-      "endMs": 25110
+      "endMs": 25210
     },
     {
-      "text": "steal",
-      "startMs": 25110,
-      "endMs": 25350
+      "text": "it",
+      "startMs": 25210,
+      "endMs": 25340
     },
     {
-      "text": "and",
-      "startMs": 25350,
-      "endMs": 25490
+      "text": "steal?",
+      "startMs": 25340,
+      "endMs": 25700
+    },
+    {
+      "text": "And",
+      "startMs": 25700,
+      "endMs": 25800
     },
     {
       "text": "what's",
-      "startMs": 25490,
-      "endMs": 25790
+      "startMs": 25800,
+      "endMs": 26010
     },
     {
       "text": "the",
-      "startMs": 25790,
-      "endMs": 25940
+      "startMs": 26010,
+      "endMs": 26130
     },
     {
       "text": "cheapest",
-      "startMs": 25940,
+      "startMs": 26130,
       "endMs": 26400
     },
     {
       "text": "way",
       "startMs": 26400,
-      "endMs": 26480
+      "endMs": 26540
     },
     {
       "text": "to",
-      "startMs": 26480,
-      "endMs": 26560
+      "startMs": 26540,
+      "endMs": 26710
     },
     {
       "text": "stop",
-      "startMs": 26560,
-      "endMs": 26760
-    },
-    {
-      "text": "these",
-      "startMs": 26760,
+      "startMs": 26710,
       "endMs": 27000
     },
     {
-      "text": "attacks?",
+      "text": "these",
       "startMs": 27000,
-      "endMs": 27520
+      "endMs": 27390
+    },
+    {
+      "text": "attacks?",
+      "startMs": 27390,
+      "endMs": 28200
     }
   ]
 }

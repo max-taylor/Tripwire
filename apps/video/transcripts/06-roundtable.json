@@ -1,5 +1,5 @@
 {
-  "durationMs": 21973,
+  "durationMs": 22000,
   "words": [
     {
       "text": "So",
@@ -9,56 +9,56 @@
     {
       "text": "I",
       "startMs": 170,
-      "endMs": 680
+      "endMs": 690
     },
     {
       "text": "built",
-      "startMs": 680,
+      "startMs": 690,
       "endMs": 710
     },
     {
       "text": "councils",
       "startMs": 710,
-      "endMs": 1380
+      "endMs": 1400
     },
     {
       "text": "of",
-      "startMs": 1380,
-      "endMs": 1550
+      "startMs": 1400,
+      "endMs": 1570
     },
     {
       "text": "cheap",
-      "startMs": 1550,
-      "endMs": 1980
+      "startMs": 1570,
+      "endMs": 2010
     },
     {
-      "text": "monitors",
-      "startMs": 1980,
-      "endMs": 2770
+      "text": "monitors,",
+      "startMs": 2010,
+      "endMs": 2840
     },
     {
       "text": "where",
-      "startMs": 2770,
-      "endMs": 2970
+      "startMs": 2840,
+      "endMs": 3060
     },
     {
       "text": "any",
-      "startMs": 2970,
-      "endMs": 3120
+      "startMs": 3060,
+      "endMs": 3190
     },
     {
       "text": "one",
-      "startMs": 3120,
-      "endMs": 3270
+      "startMs": 3190,
+      "endMs": 3320
     },
     {
       "text": "of",
-      "startMs": 3270,
-      "endMs": 3370
+      "startMs": 3320,
+      "endMs": 3400
     },
     {
       "text": "them",
-      "startMs": 3370,
+      "startMs": 3400,
       "endMs": 3640
     },
     {
@@ -69,90 +69,90 @@
     {
       "text": "cancel.",
       "startMs": 4020,
-      "endMs": 4940
+      "endMs": 4960
     },
     {
       "text": "I",
-      "startMs": 4940,
-      "endMs": 5000
+      "startMs": 4960,
+      "endMs": 5020
     },
     {
       "text": "took",
-      "startMs": 5000,
-      "endMs": 5250
+      "startMs": 5020,
+      "endMs": 5260
     },
     {
       "text": "the",
-      "startMs": 5250,
-      "endMs": 5430
+      "startMs": 5260,
+      "endMs": 5440
     },
     {
       "text": "cheapest",
-      "startMs": 5430,
-      "endMs": 5910
+      "startMs": 5440,
+      "endMs": 5920
     },
     {
       "text": "models",
-      "startMs": 5910,
+      "startMs": 5920,
       "endMs": 6330
     },
     {
       "text": "that",
       "startMs": 6330,
-      "endMs": 6500
+      "endMs": 6530
     },
     {
       "text": "scored",
-      "startMs": 6500,
-      "endMs": 7160
+      "startMs": 6530,
+      "endMs": 7120
     },
     {
-      "text": "well",
-      "startMs": 7160,
-      "endMs": 7230
+      "text": "well,",
+      "startMs": 7120,
+      "endMs": 7280
     },
     {
       "text": "and",
-      "startMs": 7230,
-      "endMs": 7320
+      "startMs": 7280,
+      "endMs": 7430
     },
     {
       "text": "paired",
-      "startMs": 7320,
-      "endMs": 7640
+      "startMs": 7430,
+      "endMs": 7740
     },
     {
       "text": "the",
-      "startMs": 7640,
-      "endMs": 7800
+      "startMs": 7740,
+      "endMs": 7890
     },
     {
       "text": "ones",
-      "startMs": 7800,
-      "endMs": 8010
+      "startMs": 7890,
+      "endMs": 8190
     },
     {
       "text": "whose",
-      "startMs": 8010,
-      "endMs": 8280
+      "startMs": 8190,
+      "endMs": 8340
     },
     {
       "text": "misses",
-      "startMs": 8280,
-      "endMs": 8600
+      "startMs": 8340,
+      "endMs": 8650
     },
     {
       "text": "overlap",
-      "startMs": 8600,
+      "startMs": 8650,
       "endMs": 9120
     },
     {
-      "text": "least,",
+      "text": "least.",
       "startMs": 9120,
       "endMs": 10320
     },
     {
-      "text": "so",
+      "text": "So",
       "startMs": 10320,
       "endMs": 10480
     },
@@ -199,111 +199,111 @@
     {
       "text": "scores",
       "startMs": 13950,
-      "endMs": 14440
+      "endMs": 14460
     },
     {
       "text": "95%",
-      "startMs": 14440,
+      "startMs": 14460,
       "endMs": 15070
     },
     {
       "text": "close",
       "startMs": 15070,
-      "endMs": 15440
+      "endMs": 15490
     },
     {
       "text": "to",
-      "startMs": 15440,
-      "endMs": 15600
+      "startMs": 15490,
+      "endMs": 15670
     },
     {
       "text": "the",
-      "startMs": 15600,
-      "endMs": 15850
+      "startMs": 15670,
+      "endMs": 15890
     },
     {
       "text": "frontier,",
-      "startMs": 15850,
-      "endMs": 16680
+      "startMs": 15890,
+      "endMs": 16740
     },
     {
       "text": "at",
-      "startMs": 16680,
-      "endMs": 16860
+      "startMs": 16740,
+      "endMs": 16940
     },
     {
       "text": "about",
-      "startMs": 16860,
-      "endMs": 17260
+      "startMs": 16940,
+      "endMs": 17330
     },
     {
       "text": "a",
-      "startMs": 17260,
-      "endMs": 17340
+      "startMs": 17330,
+      "endMs": 17410
     },
     {
       "text": "tenth",
-      "startMs": 17340,
-      "endMs": 17770
+      "startMs": 17410,
+      "endMs": 17830
     },
     {
       "text": "of",
-      "startMs": 17770,
-      "endMs": 17920
-    },
-    {
-      "text": "a",
-      "startMs": 17920,
+      "startMs": 17830,
       "endMs": 17990
     },
     {
-      "text": "cent",
+      "text": "a",
       "startMs": 17990,
-      "endMs": 18330
+      "endMs": 18420
+    },
+    {
+      "text": "cent",
+      "startMs": 18420,
+      "endMs": 18420
     },
     {
       "text": "a",
-      "startMs": 18330,
-      "endMs": 18410
+      "startMs": 18420,
+      "endMs": 18500
     },
     {
       "text": "trial.",
-      "startMs": 18410,
-      "endMs": 19200
+      "startMs": 18500,
+      "endMs": 19240
     },
     {
       "text": "That's",
-      "startMs": 19200,
-      "endMs": 19450
+      "startMs": 19240,
+      "endMs": 19490
     },
     {
-      "text": "eight",
-      "startMs": 19450,
-      "endMs": 19700
+      "text": "8",
+      "startMs": 19490,
+      "endMs": 19620
     },
     {
       "text": "times",
-      "startMs": 19700,
-      "endMs": 19930
+      "startMs": 19620,
+      "endMs": 19840
     },
     {
       "text": "cheaper",
-      "startMs": 19930,
+      "startMs": 19840,
       "endMs": 20230
     },
     {
       "text": "than",
       "startMs": 20230,
-      "endMs": 20340
+      "endMs": 20310
     },
     {
       "text": "the",
-      "startMs": 20340,
-      "endMs": 20460
+      "startMs": 20310,
+      "endMs": 20440
     },
     {
       "text": "cheapest",
-      "startMs": 20460,
+      "startMs": 20440,
       "endMs": 20810
     },
     {

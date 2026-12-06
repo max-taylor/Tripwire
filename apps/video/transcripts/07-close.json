@@ -1,135 +1,135 @@
 {
-  "durationMs": 10517,
+  "durationMs": 10500,
   "words": [
     {
       "text": "Blockchain",
-      "startMs": 1000,
-      "endMs": 1040
+      "startMs": 880,
+      "endMs": 1090
     },
     {
       "text": "splits",
-      "startMs": 1040,
-      "endMs": 1660
+      "startMs": 1090,
+      "endMs": 1750
     },
     {
       "text": "the",
-      "startMs": 1660,
-      "endMs": 1970
+      "startMs": 1750,
+      "endMs": 2080
     },
     {
       "text": "roles.",
-      "startMs": 1970,
-      "endMs": 2760
+      "startMs": 2080,
+      "endMs": 2740
     },
     {
       "text": "The",
-      "startMs": 2760,
-      "endMs": 2890
+      "startMs": 2740,
+      "endMs": 2810
     },
     {
       "text": "agent",
-      "startMs": 2890,
-      "endMs": 3130
+      "startMs": 2810,
+      "endMs": 3040
     },
     {
       "text": "can",
-      "startMs": 3130,
-      "endMs": 3200
+      "startMs": 3040,
+      "endMs": 3300
     },
     {
       "text": "only",
-      "startMs": 3200,
+      "startMs": 3300,
       "endMs": 3650
     },
     {
       "text": "ask",
       "startMs": 3650,
-      "endMs": 4090
+      "endMs": 4080
     },
     {
       "text": "and",
-      "startMs": 4090,
-      "endMs": 4140
+      "startMs": 4080,
+      "endMs": 4090
     },
     {
       "text": "the",
-      "startMs": 4140,
+      "startMs": 4090,
       "endMs": 4290
     },
     {
       "text": "council",
       "startMs": 4290,
-      "endMs": 4600
+      "endMs": 4570
     },
     {
       "text": "decides.",
-      "startMs": 4600,
-      "endMs": 5320
+      "startMs": 4570,
+      "endMs": 5040
     },
     {
       "text": "A",
-      "startMs": 5320,
-      "endMs": 6020
+      "startMs": 5040,
+      "endMs": 5110
     },
     {
       "text": "cheap",
-      "startMs": 6020,
-      "endMs": 6240
+      "startMs": 5110,
+      "endMs": 6010
     },
     {
       "text": "council",
-      "startMs": 6240,
-      "endMs": 6850
+      "startMs": 6010,
+      "endMs": 6050
     },
     {
       "text": "of",
-      "startMs": 6850,
-      "endMs": 7020
+      "startMs": 6050,
+      "endMs": 6200
     },
     {
       "text": "monitors",
-      "startMs": 7020,
-      "endMs": 7740
+      "startMs": 6200,
+      "endMs": 6830
     },
     {
       "text": "means",
-      "startMs": 7740,
-      "endMs": 8150
+      "startMs": 6830,
+      "endMs": 7220
     },
     {
       "text": "a",
-      "startMs": 8150,
-      "endMs": 8230
+      "startMs": 7220,
+      "endMs": 7380
     },
     {
       "text": "compromised",
-      "startMs": 8230,
-      "endMs": 9190
+      "startMs": 7380,
+      "endMs": 8150
     },
     {
       "text": "agent",
-      "startMs": 9190,
-      "endMs": 9620
+      "startMs": 8150,
+      "endMs": 8740
     },
     {
       "text": "can't",
-      "startMs": 9620,
-      "endMs": 10050
+      "startMs": 8740,
+      "endMs": 8920
     },
     {
       "text": "empty",
-      "startMs": 10050,
-      "endMs": 10470
+      "startMs": 8920,
+      "endMs": 9330
     },
     {
       "text": "your",
-      "startMs": 10470,
-      "endMs": 10470
+      "startMs": 9330,
+      "endMs": 9620
     },
     {
       "text": "treasury.",
-      "startMs": 10470,
-      "endMs": 11600
+      "startMs": 9620,
+      "endMs": 10320
     }
   ]
 }

@@ -1,4 +1,6 @@
-# Tripwire
+# <img src="docs/images/logo.png" alt="" height="40" align="center"> Tripwire
+
+![How Tripwire works: the agent can only request payments, and a council of monitors votes on each one](docs/images/cover.png)
 
 A benchmark for monitor councils guarding an AI agent that pays invoices. The agent can only request payments. A council of monitors votes on each one, and the Attack Bench runs the same attacks against councils that differ in size, models and monitor types, to see which combinations catch what. Built on Bloxchain (`@bloxchain/contracts@2.0.0`, `@bloxchain/sdk@2.0.2`) on Base Sepolia.
 
