@@ -1,8 +1,10 @@
 import type { ComponentType } from "react";
 import { BenchmarkScene } from "./BenchmarkScene";
+import { CloseScene } from "./CloseScene";
 import { FlowScene } from "./FlowScene";
 import { GridScene } from "./GridScene";
 import { InboxScene } from "./InboxScene";
+import { PanelsScene } from "./PanelsScene";
 import type { SceneProps } from "./scene.types";
 import { TextScene } from "./TextScene";
 import { TitleScene } from "./TitleScene";
@@ -16,6 +18,8 @@ export const SCENES: Record<string, ComponentType<SceneProps>> = {
   trace: TraceScene,
   flow: FlowScene,
   inbox: InboxScene,
+  panels: PanelsScene,
+  close: CloseScene,
   text: TextScene,
 };
 

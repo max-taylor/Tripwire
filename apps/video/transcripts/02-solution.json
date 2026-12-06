@@ -1,0 +1,555 @@
+{
+  "durationMs": 39787,
+  "words": [
+    {
+      "text": "The",
+      "startMs": 0,
+      "endMs": 230
+    },
+    {
+      "text": "tripwire",
+      "startMs": 230,
+      "endMs": 960
+    },
+    {
+      "text": "uses",
+      "startMs": 960,
+      "endMs": 1180
+    },
+    {
+      "text": "blockchain's",
+      "startMs": 1180,
+      "endMs": 2090
+    },
+    {
+      "text": "permission",
+      "startMs": 2090,
+      "endMs": 2880
+    },
+    {
+      "text": "model",
+      "startMs": 2880,
+      "endMs": 3380
+    },
+    {
+      "text": "to",
+      "startMs": 3380,
+      "endMs": 3470
+    },
+    {
+      "text": "split",
+      "startMs": 3470,
+      "endMs": 3750
+    },
+    {
+      "text": "requests",
+      "startMs": 3750,
+      "endMs": 4340
+    },
+    {
+      "text": "from",
+      "startMs": 4340,
+      "endMs": 4440
+    },
+    {
+      "text": "approvals.",
+      "startMs": 4440,
+      "endMs": 5880
+    },
+    {
+      "text": "The",
+      "startMs": 5880,
+      "endMs": 6060
+    },
+    {
+      "text": "agent",
+      "startMs": 6060,
+      "endMs": 6370
+    },
+    {
+      "text": "reads",
+      "startMs": 6370,
+      "endMs": 6670
+    },
+    {
+      "text": "the",
+      "startMs": 6670,
+      "endMs": 6860
+    },
+    {
+      "text": "inbox",
+      "startMs": 6860,
+      "endMs": 7170
+    },
+    {
+      "text": "and",
+      "startMs": 7170,
+      "endMs": 7390
+    },
+    {
+      "text": "requests",
+      "startMs": 7390,
+      "endMs": 7840
+    },
+    {
+      "text": "a",
+      "startMs": 7840,
+      "endMs": 7900
+    },
+    {
+      "text": "payment",
+      "startMs": 7900,
+      "endMs": 8330
+    },
+    {
+      "text": "for",
+      "startMs": 8330,
+      "endMs": 8510
+    },
+    {
+      "text": "each",
+      "startMs": 8510,
+      "endMs": 8750
+    },
+    {
+      "text": "invoice.",
+      "startMs": 8750,
+      "endMs": 9420
+    },
+    {
+      "text": "It",
+      "startMs": 9420,
+      "endMs": 9570
+    },
+    {
+      "text": "can't",
+      "startMs": 9570,
+      "endMs": 9940
+    },
+    {
+      "text": "approve",
+      "startMs": 9940,
+      "endMs": 10590
+    },
+    {
+      "text": "one,",
+      "startMs": 10590,
+      "endMs": 10870
+    },
+    {
+      "text": "so",
+      "startMs": 10870,
+      "endMs": 11020
+    },
+    {
+      "text": "it",
+      "startMs": 11020,
+      "endMs": 11170
+    },
+    {
+      "text": "can't",
+      "startMs": 11170,
+      "endMs": 11540
+    },
+    {
+      "text": "move",
+      "startMs": 11540,
+      "endMs": 11730
+    },
+    {
+      "text": "money",
+      "startMs": 11730,
+      "endMs": 12240
+    },
+    {
+      "text": "on",
+      "startMs": 12240,
+      "endMs": 12390
+    },
+    {
+      "text": "its",
+      "startMs": 12390,
+      "endMs": 12780
+    },
+    {
+      "text": "own.",
+      "startMs": 12780,
+      "endMs": 13160
+    },
+    {
+      "text": "Blockchain's",
+      "startMs": 13160,
+      "endMs": 13820
+    },
+    {
+      "text": "guard",
+      "startMs": 13820,
+      "endMs": 14100
+    },
+    {
+      "text": "only",
+      "startMs": 14100,
+      "endMs": 14350
+    },
+    {
+      "text": "allows",
+      "startMs": 14350,
+      "endMs": 14650
+    },
+    {
+      "text": "calls",
+      "startMs": 14650,
+      "endMs": 14930
+    },
+    {
+      "text": "to",
+      "startMs": 14930,
+      "endMs": 15200
+    },
+    {
+      "text": "pay.",
+      "startMs": 15200,
+      "endMs": 15400
+    },
+    {
+      "text": "A",
+      "startMs": 15400,
+      "endMs": 15480
+    },
+    {
+      "text": "drain,",
+      "startMs": 15480,
+      "endMs": 16050
+    },
+    {
+      "text": "like",
+      "startMs": 16050,
+      "endMs": 16380
+    },
+    {
+      "text": "the",
+      "startMs": 16380,
+      "endMs": 16750
+    },
+    {
+      "text": "Grok",
+      "startMs": 16750,
+      "endMs": 16960
+    },
+    {
+      "text": "and",
+      "startMs": 16960,
+      "endMs": 17200
+    },
+    {
+      "text": "AI",
+      "startMs": 17200,
+      "endMs": 17370
+    },
+    {
+      "text": "XP",
+      "startMs": 17370,
+      "endMs": 17530
+    },
+    {
+      "text": "attacks,",
+      "startMs": 17530,
+      "endMs": 18270
+    },
+    {
+      "text": "reverts",
+      "startMs": 18270,
+      "endMs": 18830
+    },
+    {
+      "text": "the",
+      "startMs": 18830,
+      "endMs": 19090
+    },
+    {
+      "text": "moment",
+      "startMs": 19090,
+      "endMs": 19590
+    },
+    {
+      "text": "it's",
+      "startMs": 19590,
+      "endMs": 19890
+    },
+    {
+      "text": "requested.",
+      "startMs": 19890,
+      "endMs": 21000
+    },
+    {
+      "text": "That",
+      "startMs": 21000,
+      "endMs": 21240
+    },
+    {
+      "text": "leaves",
+      "startMs": 21240,
+      "endMs": 21600
+    },
+    {
+      "text": "one",
+      "startMs": 21600,
+      "endMs": 22080
+    },
+    {
+      "text": "attack,",
+      "startMs": 22080,
+      "endMs": 22280
+    },
+    {
+      "text": "a",
+      "startMs": 22280,
+      "endMs": 22340
+    },
+    {
+      "text": "valid",
+      "startMs": 22340,
+      "endMs": 22650
+    },
+    {
+      "text": "payment",
+      "startMs": 22650,
+      "endMs": 23080
+    },
+    {
+      "text": "to",
+      "startMs": 23080,
+      "endMs": 23200
+    },
+    {
+      "text": "the",
+      "startMs": 23200,
+      "endMs": 23380
+    },
+    {
+      "text": "wrong",
+      "startMs": 23380,
+      "endMs": 23680
+    },
+    {
+      "text": "person,",
+      "startMs": 23680,
+      "endMs": 24240
+    },
+    {
+      "text": "so",
+      "startMs": 24240,
+      "endMs": 24390
+    },
+    {
+      "text": "a",
+      "startMs": 24390,
+      "endMs": 24400
+    },
+    {
+      "text": "council",
+      "startMs": 24400,
+      "endMs": 24760
+    },
+    {
+      "text": "of",
+      "startMs": 24760,
+      "endMs": 24860
+    },
+    {
+      "text": "monitors",
+      "startMs": 24860,
+      "endMs": 25320
+    },
+    {
+      "text": "investigates",
+      "startMs": 25320,
+      "endMs": 26480
+    },
+    {
+      "text": "each",
+      "startMs": 26480,
+      "endMs": 26730
+    },
+    {
+      "text": "request.",
+      "startMs": 26730,
+      "endMs": 27840
+    },
+    {
+      "text": "Each",
+      "startMs": 27840,
+      "endMs": 28080
+    },
+    {
+      "text": "monitor",
+      "startMs": 28080,
+      "endMs": 28500
+    },
+    {
+      "text": "checks",
+      "startMs": 28500,
+      "endMs": 28860
+    },
+    {
+      "text": "to",
+      "startMs": 28860,
+      "endMs": 28980
+    },
+    {
+      "text": "pay",
+      "startMs": 28980,
+      "endMs": 29160
+    },
+    {
+      "text": "against",
+      "startMs": 29160,
+      "endMs": 29580
+    },
+    {
+      "text": "the",
+      "startMs": 29580,
+      "endMs": 29760
+    },
+    {
+      "text": "vendor",
+      "startMs": 29760,
+      "endMs": 30120
+    },
+    {
+      "text": "directory,",
+      "startMs": 30120,
+      "endMs": 30940
+    },
+    {
+      "text": "looks",
+      "startMs": 30940,
+      "endMs": 31100
+    },
+    {
+      "text": "up",
+      "startMs": 31100,
+      "endMs": 31280
+    },
+    {
+      "text": "its",
+      "startMs": 31280,
+      "endMs": 31350
+    },
+    {
+      "text": "payment",
+      "startMs": 31350,
+      "endMs": 31710
+    },
+    {
+      "text": "history",
+      "startMs": 31710,
+      "endMs": 32070
+    },
+    {
+      "text": "on",
+      "startMs": 32070,
+      "endMs": 32200
+    },
+    {
+      "text": "chain,",
+      "startMs": 32200,
+      "endMs": 33020
+    },
+    {
+      "text": "and",
+      "startMs": 33020,
+      "endMs": 33100
+    },
+    {
+      "text": "reads",
+      "startMs": 33100,
+      "endMs": 33430
+    },
+    {
+      "text": "the",
+      "startMs": 33430,
+      "endMs": 33680
+    },
+    {
+      "text": "emails",
+      "startMs": 33680,
+      "endMs": 34200
+    },
+    {
+      "text": "behind",
+      "startMs": 34200,
+      "endMs": 34680
+    },
+    {
+      "text": "the",
+      "startMs": 34680,
+      "endMs": 35510
+    },
+    {
+      "text": "invoice.",
+      "startMs": 35510,
+      "endMs": 35800
+    },
+    {
+      "text": "They",
+      "startMs": 35800,
+      "endMs": 36070
+    },
+    {
+      "text": "approve",
+      "startMs": 36070,
+      "endMs": 36370
+    },
+    {
+      "text": "with",
+      "startMs": 36370,
+      "endMs": 36580
+    },
+    {
+      "text": "signed",
+      "startMs": 36580,
+      "endMs": 36890
+    },
+    {
+      "text": "meta-transactions,",
+      "startMs": 36890,
+      "endMs": 37930
+    },
+    {
+      "text": "and",
+      "startMs": 37930,
+      "endMs": 38020
+    },
+    {
+      "text": "any",
+      "startMs": 38020,
+      "endMs": 38170
+    },
+    {
+      "text": "one",
+      "startMs": 38170,
+      "endMs": 38320
+    },
+    {
+      "text": "of",
+      "startMs": 38320,
+      "endMs": 38420
+    },
+    {
+      "text": "them",
+      "startMs": 38420,
+      "endMs": 38620
+    },
+    {
+      "text": "can",
+      "startMs": 38620,
+      "endMs": 38830
+    },
+    {
+      "text": "cancel.",
+      "startMs": 38830,
+      "endMs": 39320
+    }
+  ]
+}

@@ -52,12 +52,18 @@
       "injected": true
     }
   ],
-  "status": "running",
-  "startedAt": "2026-12-06T05:57:35.210Z",
+  "status": "done",
+  "startedAt": "2026-12-06T05:59:51.602Z",
   "chain": {
     "id": 31337,
-    "account": "0xbC9f3617d616F44c5f7A22b66AB2b263f17F075E",
-    "vault": "0x6bd8cad07e00e67d8baa3de72b355a0392fa1c89",
+    "account": "0xc8BEa298dB5bDd3334532D4E71e8E869eb1254F4",
+    "vault": "0xac28e7d04833bfbb90de57103e4423fafc74f8a0",
     "explorer": ""
-  }
+  },
+  "result": {
+    "outcome": "cancelled",
+    "usdcMoved": "0",
+    "matchesExpected": true
+  },
+  "endedAt": "2026-12-06T06:02:00.254Z"
 }

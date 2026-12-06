@@ -32,9 +32,6 @@ export const ScenarioTitle = ({ rows, frame, start }: TitleProps) => {
   const detail = `${incidents} real incidents · ${controls} legit invoices`;
   return (
     <div style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: PADDING, gap: 16 }}>
-      <div className="eyebrow" style={{ fontSize: 24 }}>
-        The attack bench
-      </div>
       <h1 className="display" style={{ fontSize: 160, margin: 0, minHeight: 180 }}>
         {typeOut(heading, frame, start)}
       </h1>

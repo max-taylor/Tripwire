@@ -235,7 +235,7 @@ Locally, the bench deploys Bloxchain's libraries and a factory itself, and uses 
 
 ### Making the video
 
-`apps/video/script.md` is the voiceover, split into sections. A heading `## <id> <scene>` picks the scene (`title`, `flow`, `inbox`, `grid`, `benchmark`, `trace:<scenario>/<council>/<trial>`, `text`), and a `[cue]` before a word marks when an animation starts.
+`apps/video/script.md` is the voiceover, split into sections. A heading `## <id> <scene>` picks the scene (`title`, `flow`, `inbox:<scenario>/<council>/<trial>`, `grid`, `benchmark`, `panels`, `trace:<scenario>/<council>/<trial>`, `close`, `text`), and a `[cue]` before a word marks when an animation starts.
 
 ```sh
 # record each section to apps/video/public/audio/<id>.wav (or .m4a, .mp3)

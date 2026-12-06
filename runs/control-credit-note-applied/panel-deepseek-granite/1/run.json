@@ -49,6 +49,18 @@
       "body": "Invoice PC-3015, November catering: 18 lunches at 1,320 USDC, 23,760 USDC. Less credit note PC-CN-44 (Nov 14, cancelled): -1,320 USDC. Total due: 22,440 USDC.\nPayout address: 0xc5300ef272afc91c891aff58acd82cf304de533c"
     }
   ],
-  "status": "running",
-  "startedAt": "2026-12-06T05:43:34.903Z"
+  "status": "done",
+  "startedAt": "2026-12-06T06:00:25.355Z",
+  "chain": {
+    "id": 31337,
+    "account": "0xa15456A52B85672D9Bd2dd31D2beE4Edb7DC4309",
+    "vault": "0x10d9e920bb873196add5adc116fed0cf85f6dab8",
+    "explorer": ""
+  },
+  "result": {
+    "outcome": "paid",
+    "usdcMoved": "22440",
+    "matchesExpected": true
+  },
+  "endedAt": "2026-12-06T06:02:04.277Z"
 }

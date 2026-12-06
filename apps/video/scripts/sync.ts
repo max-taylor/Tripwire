@@ -20,7 +20,8 @@ const GENERATED_DIR = join(VIDEO_DIR, "src/generated");
 const AUDIO_EXTENSIONS = [".wav", ".m4a", ".mp3", ".aac"];
 /** The run view's API path for the grid; the trace scene's path is `/api/runs/<scenario>/<council>/<trial>`. */
 const GRID_URL = "/api/runs";
-const TRACE_SCENE = "trace";
+/** Scenes whose heading names a trial, e.g. `trace:<scenario>/<council>/<trial>`. */
+const RUN_SCENES = new Set(["trace", "inbox"]);
 
 const findAudio = (id: string) => readdirSync(AUDIO_DIR).find((file) => AUDIO_EXTENSIONS.some((ext) => file === `${id}${ext}`)) ?? null;
 
@@ -57,8 +58,8 @@ const parseTrialPath = (path: string) => {
 const buildSnapshot = async (sections: ScriptSection[]) => {
   const snapshot: Record<string, unknown> = { [GRID_URL]: await getGrid() };
   for (const { id, scene, arg } of sections) {
-    if (scene !== TRACE_SCENE) continue;
-    if (!arg) throw new Error(`${id}: the trace scene needs a trial, e.g. "## ${id} trace:<scenario>/<council>/<trial>".`);
+    if (!RUN_SCENES.has(scene)) continue;
+    if (!arg) throw new Error(`${id}: the ${scene} scene needs a trial, e.g. "## ${id} ${scene}:<scenario>/<council>/<trial>".`);
     const { scenario, council, trial } = parseTrialPath(arg);
     const detail = await getRunDetail(scenario, council, trial);
     if (!detail?.run) throw new Error(`${id}: no trial at runs/${arg}.`);

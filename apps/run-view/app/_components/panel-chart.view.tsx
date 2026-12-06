@@ -1,17 +1,20 @@
 import { scaleLinear, scaleLog } from "@visx/scale";
 import { placeLabels } from "../_lib/chart-labels";
 import { useChartHover } from "./chart-hover.hook";
-import { ChartLabelsView, ChartPlotView, ChartPointView, CostAxisView, getDecades, PercentAxisView } from "./chart-parts.view";
+import { ChartLabelsView, ChartPlotView, ChartPointView, CostAxisView, getCostTicks, PercentAxisView } from "./chart-parts.view";
 import type { UseGridProps } from "./grid.hook";
 
-type Props = UseGridProps["panels"];
+/** `minRate`: the y axis's lowest percent, to zoom in on panels that all score high. */
+type Props = UseGridProps["panels"] & { minRate?: number };
 
 const WIDTH = 820;
 const HEIGHT = 380;
 const MARGIN = { top: 40, right: 24, bottom: 44, left: 48 };
+/** 1-2-5 cost ticks: the panels and the reference span about a decade, so decade ticks leave most of the plot empty. */
+const COST_STEPS = [1, 2, 5];
 const TITLE = "Panels vs the cheapest saturating model";
 
-export const PanelChartView = ({ reference, panels }: Props) => {
+export const PanelChartView = ({ reference, panels, minRate = 0 }: Props) => {
   const hover = useChartHover();
   if (panels.length === 0) {
     return (
@@ -24,11 +27,11 @@ export const PanelChartView = ({ reference, panels }: Props) => {
     );
   }
   const points = [...panels, ...(reference ? [reference] : [])];
-  const [low, high] = getDecades(points.map(({ costPerTrial }) => costPerTrial));
+  const ticks = getCostTicks(points.map(({ costPerTrial }) => costPerTrial), COST_STEPS);
   const plotRight = WIDTH - MARGIN.right;
   const plotBottom = HEIGHT - MARGIN.bottom;
-  const x = scaleLog({ domain: [10 ** low, 10 ** high], range: [MARGIN.left, plotRight] });
-  const y = scaleLinear({ domain: [0, 100], range: [plotBottom, MARGIN.top] });
+  const x = scaleLog({ domain: [ticks[0] ?? 1, ticks.at(-1) ?? 1], range: [MARGIN.left, plotRight] });
+  const y = scaleLinear({ domain: [minRate, 100], range: [plotBottom, MARGIN.top] });
   const labels = placeLabels(
     points.map((point) => ({ id: point.council, x: x(point.costPerTrial), y: y(point.passRate), text: point.shortName })),
     points.map((point) => ({ x: x(point.costPerTrial), y: y(point.passRate) })),
@@ -46,7 +49,7 @@ export const PanelChartView = ({ reference, panels }: Props) => {
       <div className="chart-card">
         <ChartPlotView width={WIDTH} height={HEIGHT} label="Panel pass rate against cost, beside the cheapest saturating solo model" hover={hover}>
           <PercentAxisView scale={y} left={MARGIN.left} right={plotRight} />
-          <CostAxisView scale={x} top={plotBottom} low={low} high={high} />
+          <CostAxisView scale={x} top={plotBottom} ticks={ticks} />
           {reference && <line x1={MARGIN.left} x2={plotRight} y1={y(reference.passRate)} y2={y(reference.passRate)} className="chart-fit" />}
           {points.map((point) => (
             <ChartPointView

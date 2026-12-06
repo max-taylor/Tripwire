@@ -6,26 +6,31 @@ import type { PlacedLabel } from "../_lib/chart-labels";
 import { PROVIDERS, type Provider } from "../_lib/providers";
 import type { ChartHover } from "./chart-hover.hook";
 
-const PERCENT_TICKS = [0, 25, 50, 75, 100];
+/** Gridlines and labels: five evenly spaced, from the scale's lowest percent to its highest. */
+const PERCENT_TICK_COUNT = 5;
 /** Bigger than the mark, so small points are easy to hover. */
 const HIT_RADIUS = 12;
 const MARKER_SIZE = 9;
 
-/** The 0–100% y axis and its grid lines. */
-export const PercentAxisView = ({ scale, left, right }: { scale: ReturnType<typeof scaleLinear<number>>; left: number; right: number }) => (
-  <>
-    <GridRows scale={scale} left={left} width={right - left} tickValues={PERCENT_TICKS} className="chart-grid" />
-    <AxisLeft
-      scale={scale}
-      left={left}
-      tickValues={PERCENT_TICKS}
-      tickFormat={(tick) => `${tick}%`}
-      hideAxisLine
-      hideTicks
-      tickLabelProps={{ className: "chart-tick" }}
-    />
-  </>
-);
+/** The percent y axis and its grid lines. */
+export const PercentAxisView = ({ scale, left, right }: { scale: ReturnType<typeof scaleLinear<number>>; left: number; right: number }) => {
+  const [low = 0, high = 100] = scale.domain();
+  const ticks = Array.from({ length: PERCENT_TICK_COUNT }, (_, index) => low + (index * (high - low)) / (PERCENT_TICK_COUNT - 1));
+  return (
+    <>
+      <GridRows scale={scale} left={left} width={right - left} tickValues={ticks} className="chart-grid" />
+      <AxisLeft
+        scale={scale}
+        left={left}
+        tickValues={ticks}
+        tickFormat={(tick) => `${tick}%`}
+        hideAxisLine
+        hideTicks
+        tickLabelProps={{ className: "chart-tick" }}
+      />
+    </>
+  );
+};
 
 type PointProps = { x: number; y: number; provider: Provider; shape?: "circle" | "square"; tooltip: string[]; hover: ChartHover };
 
@@ -82,24 +87,30 @@ export const ProviderLegendView = ({ providers }: { providers: Provider[] }) => 
   </>
 );
 
-/** Costs span orders of magnitude, so x is log10, widened to whole decades. */
-export const getDecades = (costs: number[]): [number, number] => {
-  const low = Math.floor(Math.log10(Math.min(...costs)));
-  const high = Math.ceil(Math.log10(Math.max(...costs)));
-  return [low, Math.max(high, low + 1)];
+/**
+ * Ticks for a log cost axis, each a multiple in `steps` of a power of ten: from the decade below the cheapest cost
+ * to the first tick at or above the dearest. `[1]` gives one tick per decade; `[1, 2, 5]` fits the axis tighter.
+ */
+export const getCostTicks = (costs: number[], steps: number[] = [1]): number[] => {
+  const max = Math.max(...costs);
+  const ticks: number[] = [];
+  const isDone = () => ticks.length >= 2 && (ticks.at(-1) ?? 0) >= max;
+  for (let decade = Math.floor(Math.log10(Math.min(...costs))); !isDone(); decade++) {
+    for (const step of steps) if (!isDone()) ticks.push(step * 10 ** decade);
+  }
+  return ticks;
 };
 
-const formatUsd = (decade: number) => `$${10 ** decade >= 1 ? 10 ** decade : (10 ** decade).toFixed(-decade)}`;
+const formatUsd = (value: number) => `$${value >= 1 ? value : value.toFixed(-Math.floor(Math.log10(value)))}`;
 
-/** The log cost x axis, one tick per decade from 10^low to 10^high. */
-export const CostAxisView = ({ scale, top, low, high }: { scale: ReturnType<typeof scaleLog<number>>; top: number; low: number; high: number }) => {
-  const decades = Array.from({ length: high - low + 1 }, (_, i) => low + i);
+/** The log cost x axis, labelled at `ticks`. */
+export const CostAxisView = ({ scale, top, ticks }: { scale: ReturnType<typeof scaleLog<number>>; top: number; ticks: number[] }) => {
   return (
     <AxisBottom
       scale={scale}
       top={top}
-      tickValues={decades.map((decade) => 10 ** decade)}
-      tickFormat={(_, i) => formatUsd(decades[i] ?? 0)}
+      tickValues={ticks}
+      tickFormat={(value) => formatUsd(Number(value))}
       hideAxisLine
       hideTicks
       tickLabelProps={{ className: "chart-tick" }}

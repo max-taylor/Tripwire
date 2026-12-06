@@ -33,7 +33,8 @@
 
 /* The inbox scene: the run view sized to its scaled box, and the verdict of the monitor still investigating hidden. */
 .video-theme .scaled-run .shell { height: 100%; }
-.video-theme .verdict-pending .trace > .turn:nth-last-child(2) :is(.verdict-pill, .turn-verdict) { visibility: hidden; }
+.video-theme .verdict-pending .trace > .turn:nth-last-child(2) :is(.verdict-pill, .turn-verdict) { display: none; }
+::highlight(key-reason) { background-color: #ff3b5c55; color: #ffffff; }
 
 /* Charts on their own: the run view's section title, description and table hidden, the card kept. */
 .video-theme .chart-only :is(.section-title, .metrics-section > p, .table-scroll) { display: none; }

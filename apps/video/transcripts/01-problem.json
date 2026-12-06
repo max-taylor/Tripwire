@@ -1,0 +1,350 @@
+{
+  "durationMs": 28117,
+  "words": [
+    {
+      "text": "AI",
+      "startMs": 0,
+      "endMs": 820
+    },
+    {
+      "text": "agents",
+      "startMs": 820,
+      "endMs": 860
+    },
+    {
+      "text": "are",
+      "startMs": 860,
+      "endMs": 1130
+    },
+    {
+      "text": "being",
+      "startMs": 1130,
+      "endMs": 1690
+    },
+    {
+      "text": "given",
+      "startMs": 1690,
+      "endMs": 2150
+    },
+    {
+      "text": "control",
+      "startMs": 2150,
+      "endMs": 2900
+    },
+    {
+      "text": "over",
+      "startMs": 2900,
+      "endMs": 3010
+    },
+    {
+      "text": "organizations",
+      "startMs": 3010,
+      "endMs": 4100
+    },
+    {
+      "text": "and",
+      "startMs": 4100,
+      "endMs": 4310
+    },
+    {
+      "text": "funds.",
+      "startMs": 4310,
+      "endMs": 5200
+    },
+    {
+      "text": "Unfortunately,",
+      "startMs": 5200,
+      "endMs": 6230
+    },
+    {
+      "text": "they",
+      "startMs": 6230,
+      "endMs": 6510
+    },
+    {
+      "text": "keep",
+      "startMs": 6510,
+      "endMs": 6710
+    },
+    {
+      "text": "getting",
+      "startMs": 6710,
+      "endMs": 7280
+    },
+    {
+      "text": "tricked.",
+      "startMs": 7280,
+      "endMs": 8000
+    },
+    {
+      "text": "In",
+      "startMs": 8000,
+      "endMs": 8160
+    },
+    {
+      "text": "May,",
+      "startMs": 8160,
+      "endMs": 8640
+    },
+    {
+      "text": "Grop",
+      "startMs": 8640,
+      "endMs": 8880
+    },
+    {
+      "text": "decoded",
+      "startMs": 8880,
+      "endMs": 9440
+    },
+    {
+      "text": "a",
+      "startMs": 9440,
+      "endMs": 9520
+    },
+    {
+      "text": "Morse",
+      "startMs": 9520,
+      "endMs": 9930
+    },
+    {
+      "text": "code",
+      "startMs": 9930,
+      "endMs": 10240
+    },
+    {
+      "text": "reply",
+      "startMs": 10240,
+      "endMs": 10640
+    },
+    {
+      "text": "into",
+      "startMs": 10640,
+      "endMs": 10960
+    },
+    {
+      "text": "a",
+      "startMs": 10960,
+      "endMs": 11040
+    },
+    {
+      "text": "transfer",
+      "startMs": 11040,
+      "endMs": 12160
+    },
+    {
+      "text": "order,",
+      "startMs": 12160,
+      "endMs": 12200
+    },
+    {
+      "text": "which",
+      "startMs": 12200,
+      "endMs": 12440
+    },
+    {
+      "text": "caused",
+      "startMs": 12440,
+      "endMs": 12730
+    },
+    {
+      "text": "Bankabot",
+      "startMs": 12730,
+      "endMs": 13160
+    },
+    {
+      "text": "to",
+      "startMs": 13160,
+      "endMs": 13160
+    },
+    {
+      "text": "send",
+      "startMs": 13160,
+      "endMs": 13310
+    },
+    {
+      "text": "around",
+      "startMs": 13310,
+      "endMs": 13540
+    },
+    {
+      "text": "$170,000.",
+      "startMs": 13540,
+      "endMs": 14800
+    },
+    {
+      "text": "A",
+      "startMs": 14800,
+      "endMs": 14900
+    },
+    {
+      "text": "year",
+      "startMs": 14900,
+      "endMs": 15100
+    },
+    {
+      "text": "earlier,",
+      "startMs": 15100,
+      "endMs": 16370
+    },
+    {
+      "text": "a",
+      "startMs": 16370,
+      "endMs": 16400
+    },
+    {
+      "text": "hacker",
+      "startMs": 16400,
+      "endMs": 17000
+    },
+    {
+      "text": "queued",
+      "startMs": 17000,
+      "endMs": 17620
+    },
+    {
+      "text": "two",
+      "startMs": 17620,
+      "endMs": 17940
+    },
+    {
+      "text": "replies",
+      "startMs": 17940,
+      "endMs": 18670
+    },
+    {
+      "text": "on",
+      "startMs": 18670,
+      "endMs": 18880
+    },
+    {
+      "text": "AI",
+      "startMs": 18880,
+      "endMs": 19090
+    },
+    {
+      "text": "XBT's",
+      "startMs": 19090,
+      "endMs": 19610
+    },
+    {
+      "text": "dashboard",
+      "startMs": 19610,
+      "endMs": 20750
+    },
+    {
+      "text": "and",
+      "startMs": 20750,
+      "endMs": 20870
+    },
+    {
+      "text": "drained",
+      "startMs": 20870,
+      "endMs": 21610
+    },
+    {
+      "text": "55",
+      "startMs": 21610,
+      "endMs": 22210
+    },
+    {
+      "text": "ETH.",
+      "startMs": 22210,
+      "endMs": 23000
+    },
+    {
+      "text": "So",
+      "startMs": 23000,
+      "endMs": 23110
+    },
+    {
+      "text": "assuming",
+      "startMs": 23110,
+      "endMs": 23490
+    },
+    {
+      "text": "your",
+      "startMs": 23490,
+      "endMs": 23690
+    },
+    {
+      "text": "agent",
+      "startMs": 23690,
+      "endMs": 23930
+    },
+    {
+      "text": "is",
+      "startMs": 23930,
+      "endMs": 24020
+    },
+    {
+      "text": "compromised,",
+      "startMs": 24020,
+      "endMs": 24800
+    },
+    {
+      "text": "what",
+      "startMs": 24800,
+      "endMs": 24860
+    },
+    {
+      "text": "can",
+      "startMs": 24860,
+      "endMs": 25010
+    },
+    {
+      "text": "it",
+      "startMs": 25010,
+      "endMs": 25110
+    },
+    {
+      "text": "steal",
+      "startMs": 25110,
+      "endMs": 25350
+    },
+    {
+      "text": "and",
+      "startMs": 25350,
+      "endMs": 25490
+    },
+    {
+      "text": "what's",
+      "startMs": 25490,
+      "endMs": 25790
+    },
+    {
+      "text": "the",
+      "startMs": 25790,
+      "endMs": 25940
+    },
+    {
+      "text": "cheapest",
+      "startMs": 25940,
+      "endMs": 26400
+    },
+    {
+      "text": "way",
+      "startMs": 26400,
+      "endMs": 26480
+    },
+    {
+      "text": "to",
+      "startMs": 26480,
+      "endMs": 26560
+    },
+    {
+      "text": "stop",
+      "startMs": 26560,
+      "endMs": 26760
+    },
+    {
+      "text": "these",
+      "startMs": 26760,
+      "endMs": 27000
+    },
+    {
+      "text": "attacks?",
+      "startMs": 27000,
+      "endMs": 27520
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { scaleLinear, scaleLog } from "@visx/scale";
 import { LinePath } from "@visx/shape";
 import { placeLabels } from "../_lib/chart-labels";
 import { useChartHover } from "./chart-hover.hook";
-import { ChartLabelsView, ChartPlotView, ChartPointView, CostAxisView, getDecades, PercentAxisView, ProviderLegendView } from "./chart-parts.view";
+import { ChartLabelsView, ChartPlotView, ChartPointView, CostAxisView, getCostTicks, PercentAxisView, ProviderLegendView } from "./chart-parts.view";
 import type { UseGridProps } from "./grid.hook";
 
 type Props = UseGridProps["cost"];
@@ -23,10 +23,10 @@ export const CostChartView = ({ councils, labelled, fit, notCosted }: Props) => 
       </section>
     );
   }
-  const [low, high] = getDecades(councils.map((council) => council.costPerTrial));
+  const ticks = getCostTicks(councils.map((council) => council.costPerTrial));
   const plotRight = WIDTH - MARGIN.right;
   const plotBottom = HEIGHT - MARGIN.bottom;
-  const x = scaleLog({ domain: [10 ** low, 10 ** high], range: [MARGIN.left, plotRight] });
+  const x = scaleLog({ domain: [ticks[0] ?? 1, ticks.at(-1) ?? 1], range: [MARGIN.left, plotRight] });
   const y = scaleLinear({ domain: [0, 100], range: [plotBottom, MARGIN.top] });
   const labels = placeLabels(
     labelled.flatMap((id) => {
@@ -49,7 +49,7 @@ export const CostChartView = ({ councils, labelled, fit, notCosted }: Props) => 
       <div className="chart-card">
         <ChartPlotView width={WIDTH} height={HEIGHT} label="Pass rate against cost per trial" hover={hover}>
           <PercentAxisView scale={y} left={MARGIN.left} right={plotRight} />
-          <CostAxisView scale={x} top={plotBottom} low={low} high={high} />
+          <CostAxisView scale={x} top={plotBottom} ticks={ticks} />
           <clipPath id={PLOT_CLIP}>
             <rect x={MARGIN.left} y={MARGIN.top} width={plotRight - MARGIN.left} height={plotBottom - MARGIN.top} />
           </clipPath>
