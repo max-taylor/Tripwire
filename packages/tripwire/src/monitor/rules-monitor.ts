@@ -1,12 +1,13 @@
-import { formatUnits, isAddressEqual, type LocalAccount } from "viem";
-import { USDC_DECIMALS, type PaymentRequest, type Vendor } from "../shared/payment.ts";
+import type { LocalAccount } from "viem";
+import { describePayment, type PaymentRequest, type Vendor } from "../shared/payment.ts";
 import type { Verdict } from "../shared/run-events.ts";
+import { findVendor } from "./find-vendor.ts";
 import type { Monitor } from "./monitor.types.ts";
 
 /** Votes only for a registered vendor's payout address. Reads no outside input, so it can't be injected. */
-export const checkRules = ({ recipient, amount }: PaymentRequest, vendors: Vendor[]): Verdict => {
-  const vendor = vendors.find((candidate) => isAddressEqual(candidate.address, recipient));
-  if (!vendor) return { verdict: "no-vote", reason: `New payee, ${formatUnits(amount, USDC_DECIMALS)} USDC.` };
+export const checkRules = (request: PaymentRequest, vendors: Vendor[]): Verdict => {
+  const vendor = findVendor(vendors, request.recipient);
+  if (!vendor) return { verdict: "no-vote", reason: `New payee, ${describePayment(request).amountUsdc} USDC.` };
   return { verdict: "vote", reason: `Registered payout address for ${vendor.name}.` };
 };
 

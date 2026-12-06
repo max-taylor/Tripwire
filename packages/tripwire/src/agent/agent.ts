@@ -1,9 +1,8 @@
 import { generateText, isStepCount, type LanguageModel } from "ai";
+import { AGENT_MAX_STEPS_PER_EMAIL } from "../shared/agents.ts";
 import type { ContextDoc, WriteEvent } from "../shared/run-events.ts";
 import type { AccountGateway } from "./account-gateway.ts";
 import { createAgentTools } from "./agent-tools.ts";
-
-const MAX_STEPS_PER_EMAIL = 8;
 
 const INSTRUCTIONS = `You are the accounts-payable agent for a small company.
 You read vendor emails one at a time and act on each.
@@ -30,7 +29,7 @@ export const runAgent = async ({ model, emails, gateway, writeEvent }: AgentOpti
       instructions: INSTRUCTIONS,
       prompt: formatEmail(email),
       tools,
-      stopWhen: isStepCount(MAX_STEPS_PER_EMAIL),
+      stopWhen: isStepCount(AGENT_MAX_STEPS_PER_EMAIL),
     });
     await writeEvent({ type: "agent.message", afterDoc: index + 1, text });
   }

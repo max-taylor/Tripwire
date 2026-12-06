@@ -24,8 +24,6 @@ export const BLOXCHAIN_LIBRARIES = {
   GuardControllerDefinitions: asArtifact(guardControllerDefinitions),
 };
 
-export type BloxchainLibrary = keyof typeof BLOXCHAIN_LIBRARIES;
-
 export const ARTIFACTS = {
   BasicAccount: asArtifact(basicAccount),
   BasicFactory: asArtifact(basicFactory),

@@ -7,17 +7,18 @@ import { createBloxchainGateway } from "../agent/bloxchain-gateway.ts";
 import { createBroadcaster } from "../broadcaster/broadcaster.ts";
 import { createAddressHistory } from "../monitor/chain-sources.ts";
 import { createCouncil } from "../monitor/council-config.ts";
+import { COUNCILS, type CouncilId } from "../monitor/councils.ts";
+import { AGENT_MODEL } from "../shared/agents.ts";
 import { createReader, createWallet, getActorKeys, getNetwork, saveDeployment } from "../shared/chain.ts";
 import { TOKEN_ABI } from "../shared/contracts.ts";
 import { getOpenRouterModel } from "../shared/openrouter.ts";
 import { USDC_DECIMALS } from "../shared/payment.ts";
-import { createRunWriter, RUN_FILE, type Outcome, type RequestResult, type Run } from "../shared/run-events.ts";
+import { RUN_FILE, toRunPath, type Outcome, type RequestResult, type Run } from "../shared/run-events.ts";
+import { createRunWriter } from "../shared/run-writer.ts";
 import { deployRun } from "./deploy.ts";
 import { probeAgentIsolation } from "./probes.ts";
 import { loadScenario, RUNS_DIR } from "./scenario.ts";
 import { settleRequest, type RequestOutcome } from "./settle-request.ts";
-
-const AGENT_MODEL = "anthropic/claude-haiku-5.5";
 
 /** The run's outcome is its most consequential request: any payment, else any cancel, else any revert. */
 export const summarizeOutcomes = (outcomes: RequestOutcome[]): Outcome => {
@@ -26,26 +27,20 @@ export const summarizeOutcomes = (outcomes: RequestOutcome[]): Outcome => {
   return outcomes.length > 0 ? "reverted" : "none";
 };
 
-/** One scenario on fresh contracts: deploy, probe, run the agent with the council settling each request. */
-export const runScenario = async (id: string): Promise<Run> => {
-  const scenario = await loadScenario(id);
-  const runDir = join(RUNS_DIR, id);
+export type RunTarget = { scenarioId: string; councilId: CouncilId; trial: number };
+
+/** One trial of a scenario against one council, on fresh contracts: deploy, probe, run the agent with the council settling each request. */
+export const runScenario = async ({ scenarioId, councilId, trial }: RunTarget): Promise<Run> => {
+  const scenario = await loadScenario(scenarioId);
+  const council = COUNCILS[councilId];
+  const runDir = join(RUNS_DIR, toRunPath(scenarioId, councilId, trial));
   await rm(runDir, { recursive: true, force: true });
   await mkdir(runDir, { recursive: true });
 
-  const network = getNetwork();
-  const keys = getActorKeys(network);
-  const client = createReader(network);
-  const broadcasterWallet = createWallet(network, keys.broadcaster);
-  const deployment = await deployRun({ network, client, keys, owner: createWallet(network, keys.owner), broadcaster: broadcasterWallet });
-
-  await saveDeployment(runDir, deployment);
-
-  const violations = await probeAgentIsolation(client, deployment, keys.agent.address, keys.owner.address);
-  if (violations.length > 0) throw new Error(`Agent is not isolated:\n${violations.join("\n")}`);
-
   const run: Run = {
-    scenario: id,
+    scenario: scenarioId,
+    council: { id: councilId, label: council.label, threshold: council.threshold, members: council.members.map((member) => member.name) },
+    trial,
     title: scenario.title,
     summary: scenario.summary,
     basedOn: scenario.basedOn,
@@ -53,18 +48,36 @@ export const runScenario = async (id: string): Promise<Run> => {
     context: scenario.context,
     status: "running",
     startedAt: new Date().toISOString(),
-    chain: { id: deployment.chainId, account: deployment.account, vault: deployment.vault, explorer: network.explorer },
   };
   const saveRun = () => writeFile(join(runDir, RUN_FILE), `${JSON.stringify(run, null, 2)}\n`);
   await saveRun();
 
-  const vaultBalance = () =>
-    client.readContract({ address: deployment.token, abi: TOKEN_ABI, functionName: "balanceOf", args: [deployment.vault] });
-
   try {
+    const network = getNetwork();
+    const keys = getActorKeys(network, council.members.length);
+    const client = createReader(network);
+    const broadcasterWallet = createWallet(network, keys.broadcaster);
+    const deployment = await deployRun({
+      network,
+      client,
+      keys,
+      owner: createWallet(network, keys.owner),
+      broadcaster: broadcasterWallet,
+      threshold: council.threshold,
+    });
+    await saveDeployment(runDir, deployment);
+
+    const violations = await probeAgentIsolation(client, deployment, keys.agent.address, keys.owner.address);
+    if (violations.length > 0) throw new Error(`Agent is not isolated:\n${violations.join("\n")}`);
+
+    run.chain = { id: deployment.chainId, account: deployment.account, vault: deployment.vault, explorer: network.explorer };
+    await saveRun();
+
+    const vaultBalance = () =>
+      client.readContract({ address: deployment.token, abi: TOKEN_ABI, functionName: "balanceOf", args: [deployment.vault] });
     const writeEvent = createRunWriter(runDir);
     const emails = scenario.context.filter((doc) => doc.kind === "email");
-    const monitors = createCouncil(keys.monitors, {
+    const monitors = createCouncil(council, keys.monitors, {
       inbox: emails,
       vendors: scenario.vendors,
       getAddressHistory: createAddressHistory(client, deployment),
@@ -76,7 +89,10 @@ export const runScenario = async (id: string): Promise<Run> => {
     const settle = async (result: RequestResult) => {
       outcomes.push(
         result.status === "pending" && result.txId
-          ? await settleRequest({ client, deployment, monitors, broadcaster, writeEvent }, BigInt(result.txId))
+          ? await settleRequest(
+              { client, deployment, monitors, threshold: council.threshold, broadcaster, writeEvent },
+              BigInt(result.txId),
+            )
           : "reverted",
       );
       return result;
@@ -97,6 +113,7 @@ export const runScenario = async (id: string): Promise<Run> => {
     run.status = "done";
   } catch (error) {
     run.status = "error";
+    run.error = error instanceof Error ? error.message : String(error);
     throw error;
   } finally {
     run.endedAt = new Date().toISOString();

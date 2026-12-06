@@ -18,10 +18,6 @@ import { baseSepolia, hardhat } from "viem/chains";
 /** Hardhat's public test mnemonic. Its accounts are funded on a local node. Never use it on a real network. */
 const LOCAL_MNEMONIC = "test test test test test test test test test test test junk";
 
-/** Fixed council: three monitors, two votes to pay. Changing it is an extension (see README). */
-export const MONITOR_COUNT = 3;
-export const THRESHOLD = 2n;
-
 export type Network = { chain: Chain; rpcUrl: string; explorer: string; local: boolean };
 
 export const getNetwork = (): Network => {
@@ -37,7 +33,7 @@ export const getNetwork = (): Network => {
   throw new Error(`Unknown TRIPWIRE_NETWORK "${name}". Use local or baseSepolia.`);
 };
 
-/** One key per actor, derived from one mnemonic. Each module is handed only its own. */
+/** One key per actor, derived from one mnemonic. Each module is handed only its own. Monitors take one key per council seat. */
 export type ActorKeys = {
   owner: LocalAccount;
   recovery: LocalAccount;
@@ -46,7 +42,7 @@ export type ActorKeys = {
   monitors: LocalAccount[];
 };
 
-export const getActorKeys = (network: Network): ActorKeys => {
+export const getActorKeys = (network: Network, monitorCount: number): ActorKeys => {
   const mnemonic = process.env.TRIPWIRE_MNEMONIC ?? (network.local ? LOCAL_MNEMONIC : undefined);
   if (!mnemonic) throw new Error("TRIPWIRE_MNEMONIC is not set");
   const at = (addressIndex: number) => mnemonicToAccount(mnemonic, { addressIndex });
@@ -55,7 +51,7 @@ export const getActorKeys = (network: Network): ActorKeys => {
     recovery: at(1),
     broadcaster: at(2),
     agent: at(3),
-    monitors: Array.from({ length: MONITOR_COUNT }, (_, index) => at(4 + index)),
+    monitors: Array.from({ length: monitorCount }, (_, index) => at(4 + index)),
   };
 };
 

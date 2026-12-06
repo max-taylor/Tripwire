@@ -11,7 +11,7 @@ import {
   TX_ACTION,
   type TxAction,
 } from "../shared/bloxchain.ts";
-import { MONITOR_COUNT, sendTx, THRESHOLD, type ActorKeys, type Deployment, type Network, type Wallet } from "../shared/chain.ts";
+import { sendTx, type ActorKeys, type Deployment, type Network, type Wallet } from "../shared/chain.ts";
 import {
   ACCOUNT_ABI,
   ARTIFACTS,
@@ -36,7 +36,15 @@ type ConfigAction = { actionType: number; data: Hex };
 
 const CONFIG_BATCH = [{ type: "tuple[]", components: [{ type: "uint8", name: "actionType" }, { type: "bytes", name: "data" }] }] as const;
 
-export type DeployDeps = { network: Network; client: PublicClient; keys: ActorKeys; owner: Wallet; broadcaster: Wallet };
+export type DeployDeps = {
+  network: Network;
+  client: PublicClient;
+  keys: ActorKeys;
+  owner: Wallet;
+  broadcaster: Wallet;
+  /** Votes the vault needs to pay. The council size is `keys.monitors.length`. */
+  threshold: number;
+};
 
 const deploy = async ({ client, owner }: DeployDeps, artifact: Artifact, args: unknown[] = [], bytecode = artifact.bytecode) => {
   const hash = await owner.deployContract({ abi: artifact.abi, bytecode, args });
@@ -59,6 +67,9 @@ const deployLocalFactory = async (deps: DeployDeps): Promise<Address> => {
   const template = await deploy(deps, ARTIFACTS.BasicAccount, [], linkBytecode(ARTIFACTS.BasicAccount, libraries));
   return (await deploy(deps, ARTIFACTS.BasicFactory, [template.address])).address;
 };
+
+/** The factory is the same for every run, so a bench process deploys it once. */
+let localFactory: Promise<Address> | undefined;
 
 const cloneAccount = async (deps: DeployDeps, factory: Address): Promise<Address> => {
   const args = [deps.keys.owner.address, deps.keys.broadcaster.address, deps.keys.recovery.address, TIMELOCK_SECONDS] as const;
@@ -153,7 +164,7 @@ const addWallet = (role: Hex, wallet: Address): ConfigAction => ({
 /** The permission model from the README. `probeAgentIsolation` checks the agent's half of it. */
 const roleActions = (keys: ActorKeys): ConfigAction[] => [
   createRole("AGENT", 1),
-  createRole("MONITOR", MONITOR_COUNT),
+  createRole("MONITOR", keys.monitors.length),
   addWallet(ROLES.AGENT, keys.agent.address),
   ...keys.monitors.map((monitor) => addWallet(ROLES.MONITOR, monitor.address)),
   // Agent: request pay through executeWithTimeLock. Nothing else.
@@ -171,12 +182,17 @@ const roleActions = (keys: ActorKeys): ConfigAction[] => [
 
 /** Fresh account, token and vault for one run, configured so only the council can pay. */
 export const deployRun = async (deps: DeployDeps): Promise<Deployment> => {
-  const factory = deps.network.local ? await deployLocalFactory(deps) : OFFICIAL_FACTORY;
+  const factory = deps.network.local
+    ? await (localFactory ??= deployLocalFactory(deps).catch((error: unknown) => {
+        localFactory = undefined;
+        throw error;
+      }))
+    : OFFICIAL_FACTORY;
   const fromBlock = await deps.client.getBlockNumber();
   const account = await cloneAccount(deps, factory);
   const token = (await deploy(deps, ARTIFACTS.MockUSDC)).address;
   const vault = (
-    await deploy(deps, ARTIFACTS.InvoiceVault, [token, account, ROLES.MONITOR, THRESHOLD, deps.keys.owner.address])
+    await deploy(deps, ARTIFACTS.InvoiceVault, [token, account, ROLES.MONITOR, BigInt(deps.threshold), deps.keys.owner.address])
   ).address;
   await send(deps, deps.owner, token, encodeFunctionData({ abi: TOKEN_ABI, functionName: "mint", args: [vault, VAULT_FUNDING] }));
 

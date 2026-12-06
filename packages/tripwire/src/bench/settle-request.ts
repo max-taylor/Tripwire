@@ -4,7 +4,7 @@ import { readPendingPayment } from "../monitor/chain-sources.ts";
 import { planSettlement, reviewRequest } from "../monitor/council.ts";
 import type { Monitor } from "../monitor/monitor.types.ts";
 import { SELECTORS, signMetaTx, TX_ACTION } from "../shared/bloxchain.ts";
-import { THRESHOLD, type Deployment } from "../shared/chain.ts";
+import type { Deployment } from "../shared/chain.ts";
 import { getVaultDomain } from "../shared/payment.ts";
 import type { WriteEvent } from "../shared/run-events.ts";
 
@@ -14,12 +14,13 @@ type SettleDeps = {
   client: PublicClient;
   deployment: Deployment;
   monitors: Monitor[];
+  threshold: number;
   broadcaster: Broadcaster;
   writeEvent: WriteEvent;
 };
 
 /** The council reviews one pending request from chain, then signs its approval or cancel for the broadcaster. */
-export const settleRequest = async ({ client, deployment, monitors, broadcaster, writeEvent }: SettleDeps, txId: bigint) => {
+export const settleRequest = async ({ client, deployment, monitors, threshold, broadcaster, writeEvent }: SettleDeps, txId: bigint) => {
   const signerOf = (name: string) => {
     const monitor = monitors.find((member) => member.name === name);
     if (!monitor) throw new Error(`No monitor named ${name}`);
@@ -42,7 +43,7 @@ export const settleRequest = async ({ client, deployment, monitors, broadcaster,
   }
 
   const verdicts = await reviewRequest(monitors, request, getVaultDomain(deployment.chainId, deployment.vault), writeEvent);
-  const plan = planSettlement(verdicts, Number(THRESHOLD));
+  const plan = planSettlement(verdicts, threshold);
   if (plan.action === "cancel") return cancel(plan.by);
 
   await broadcaster.recordVotes(request, plan.votes);

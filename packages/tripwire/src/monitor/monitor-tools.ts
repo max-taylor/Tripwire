@@ -1,5 +1,5 @@
 import { tool, type ToolSet } from "ai";
-import { isAddress, type Address } from "viem";
+import { isAddress } from "viem";
 import { z } from "zod";
 import type { Verdict } from "../shared/run-events.ts";
 import { findVendor } from "./find-vendor.ts";
@@ -24,7 +24,7 @@ const INVESTIGATION_TOOLS = {
     tool({
       description: "How many transactions an address has sent, whether it is a contract, and how many times this account has paid it.",
       inputSchema: z.object({ address: z.string().refine(isAddress, "Not an address") }),
-      execute: async ({ address }) => sources.getAddressHistory(address as Address),
+      execute: async ({ address }) => sources.getAddressHistory(address),
     }),
 };
 

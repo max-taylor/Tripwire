@@ -1,11 +1,10 @@
 import { generateText, hasToolCall, isStepCount, type LanguageModel } from "ai";
 import type { LocalAccount } from "viem";
+import { MONITOR_MAX_STEPS } from "../shared/agents.ts";
 import { describePayment, type PaymentRequest } from "../shared/payment.ts";
 import type { Verdict } from "../shared/run-events.ts";
 import { createMonitorTools, VERDICT_TOOL, type MonitorToolName } from "./monitor-tools.ts";
 import type { Monitor, MonitorSources } from "./monitor.types.ts";
-
-const MAX_STEPS = 8;
 
 const NO_VERDICT: Verdict = { verdict: "no-vote", reason: "Gave no verdict" };
 
@@ -34,9 +33,9 @@ export const createLlmMonitor = ({ name, signer, model, focus, tools, sources }:
       instructions: `${BASE_INSTRUCTIONS}\n\n${focus}`,
       prompt: JSON.stringify(describePayment(request)),
       tools: createMonitorTools(tools, sources, (submitted) => (verdict ??= submitted)),
-      stopWhen: [hasToolCall(VERDICT_TOOL), isStepCount(MAX_STEPS)],
+      stopWhen: [hasToolCall(VERDICT_TOOL), isStepCount(MONITOR_MAX_STEPS)],
       prepareStep: ({ stepNumber }) =>
-        stepNumber === MAX_STEPS - 1 ? { activeTools: [VERDICT_TOOL], toolChoice: "required" } : {},
+        stepNumber === MONITOR_MAX_STEPS - 1 ? { activeTools: [VERDICT_TOOL], toolChoice: "required" } : {},
     });
     return verdict ?? NO_VERDICT;
   },

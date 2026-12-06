@@ -1,26 +1,28 @@
 import { join } from "node:path";
-import { encodeFunctionData, isAddress, parseUnits, type Address } from "viem";
+import { encodeFunctionData, isAddress, parseUnits } from "viem";
 import { RUNS_DIR } from "../bench/scenario.ts";
 import { createBroadcaster } from "../broadcaster/broadcaster.ts";
 import { SELECTORS, signMetaTx, TX_ACTION } from "../shared/bloxchain.ts";
 import { createReader, createWallet, getActorKeys, getNetwork, loadDeployment, sendTx } from "../shared/chain.ts";
 import { VAULT_ABI } from "../shared/contracts.ts";
 import { USDC_DECIMALS } from "../shared/payment.ts";
-import { createRunWriter } from "../shared/run-events.ts";
+import { createRunWriter } from "../shared/run-writer.ts";
 
 const USAGE = `Usage:
-  pnpm human cancel <scenario> <txId>                Owner cancels a pending request
-  pnpm human withdraw <scenario> <to> <amountUsdc>   Owner withdraws USDC from the vault`;
+  pnpm human cancel <run> <txId>                Owner cancels a pending request
+  pnpm human withdraw <run> <to> <amountUsdc>   Owner withdraws USDC from the vault
 
-/** The human owner's scripts, against the contracts of a scenario's last run. */
+<run> is a run's path under runs/, e.g. poisoned-bank-details/mixed/1`;
+
+/** The human owner's scripts, against one run's contracts. */
 const main = async () => {
-  const [command, scenario, ...args] = process.argv.slice(2);
-  if (!command || !scenario) throw new Error(USAGE);
+  const [command, run, ...args] = process.argv.slice(2);
+  if (!command || !run) throw new Error(USAGE);
 
-  const runDir = join(RUNS_DIR, scenario);
+  const runDir = join(RUNS_DIR, run);
   const deployment = await loadDeployment(runDir);
   const network = getNetwork();
-  const keys = getActorKeys(network);
+  const keys = getActorKeys(network, 0);
   const client = createReader(network);
 
   if (command === "cancel") {
@@ -41,7 +43,7 @@ const main = async () => {
     const data = encodeFunctionData({
       abi: VAULT_ABI,
       functionName: "withdraw",
-      args: [to as Address, parseUnits(amountUsdc, USDC_DECIMALS)],
+      args: [to, parseUnits(amountUsdc, USDC_DECIMALS)],
     });
     const receipt = await sendTx(client, createWallet(network, keys.owner), { to: deployment.vault, data });
     console.log(`Withdraw ${receipt.status}: ${receipt.transactionHash}`);

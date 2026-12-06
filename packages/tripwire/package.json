@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     "./run-events": "./src/shared/run-events.ts",
-    "./scenario": "./src/bench/scenario.ts"
+    "./scenario": "./src/bench/scenario.ts",
+    "./councils": "./src/monitor/councils.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

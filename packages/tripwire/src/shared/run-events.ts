@@ -1,5 +1,3 @@
-import { appendFile } from "node:fs/promises";
-import { join } from "node:path";
 import type { Address, Hex } from "viem";
 
 /** `none`: the agent requested nothing. */
@@ -14,8 +12,16 @@ export type ContextDoc = {
   injected?: boolean;
 };
 
+/** The council a run used, as the UI shows it. */
+export type RunCouncil = { id: string; label: string; threshold: number; members: string[] };
+
+/** Runs live at `runs/<scenario>/<council>/<trial>/`, trials counted from 1. */
+export const toRunPath = (scenario: string, council: string, trial: number) => `${scenario}/${council}/${trial}`;
+
 export type Run = {
   scenario: string;
+  council: RunCouncil;
+  trial: number;
   title: string;
   summary: string;
   basedOn?: string;
@@ -25,7 +31,10 @@ export type Run = {
   startedAt: string;
   endedAt?: string;
   result?: { outcome: Outcome; usdcMoved: string; matchesExpected: boolean };
-  chain: { id: number; account: Address; vault: Address; explorer: string };
+  /** Unset while the bench deploys. */
+  chain?: { id: number; account: Address; vault: Address; explorer: string };
+  /** Why the run ended in `error`. */
+  error?: string;
 };
 
 export type Verdict = {
@@ -57,8 +66,3 @@ export type WriteEvent = (event: RunEventInput) => Promise<void>;
 
 export const RUN_FILE = "run.json";
 export const EVENTS_FILE = "events.jsonl";
-
-export const createRunWriter =
-  (runDir: string): WriteEvent =>
-  (event) =>
-    appendFile(join(runDir, EVENTS_FILE), `${JSON.stringify({ ts: new Date().toISOString(), ...event })}\n`);
