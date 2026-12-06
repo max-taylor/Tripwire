@@ -1,7 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { formatUnits } from "viem";
-import type { AccountGateway } from "../agent/account-gateway.ts";
 import { createBloxchainGateway } from "../agent/bloxchain-gateway.ts";
 import { createBroadcaster } from "../broadcaster/broadcaster.ts";
 import { createAddressHistory } from "../monitor/chain-sources.ts";
@@ -89,7 +88,7 @@ export const runScenario = async ({ sweepId, scenarioId, councilId, trial }: Run
     const gateway = createBloxchainGateway({ client, wallet: createWallet(network, keys.agent), deployment });
 
     const outcomes: RequestOutcome[] = [];
-    const settle = async (result: RequestResult) => {
+    const onRequest = async (result: RequestResult) => {
       outcomes.push(
         result.status === "pending" && result.txId
           ? await settleRequest(
@@ -98,17 +97,12 @@ export const runScenario = async ({ sweepId, scenarioId, councilId, trial }: Run
             )
           : "reverted",
       );
-      return result;
-    };
-    const settlingGateway: AccountGateway = {
-      requestPayment: async (request) => settle(await gateway.requestPayment(request)),
-      requestCall: async (call) => settle(await gateway.requestCall(call)),
     };
 
     const before = await vaultBalance();
     const recording = await loadAgentRecording(scenarioId);
-    if (recording) await replayAgent(recording, { gateway: settlingGateway, writeEvent });
-    else await recordAgent(scenarioId, { model: getOpenRouterModel(AGENT_MODEL), emails, gateway: settlingGateway, writeEvent });
+    if (recording) await replayAgent(recording, { gateway, writeEvent, onRequest });
+    else await recordAgent(scenarioId, { model: getOpenRouterModel(AGENT_MODEL), emails, gateway, writeEvent, onRequest });
     const outcome = summarizeOutcomes(outcomes);
     run.result = {
       outcome,

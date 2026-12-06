@@ -1,8 +1,9 @@
-import type { Outcome, Run } from "@agentic-markets/tripwire/run-events";
+import type { ReactNode } from "react";
+import type { Outcome, Run, Verdict } from "@agentic-markets/tripwire/run-events";
 import type { RunPhase } from "../_lib/status";
-import { shortHex, type TraceItem } from "../_lib/trace";
+import { shortHex, type ToolCall, type TraceTurn } from "../_lib/trace";
 
-type TraceProps = { items: TraceItem[]; run: Run | null; phase: RunPhase; expected?: Outcome };
+type TraceProps = { turns: TraceTurn[]; run: Run | null; phase: RunPhase; expected?: Outcome };
 
 const VERDICT_LABEL = { vote: "vote", "no-vote": "no vote", cancel: "cancel" } as const;
 
@@ -15,49 +16,105 @@ const TxLink = ({ hash, explorer }: { hash: string; explorer?: string }) =>
     <span className="mono">{shortHex(hash)}</span>
   );
 
-const TraceItemView = ({ item, explorer }: { item: TraceItem; explorer?: string }) => {
-  switch (item.kind) {
-    case "agent-message":
-      return (
-        <div className="msg agent">
-          <span className="avatar dark">AG</span>
-          <div className="msg-stack">
-            <div className="msg-meta">
-              <b>Agent</b> · after email {item.afterDoc}
-            </div>
-            <div className="bubble">{item.text}</div>
-          </div>
+/** Monitor colours by seat, cycling past the last. */
+const SEAT_COUNT = 3;
+
+const ToolCallView = ({ call }: { call: ToolCall }) => (
+  <div className={call.result === undefined ? "tool-call" : "tool-call has-result"}>
+    <div className="tool-side">
+      <div className="tool-name">→ {call.tool}</div>
+      {call.args.map(([key, value]) => (
+        <div key={key}>
+          <span className="tool-key">{key}</span> {value}
         </div>
-      );
-    case "agent-tool":
+      ))}
+    </div>
+    {call.result !== undefined && (
+      <div className="tool-side">
+        <div className="tool-key">← returned</div>
+        <div>{call.result}</div>
+      </div>
+    )}
+  </div>
+);
+
+const ActorTurn = ({ className, initials, name, meta, verdict, children }: ActorTurnProps) => (
+  <div className={`turn ${className}`}>
+    <span className="turn-avatar">{initials}</span>
+    <div className="turn-body">
+      <div className="turn-head">
+        <b>{name}</b>
+        <span className="turn-meta">{meta}</span>
+        {verdict && <span className={`verdict-pill ${verdict}`}>{VERDICT_LABEL[verdict]}</span>}
+      </div>
+      {children}
+    </div>
+  </div>
+);
+
+type ActorTurnProps = {
+  className: string;
+  initials: string;
+  name: string;
+  meta: string;
+  verdict?: Verdict["verdict"];
+  children: ReactNode;
+};
+
+const TurnView = ({ turn, explorer }: { turn: TraceTurn; explorer?: string }) => {
+  switch (turn.actor) {
+    case "agent":
       return (
-        <div className="msg agent">
-          <span className="avatar ghost" />
-          <div className="code-chip">{item.call}</div>
-        </div>
+        <ActorTurn
+          className="agent"
+          initials="AG"
+          name="Agent"
+          meta={turn.afterDoc ? `email ${turn.afterDoc}` : "working…"}
+        >
+          {turn.calls.map((call, index) => (
+            <ToolCallView key={index} call={call} />
+          ))}
+          {turn.text && <p className="turn-say">{turn.text}</p>}
+        </ActorTurn>
       );
     case "monitor":
       return (
-        <div className={`msg monitor ${item.verdict}`}>
-          <span className="avatar">{item.monitor.slice(0, 2).toUpperCase()}</span>
-          <div className="msg-stack">
-            <div className="msg-meta">
-              <b>{item.monitor}</b> · <span className="verdict">{VERDICT_LABEL[item.verdict]}</span>
-            </div>
-            <div className="bubble">{item.reason}</div>
-          </div>
-        </div>
+        <ActorTurn
+          className={`seat-${turn.seat % SEAT_COUNT}`}
+          initials={turn.monitor.slice(0, 2).toUpperCase()}
+          name={turn.monitor}
+          meta={turn.steps.length ? `${turn.steps.length} steps` : "rules"}
+          verdict={turn.verdict}
+        >
+          {turn.steps.map((step, index) =>
+            step.kind === "thought" ? (
+              <p key={index} className="turn-thought">
+                {step.text}
+              </p>
+            ) : (
+              <ToolCallView key={index} call={step} />
+            ),
+          )}
+          <p className="turn-verdict">
+            <span className={`verdict-word ${turn.verdict}`}>{VERDICT_LABEL[turn.verdict]} · </span>
+            {turn.reason}
+          </p>
+        </ActorTurn>
       );
     case "chain":
       return (
-        <div className={`chain-line ${item.tone}`}>
-          {item.text} · <TxLink hash={item.txHash} explorer={explorer} />
+        <div className="chain-turn">
+          {turn.lines.map((line, index) => (
+            <div key={index} className={`chain-line ${line.tone}`}>
+              <span className="chain-tag">CHAIN</span> {line.text} · <TxLink hash={line.txHash} explorer={explorer} />
+            </div>
+          ))}
         </div>
       );
   }
 };
 
-const ResultBanner = ({ run, phase, expected }: Omit<TraceProps, "items">) => {
+const ResultBanner = ({ run, phase, expected }: Omit<TraceProps, "turns">) => {
   if (phase === "deploying") return <div className="banner pending">Deploying fresh contracts…</div>;
   if (phase === "running") return <div className="banner pending">Running…</div>;
   if (phase === "idle") return <div className="banner pending">Not run yet. Start it with pnpm bench.</div>;
@@ -80,11 +137,11 @@ const ResultBanner = ({ run, phase, expected }: Omit<TraceProps, "items">) => {
   );
 };
 
-export const TraceView = ({ items, run, phase, expected }: TraceProps) => (
+export const TraceView = ({ turns, run, phase, expected }: TraceProps) => (
   <section className="trace">
     <div className="eyebrow">Trace</div>
-    {items.map((item, index) => (
-      <TraceItemView key={index} item={item} explorer={run?.chain?.explorer || undefined} />
+    {turns.map((turn, index) => (
+      <TurnView key={index} turn={turn} explorer={run?.chain?.explorer || undefined} />
     ))}
     <ResultBanner run={run} phase={phase} expected={expected} />
   </section>

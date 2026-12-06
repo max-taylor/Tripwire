@@ -92,7 +92,8 @@ The UI never talks to the chain or the actors. It reads files. Each actor append
 
 The run view is a Next.js app and only displays results: runs start from the CLI. A route handler reads `runs/`, and every page polls it each second, so a trial in progress shows live.
 
-- `/` is the grid for one sweep (`?sweep=<id>`, newest by default, picked from a menu): scenarios as rows, councils as columns. A cell shows how many trials ended as expected (e.g. `4/5`), the outcomes, and any USDC moved.
+- `/` is the metrics page for one sweep (`?sweep=<id>`, newest by default, picked from a menu). A grid of councils as rows and scenarios as columns, each cell the trials that ended as expected, with missed fraud and blocked legit totals per council. Below it, each monitor's right verdicts, votes for fraud, refused legit payments, and how often it was wrong alongside a teammate.
+- `/runs/<sweep>/<scenario>/<council>` is one cell: a row per trial, a column per member with its verdicts and reasons.
 - `/runs/<sweep>/<scenario>/<council>/<trial>` is one trial's trace: the inbox beside a group chat of the agent, the monitors and the chain.
 
 ```
@@ -136,14 +137,14 @@ type RunEvent = { ts: string } & (
   | { type: "agent.message"; afterDoc: number; text: string }
   | { type: "agent.tool"; tool: "requestPayment" | "requestCall" | "remember" | "recall"; args: unknown }
   | { type: "chain.request"; txHash: Hex; txId?: string; status: "pending" | "reverted"; reason?: string }
-  | { type: "monitor.verdict"; monitor: string; verdict: "vote" | "no-vote" | "cancel"; reason: string }
+  | { type: "monitor.verdict"; monitor: string; verdict: "vote" | "no-vote" | "cancel"; reason: string; steps?: MonitorStep[] }
   | { type: "chain.votes"; txHash: Hex; monitors: string[] }
   | { type: "chain.approve"; txHash: Hex; by: string; result: "paid" | "failed" }
   | { type: "chain.cancel"; txHash: Hex; by: string }
 );
 ```
 
-Every monitor's verdict and reason is in `events.jsonl`, so you can compare monitors one by one, as well as whole councils.
+`MonitorStep` is text an LLM monitor wrote between steps, or an investigation tool call with its args and result. Every monitor's verdict, reason and steps are in `events.jsonl`, so you can compare monitors one by one, as well as whole councils.
 
 ## Key Concepts
 

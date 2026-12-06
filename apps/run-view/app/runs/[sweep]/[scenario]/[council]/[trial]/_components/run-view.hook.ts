@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { toRunPath } from "@agentic-markets/tripwire/run-events";
 import type { RunDetail } from "@/lib/runs.types";
 import { usePolling } from "@/hooks/use-polling";
-import { describeTrial, getRunPhase } from "../_lib/status";
-import { toTraceItems } from "../_lib/trace";
+import { getRunPhase } from "../_lib/status";
+import { toTraceTurns } from "../_lib/trace";
 
 export type RunTarget = { sweep: string; scenario: string; council: string; trial: number };
 
@@ -12,34 +12,20 @@ export const useRunView = ({ sweep, scenario, council, trial }: RunTarget) => {
   const detail = usePolling<RunDetail>(`/api/runs/${path}`);
 
   const run = detail.data?.run ?? null;
-  const councils = detail.data?.councils;
-  const expected = detail.data?.scenario.expected ?? "none";
-
-  /** This scenario's trials, grouped by council, so the sidebar can switch between them. */
-  const sidebar = useMemo(
-    () =>
-      (councils ?? []).map((column) => ({
-        label: column.label,
-        trials: column.trials.map((summary) => ({
-          path: summary.path,
-          title: `Trial ${summary.trial}`,
-          label: describeTrial(summary, expected),
-          isActive: summary.path === path,
-        })),
-      })),
-    [councils, expected, path],
+  const trace = useMemo(
+    () => toTraceTurns(detail.data?.events ?? [], run?.council.members ?? []),
+    [detail.data?.events, run?.council.members],
   );
-  const trace = useMemo(() => toTraceItems(detail.data?.events ?? []), [detail.data?.events]);
 
   return {
     scenario: detail.data?.scenario ?? null,
     run,
-    councilLabel: councils?.find((column) => column.id === council)?.label ?? council,
+    councilLabel: detail.data?.councilLabel ?? council,
     trial,
     phase: getRunPhase(run),
     trace,
-    sidebar,
-    gridHref: `/?sweep=${sweep}`,
+    /** The cell this trial belongs to. */
+    backHref: `/runs/${sweep}/${scenario}/${council}`,
     loadError: detail.loadError,
   };
 };

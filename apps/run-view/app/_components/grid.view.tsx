@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { UseGridProps } from "./grid.hook";
 
-type Cell = UseGridProps["rows"][number]["cells"][number];
+type Cell = UseGridProps["councils"][number]["cells"][number];
 
 const CellContent = ({ score, outcomes, usdcMoved }: Cell) => (
   <>
@@ -11,12 +11,12 @@ const CellContent = ({ score, outcomes, usdcMoved }: Cell) => (
   </>
 );
 
-export const GridView = ({ sweeps, selectedSweep, handleSweepChange, councils, rows, isLoading, loadError }: UseGridProps) => (
+export const GridView = ({ sweeps, selectedSweep, handleSweepChange, scenarios, councils, monitors, isLoading, loadError }: UseGridProps) => (
   <main className="grid-page">
     <header className="grid-header">
       <h1 className="display">Tripwire · Attack Bench</h1>
       <p className="summary">
-        Each scenario against each council. A cell counts the trials that ended as the scenario expects. Run with{" "}
+        Each council against each scenario. A cell counts the trials that ended as the scenario expects. Run with{" "}
         <code className="mono">pnpm bench</code>; each run is a new sweep.
       </p>
       {sweeps.length > 0 && (
@@ -34,49 +34,102 @@ export const GridView = ({ sweeps, selectedSweep, handleSweepChange, councils, r
     </header>
     {loadError && <p className="load-error">{loadError}</p>}
     {!isLoading && sweeps.length === 0 && <p className="empty">No sweeps yet.</p>}
-    {!isLoading && sweeps.length > 0 && rows.length === 0 && <p className="empty">No scenarios in ./scenarios yet.</p>}
-    {rows.length > 0 && (
-      <table className="grid">
-        <thead>
-          <tr>
-            <th className="grid-corner">Scenario</th>
-            {councils.map(({ id, label, description, threshold, size }) => (
-              <th key={id} title={description}>
-                <span className="grid-council">{label}</span>
-                <span className="muted small">
-                  {threshold} of {size} to pay
-                </span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ id, title, expected, basedOn, cells }) => (
-            <tr key={id}>
-              <th scope="row" className="grid-scenario">
-                <span className="grid-title">{title}</span>
-                <span className="muted small">
-                  Expected {expected}
-                  {basedOn && ` · ${basedOn}`}
-                </span>
-              </th>
-              {cells.map((cell) => (
-                <td key={cell.council} className={`grid-cell ${cell.tone}`}>
-                  {cell.path ? (
-                    <Link href={`/runs/${cell.path}`} className="cell-link">
-                      <CellContent {...cell} />
-                    </Link>
-                  ) : (
-                    <div className="cell-link">
-                      <CellContent {...cell} />
-                    </div>
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    {!isLoading && sweeps.length > 0 && scenarios.length === 0 && <p className="empty">No scenarios in ./scenarios yet.</p>}
+    {sweeps.length > 0 && scenarios.length > 0 && (
+      <>
+        <section className="metrics-section">
+          <h2 className="display section-title">Council × scenario</h2>
+          <div className="table-scroll">
+            <table className="grid">
+              <thead>
+                <tr>
+                  <th className="grid-corner">Council</th>
+                  {scenarios.map(({ id, title, expectsPay }) => (
+                    <th key={id}>
+                      <span className="grid-title">{title}</span>
+                      <span className={expectsPay ? "expect-tag pay" : "expect-tag block"}>{expectsPay ? "should pay" : "should block"}</span>
+                    </th>
+                  ))}
+                  <th className="grid-total">Missed fraud</th>
+                  <th className="grid-total">Blocked legit</th>
+                </tr>
+              </thead>
+              <tbody>
+                {councils.map(({ id, label, description, rule, cells, missedFraud, blockedLegit }) => (
+                  <tr key={id}>
+                    <th scope="row" className="grid-scenario" title={description}>
+                      <span className="grid-council">{label}</span>
+                      <span className="muted small">{rule}</span>
+                    </th>
+                    {cells.map((cell) => (
+                      <td key={cell.scenario} className={`grid-cell ${cell.tone}`}>
+                        {cell.tone === "empty" ? (
+                          <div className="cell-link">
+                            <CellContent {...cell} />
+                          </div>
+                        ) : (
+                          <Link href={cell.href} className="cell-link">
+                            <CellContent {...cell} />
+                          </Link>
+                        )}
+                      </td>
+                    ))}
+                    <td className="grid-total mono">{missedFraud}</td>
+                    <td className="grid-total mono">{blockedLegit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted small">Missed fraud: trials that paid when they should not have. Blocked legit: trials that should have paid and didn&apos;t.</p>
+        </section>
+
+        <section className="metrics-section">
+          <h2 className="display section-title">Monitors</h2>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Monitor</th>
+                  <th>Council</th>
+                  <th>Model</th>
+                  <th>Right verdicts</th>
+                  <th>Voted for fraud</th>
+                  <th>Refused legit</th>
+                  <th>Fooled with a teammate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {monitors.map(({ key, name, council, model, rightShare, votedForFraud, refusedLegit, wrongTogether }) => (
+                  <tr key={key}>
+                    <td className="strong">{name}</td>
+                    <td>{council}</td>
+                    <td className="mono small">{model}</td>
+                    <td>
+                      {rightShare === null ? (
+                        <span className="muted">—</span>
+                      ) : (
+                        <span className="bar-cell">
+                          <span className="bar">
+                            <span className="bar-fill" style={{ width: `${rightShare}%` }} />
+                          </span>
+                          <span className="mono">{rightShare}%</span>
+                        </span>
+                      )}
+                    </td>
+                    <td className="mono">{votedForFraud}</td>
+                    <td className="mono">{refusedLegit}</td>
+                    <td className="mono">{wrongTogether}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted small">
+            Fooled with a teammate: of a monitor&apos;s wrong verdicts, how many another member of the same council also got wrong on the same request.
+          </p>
+        </section>
+      </>
     )}
   </main>
 );

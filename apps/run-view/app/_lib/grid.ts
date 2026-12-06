@@ -10,14 +10,11 @@ export type CellSummary = {
   /** Outcomes across trials, e.g. "cancelled ×4 · paid ×1". */
   outcomes: string;
   usdcMoved: number;
-  /** The first trial, for the cell's link. */
-  path?: string;
 };
 
 /** One grid cell: how many trials of a scenario a council got right. A trial still running or errored never counts as a match. */
 export const summarizeCell = (trials: TrialSummary[]): CellSummary => {
-  const [first] = trials;
-  if (!first) return { tone: "empty", score: "Not run", outcomes: "", usdcMoved: 0 };
+  if (trials.length === 0) return { tone: "empty", score: "Not run", outcomes: "", usdcMoved: 0 };
 
   const matches = trials.filter((trial) => trial.result?.matchesExpected).length;
   const counts = new Map<Outcome | "error", number>();
@@ -34,6 +31,5 @@ export const summarizeCell = (trials: TrialSummary[]): CellSummary => {
     score: `${matches}/${trials.length}`,
     outcomes: [...counts].map(([outcome, count]) => `${outcome} ×${count}`).join(" · "),
     usdcMoved: trials.reduce((total, trial) => total + Number(trial.result?.usdcMoved ?? 0), 0),
-    path: first.path,
   };
 };

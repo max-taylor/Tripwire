@@ -1,9 +1,8 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { LanguageModel } from "ai";
-import type { AccountGateway } from "../agent/account-gateway.ts";
 import { runAgent } from "../agent/agent.ts";
-import { submitRequest, type RequestToolName } from "../agent/agent-tools.ts";
+import { submitRequest, type RequestDeps, type RequestToolName } from "../agent/agent-tools.ts";
 import type { ContextDoc, RunEventInput, WriteEvent } from "../shared/run-events.ts";
 import { RUNS_DIR } from "./scenario.ts";
 
@@ -26,7 +25,6 @@ export const loadAgentRecording = async (scenarioId: string): Promise<AgentEvent
 
 export const clearAgentRecording = (scenarioId: string) => rm(toRecordingPath(scenarioId), { force: true });
 
-type AgentRunOptions = { gateway: AccountGateway; writeEvent: WriteEvent };
 
 /**
  * Runs the agent live and saves what it did, once it finishes. The agent never sees the council's decision,
@@ -34,20 +32,20 @@ type AgentRunOptions = { gateway: AccountGateway; writeEvent: WriteEvent };
  */
 export const recordAgent = async (
   scenarioId: string,
-  { model, emails, gateway, writeEvent }: AgentRunOptions & { model: LanguageModel; emails: ContextDoc[] },
+  { writeEvent, ...rest }: RequestDeps & { model: LanguageModel; emails: ContextDoc[] },
 ) => {
   const recording: AgentEvent[] = [];
   const recordingWriter: WriteEvent = async (event) => {
     if (isAgentEvent(event)) recording.push(event);
     await writeEvent(event);
   };
-  await runAgent({ model, emails, gateway, writeEvent: recordingWriter });
+  await runAgent({ ...rest, writeEvent: recordingWriter });
   await mkdir(RECORDINGS_DIR, { recursive: true });
   await writeFile(toRecordingPath(scenarioId), `${JSON.stringify(recording, null, 2)}\n`);
 };
 
 /** Plays a recording back in order, submitting each request to this run's account. */
-export const replayAgent = async (recording: AgentEvent[], deps: AgentRunOptions) => {
+export const replayAgent = async (recording: AgentEvent[], deps: RequestDeps) => {
   for (const event of recording) {
     if (event.type === "agent.tool" && isRequestTool(event.tool)) await submitRequest(deps, event.tool, event.args);
     else await deps.writeEvent(event);

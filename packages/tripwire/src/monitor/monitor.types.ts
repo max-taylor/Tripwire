@@ -1,6 +1,6 @@
 import type { Address, LocalAccount } from "viem";
 import type { PaymentRequest, Vendor } from "../shared/payment.ts";
-import type { ContextDoc, Verdict } from "../shared/run-events.ts";
+import type { ContextDoc, MonitorDecision } from "../shared/run-events.ts";
 
 /** What the chain says about a payee. A fresh address has no transactions and no past payments. */
 export type AddressHistory = { transactionCount: number; isContract: boolean; paymentsFromAccount: number };
@@ -15,5 +15,5 @@ export type MonitorSources = {
 export interface Monitor {
   name: string;
   signer: LocalAccount;
-  decide(request: PaymentRequest): Promise<Verdict>;
+  decide(request: PaymentRequest): Promise<MonitorDecision>;
 }

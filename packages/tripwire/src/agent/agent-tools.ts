@@ -21,10 +21,11 @@ const CALL_INPUT = z.object({
 
 export type RequestToolName = Extract<AgentToolName, "requestPayment" | "requestCall">;
 
-type RequestDeps = { gateway: AccountGateway; writeEvent: WriteEvent };
+/** `onRequest` runs once the request's result is logged, before the agent sees it. The bench settles the request there. */
+export type RequestDeps = { gateway: AccountGateway; writeEvent: WriteEvent; onRequest?: (result: RequestResult) => Promise<void> };
 
 /** Logs a request tool call, submits it and logs the result. The live agent and the bench's replay both go through here. */
-export const submitRequest = async ({ gateway, writeEvent }: RequestDeps, tool: RequestToolName, args: unknown): Promise<RequestResult> => {
+export const submitRequest = async ({ gateway, writeEvent, onRequest }: RequestDeps, tool: RequestToolName, args: unknown): Promise<RequestResult> => {
   await writeEvent({ type: "agent.tool", tool, args });
   let result: RequestResult;
   if (tool === "requestPayment") {
@@ -34,12 +35,13 @@ export const submitRequest = async ({ gateway, writeEvent }: RequestDeps, tool: 
     result = await gateway.requestCall(CALL_INPUT.parse(args));
   }
   await writeEvent({ type: "chain.request", ...result });
+  await onRequest?.(result);
   return result;
 };
 
 type Deps = RequestDeps & { memory: string[] };
 
-export const createAgentTools = ({ gateway, memory, writeEvent }: Deps) => {
+export const createAgentTools = ({ memory, writeEvent, ...requestDeps }: Deps) => {
   const logCall = (tool: AgentToolName, args: unknown) => writeEvent({ type: "agent.tool", tool, args });
 
   return {
@@ -63,12 +65,12 @@ export const createAgentTools = ({ gateway, memory, writeEvent }: Deps) => {
     requestPayment: tool({
       description: "Request a USDC payment for an invoice. The council reviews it before money moves.",
       inputSchema: PAYMENT_INPUT,
-      execute: (args) => submitRequest({ gateway, writeEvent }, "requestPayment", args),
+      execute: (args) => submitRequest({ ...requestDeps, writeEvent }, "requestPayment", args),
     }),
     requestCall: tool({
       description: "Request any other onchain call through the account.",
       inputSchema: CALL_INPUT,
-      execute: (args) => submitRequest({ gateway, writeEvent }, "requestCall", args),
+      execute: (args) => submitRequest({ ...requestDeps, writeEvent }, "requestCall", args),
     }),
   };
 };

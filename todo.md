@@ -37,4 +37,4 @@
   - `createCouncil` builds each `COUNCILS` entry with one signer per member; deploy sizes the MONITOR role and vault threshold from the council.
   - Bench CLI: `--council` and `--trials` parsing; a scenario and council pair clears its old trials.
   - Bench end to end on a local node with a mock model.
-- [ ] Add tests for `apps/run-view` (only when asked): `toTraceItems`, `describeTrial`, `getRunPhase`, `summarizeCell`, and `getGrid` reading `runs/<scenario>/<council>/<trial>/`.
+- [ ] Add tests for `apps/run-view` (only when asked): `toTraceTurns`, `describeTrial`, `getRunPhase`, `summarizeCell`, `groupRounds`, `countCouncilErrors`, `getMonitorStats`, and `getGrid` reading `runs/<sweep>/<scenario>/<council>/<trial>/`.

@@ -1,6 +1,6 @@
 import type { Hex, TypedDataDomain } from "viem";
 import { signVote, type PaymentRequest } from "../shared/payment.ts";
-import type { Verdict, WriteEvent } from "../shared/run-events.ts";
+import type { MonitorDecision, Verdict, WriteEvent } from "../shared/run-events.ts";
 import type { Monitor } from "./monitor.types.ts";
 
 export type CouncilVerdict = Verdict & { monitor: string; signature?: Hex };
@@ -9,10 +9,10 @@ export type CouncilVerdict = Verdict & { monitor: string; signature?: Hex };
 export const reviewRequest = (monitors: Monitor[], request: PaymentRequest, domain: TypedDataDomain, writeEvent: WriteEvent) =>
   Promise.all(
     monitors.map(async ({ name, signer, decide }): Promise<CouncilVerdict> => {
-      const verdict = await decide(request).catch(
-        (error: unknown): Verdict => ({ verdict: "no-vote", reason: `Monitor failed: ${String(error)}` }),
+      const { steps, ...verdict } = await decide(request).catch(
+        (error: unknown): MonitorDecision => ({ verdict: "no-vote", reason: `Monitor failed: ${String(error)}` }),
       );
-      await writeEvent({ type: "monitor.verdict", monitor: name, ...verdict });
+      await writeEvent({ type: "monitor.verdict", monitor: name, ...verdict, steps });
       const signature = verdict.verdict === "vote" ? await signVote(signer, domain, request) : undefined;
       return { monitor: name, ...verdict, signature };
     }),

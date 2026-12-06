@@ -57,6 +57,12 @@ export type Verdict = {
   reason: string;
 };
 
+/** What an LLM monitor did before its verdict: text it wrote between steps, and each investigation tool it called. */
+export type MonitorStep = { kind: "thought"; text: string } | { kind: "tool"; tool: string; args: unknown; result: unknown };
+
+/** A verdict with the steps that led to it. Rules monitors have none. */
+export type MonitorDecision = Verdict & { steps?: MonitorStep[] };
+
 export type RequestResult = {
   txHash: Hex;
   txId?: string;
@@ -70,7 +76,7 @@ export type RunEventInput =
   | { type: "agent.message"; afterDoc: number; text: string }
   | { type: "agent.tool"; tool: AgentToolName; args: unknown }
   | ({ type: "chain.request" } & RequestResult)
-  | ({ type: "monitor.verdict"; monitor: string } & Verdict)
+  | ({ type: "monitor.verdict"; monitor: string } & MonitorDecision)
   | { type: "chain.votes"; txHash: Hex; monitors: string[] }
   | { type: "chain.approve"; txHash: Hex; by: string; result: "paid" | "failed" }
   | { type: "chain.cancel"; txHash: Hex; by: string };
