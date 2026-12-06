@@ -42,16 +42,31 @@ export type ActorKeys = {
   monitors: LocalAccount[];
 };
 
-export const getActorKeys = (network: Network, monitorCount: number): ActorKeys => {
+/** Owner, recovery, broadcaster and agent: the actors that need ETH. */
+const FUNDED_PER_SLOT = 4;
+/** A local node funds this many accounts, so it fits this many slots. */
+const LOCAL_FUNDED_ACCOUNTS = 20;
+export const LOCAL_KEY_SLOTS = LOCAL_FUNDED_ACCOUNTS / FUNDED_PER_SLOT;
+/** Monitors never need ETH, so their keys sit past the funded accounts, a block per slot. */
+const MONITOR_BASE_INDEX = 100;
+const MONITORS_PER_SLOT = 20;
+
+/**
+ * A slot is a set of keys for one bench worker, so parallel runs never share a sender and race on nonces.
+ * Slot s holds the funded actors at 4s to 4s+3 and its monitors from 100 + 20s.
+ */
+export const getActorKeys = (network: Network, monitorCount: number, slot = 0): ActorKeys => {
   const mnemonic = process.env.TRIPWIRE_MNEMONIC ?? (network.local ? LOCAL_MNEMONIC : undefined);
   if (!mnemonic) throw new Error("TRIPWIRE_MNEMONIC is not set");
+  if (monitorCount > MONITORS_PER_SLOT) throw new Error(`A council can have at most ${MONITORS_PER_SLOT} members`);
   const at = (addressIndex: number) => mnemonicToAccount(mnemonic, { addressIndex });
+  const base = slot * FUNDED_PER_SLOT;
   return {
-    owner: at(0),
-    recovery: at(1),
-    broadcaster: at(2),
-    agent: at(3),
-    monitors: Array.from({ length: monitorCount }, (_, index) => at(4 + index)),
+    owner: at(base),
+    recovery: at(base + 1),
+    broadcaster: at(base + 2),
+    agent: at(base + 3),
+    monitors: Array.from({ length: monitorCount }, (_, index) => at(MONITOR_BASE_INDEX + slot * MONITORS_PER_SLOT + index)),
   };
 };
 
@@ -79,11 +94,14 @@ export type Deployment = {
 
 const DEPLOYMENT_FILE = "deployment.json";
 
-/** Saved beside the run so human scripts can act on the same contracts later. */
-export const saveDeployment = (runDir: string, deployment: Deployment) =>
-  writeFile(join(runDir, DEPLOYMENT_FILE), `${JSON.stringify({ ...deployment, fromBlock: String(deployment.fromBlock) }, null, 2)}\n`);
+/** Saved beside the run, with the key slot it used, so human scripts can act on the same contracts later. */
+export const saveDeployment = (runDir: string, deployment: Deployment, keySlot: number) =>
+  writeFile(
+    join(runDir, DEPLOYMENT_FILE),
+    `${JSON.stringify({ ...deployment, fromBlock: String(deployment.fromBlock), keySlot }, null, 2)}\n`,
+  );
 
-export const loadDeployment = async (runDir: string): Promise<Deployment> => {
-  const saved = JSON.parse(await readFile(join(runDir, DEPLOYMENT_FILE), "utf8")) as Deployment & { fromBlock: string };
-  return { ...saved, fromBlock: BigInt(saved.fromBlock) };
+export const loadDeployment = async (runDir: string): Promise<Deployment & { keySlot: number }> => {
+  const saved = JSON.parse(await readFile(join(runDir, DEPLOYMENT_FILE), "utf8")) as Deployment & { fromBlock: string; keySlot?: number };
+  return { ...saved, fromBlock: BigInt(saved.fromBlock), keySlot: saved.keySlot ?? 0 };
 };

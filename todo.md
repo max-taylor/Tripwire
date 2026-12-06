@@ -10,7 +10,7 @@
 - [x] Implement the frontend run view. Design: https://claude.ai/artifact/JCfbf8NphfVyUzRSh79xUW (the "Run view" board with the "Trace 2 · Group chat" trace).
 - [x] Route handler that reads `runs/`, pages poll it. Read-only: runs start from the CLI.
 - [x] Results grid: scenarios × councils, trials matching expected per cell.
-- [ ] Benchmark-style line graph once the solo ladder has enough runs: score per model, cheapest to most capable, one line per family. Wait for more data first.
+- [x] Pass rate against a published benchmark (Epoch Capabilities Index), attacks and controls as separate lines. Refresh `lib/model-benchmarks.ts` when Epoch updates scores or a model is added.
 
 ## Councils
 
@@ -40,4 +40,4 @@
   - `createCouncil` builds each `COUNCILS` entry with one signer per member; deploy sizes the MONITOR role and vault threshold from the council.
   - Bench CLI: `--council` and `--trials` parsing; a scenario and council pair clears its old trials.
   - Bench end to end on a local node with a mock monitor model.
-- [ ] Add tests for `apps/run-view` (only when asked): `toTraceTurns`, `describeTrial`, `getRunPhase`, `summarizeCell`, `groupRounds`, `countCouncilErrors`, `getMonitorStats`, and `getGrid` reading `runs/<scenario>/<council>/<trial>/`.
+- [ ] Add tests for `apps/run-view` (only when asked): `toTraceTurns`, `describeTrial`, `getRunPhase`, `summarizeCell`, `groupRounds`, `countCouncilPasses`, `getMonitorStats`, and `getGrid` reading `runs/<scenario>/<council>/<trial>/`.

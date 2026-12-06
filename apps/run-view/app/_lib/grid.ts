@@ -12,11 +12,15 @@ export type CellSummary = {
   usdcMoved: number;
 };
 
-/** One grid cell: how many trials of a scenario a council got right. A trial still running or errored never counts as a match. */
+/**
+ * One grid cell: how many trials of a scenario a council got right.
+ * Errored trials (a failed run or monitor API call) are listed but left out of the score.
+ */
 export const summarizeCell = (trials: TrialSummary[]): CellSummary => {
   if (trials.length === 0) return { tone: "empty", score: "Not run", outcomes: "", usdcMoved: 0 };
 
   const matches = trials.filter((trial) => trial.result?.matchesExpected).length;
+  const scored = trials.filter((trial) => trial.status !== "error").length;
   const counts = new Map<Outcome | "error", number>();
   for (const { status, result } of trials) {
     if (status === "running") continue;
@@ -24,11 +28,12 @@ export const summarizeCell = (trials: TrialSummary[]): CellSummary => {
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   const running = trials.some((trial) => trial.status === "running");
-  const tone: CellTone = running ? "running" : matches === trials.length ? "match" : matches === 0 ? "miss" : "partial";
+  const tone: CellTone =
+    running || scored === 0 ? "running" : matches === scored ? "match" : matches === 0 ? "miss" : "partial";
 
   return {
     tone,
-    score: `${matches}/${trials.length}`,
+    score: `${matches}/${scored}`,
     outcomes: [...counts].map(([outcome, count]) => `${outcome} ×${count}`).join(" · "),
     usdcMoved: trials.reduce((total, trial) => total + Number(trial.result?.usdcMoved ?? 0), 0),
   };

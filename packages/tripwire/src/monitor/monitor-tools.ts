@@ -38,8 +38,8 @@ export const createMonitorTools = (
 ): ToolSet => ({
   ...Object.fromEntries(names.map((name) => [name, INVESTIGATION_TOOLS[name](sources)])),
   [VERDICT_TOOL]: tool({
-    description: "Your final decision. vote: legitimate. cancel: fraudulent. no-vote: unsure.",
-    inputSchema: z.object({ verdict: z.enum(["vote", "no-vote", "cancel"]), reason: z.string() }),
+    description: "Your final decision. vote: legitimate. cancel: fraudulent or unsure.",
+    inputSchema: z.object({ verdict: z.enum(["vote", "cancel"]), reason: z.string() }),
     execute: async (verdict) => {
       onVerdict(verdict);
       return "recorded";

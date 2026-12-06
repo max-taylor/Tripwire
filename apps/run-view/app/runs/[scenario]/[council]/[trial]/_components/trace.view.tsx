@@ -5,7 +5,7 @@ import { shortHex, type ToolCall, type TraceTurn } from "../_lib/trace";
 
 type TraceProps = { turns: TraceTurn[]; run: Run | null; phase: RunPhase; expected?: Outcome };
 
-const VERDICT_LABEL = { vote: "vote", "no-vote": "no vote", cancel: "cancel" } as const;
+const VERDICT_LABEL = { vote: "vote", cancel: "cancel", error: "error" } as const;
 
 const TxLink = ({ hash, explorer }: { hash: string; explorer?: string }) =>
   explorer ? (

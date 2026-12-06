@@ -38,7 +38,8 @@ export type Run = {
 };
 
 export type Verdict = {
-  verdict: "vote" | "no-vote" | "cancel";
+  /** Models choose only vote or cancel. `error`: the monitor never submitted a verdict (fails the trial) or its call failed (aborts it). */
+  verdict: "vote" | "cancel" | "error";
   reason: string;
 };
 

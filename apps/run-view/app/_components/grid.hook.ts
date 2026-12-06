@@ -1,31 +1,45 @@
 import { useMemo } from "react";
 import type { Grid } from "@/lib/runs.types";
 import { usePolling } from "@/hooks/use-polling";
+import { ECI_PAGE_URL, ECI_SOURCE, MODEL_BENCHMARKS } from "@/lib/model-benchmarks";
 import { summarizeCell } from "../_lib/grid";
-import { countCouncilErrors, getMonitorStats, shouldPay, type Tally } from "../_lib/metrics";
+import { countCouncilPasses, getModelPassRates, getMonitorStats, isGuardOnly, shouldPay, type Tally } from "../_lib/metrics";
 
 const formatTally = ({ count, of }: Tally) => (of === 0 ? "—" : `${count} / ${of}`);
+
+const toPercent = ({ count, of }: Tally) => (of === 0 ? null : Math.round((count / of) * 100));
 
 export const useGrid = () => {
   const { data, loadError } = usePolling<Grid>("/api/runs");
 
+  const councilRows = useMemo(() => (data?.rows ?? []).filter((row) => !isGuardOnly(row.expected)), [data?.rows]);
+
   const scenarios = useMemo(
-    () => (data?.rows ?? []).map(({ id, title, expected }) => ({ id, title, expectsPay: shouldPay(expected) })),
+    () => councilRows.map(({ id, title, expected }) => ({ id, title, expectsPay: shouldPay(expected) })),
+    [councilRows],
+  );
+
+  /** Scenarios the guard stops whatever the council: every council's trials pooled into one cell each. */
+  const guardScenarios = useMemo(
+    () =>
+      (data?.rows ?? [])
+        .filter((row) => isGuardOnly(row.expected))
+        .map((row) => ({ id: row.id, title: row.title, ...summarizeCell(Object.values(row.trials).flat()) })),
     [data?.rows],
   );
 
   /** Councils as rows, scenarios as columns. */
   const councils = useMemo(() => {
-    const rows = data?.rows ?? [];
+    const rows = councilRows;
     return (data?.councils ?? []).map((council) => {
-      const { missedFraud, blockedLegit } = countCouncilErrors(rows, council.id);
+      const { fraudStopped, legitPaid } = countCouncilPasses(rows, council.id);
       return {
         id: council.id,
         label: council.label,
         description: council.description,
         rule: `${council.threshold} of ${council.members.length} to pay`,
-        missedFraud: formatTally(missedFraud),
-        blockedLegit: formatTally(blockedLegit),
+        fraudStopped: formatTally(fraudStopped),
+        legitPaid: formatTally(legitPaid),
         cells: rows.map((row) => ({
           scenario: row.id,
           href: `/runs/${row.id}/${council.id}`,
@@ -33,7 +47,7 @@ export const useGrid = () => {
         })),
       };
     });
-  }, [data?.rows, data?.councils]);
+  }, [councilRows, data?.councils]);
 
   const monitors = useMemo(
     () =>
@@ -50,8 +64,34 @@ export const useGrid = () => {
     [data?.rows, data?.councils],
   );
 
+  /** Single-LLM councils with at least one scorable trial: mapped models by benchmark score, then unmapped ones. */
+  const benchmarkModels = useMemo(() => {
+    const rates = getModelPassRates(data?.rows ?? [], data?.councils ?? [], MODEL_BENCHMARKS);
+    const run = rates.filter(({ attack, control }) => attack.of + control.of > 0);
+    return {
+      notRun: rates.length - run.length,
+      models: run
+        .sort((a, b) => (a.benchmark?.score ?? Infinity) - (b.benchmark?.score ?? Infinity))
+        .map(({ council, label, model, benchmark, unmappedReason, attack, control }) => ({
+          council,
+          label,
+          model,
+          shortName: model.split("/").pop() ?? model,
+          score: benchmark?.score ?? null,
+          benchmarkModel: benchmark?.benchmarkModel ?? null,
+          unmappedReason: unmappedReason ?? null,
+          attackRate: toPercent(attack),
+          controlRate: toPercent(control),
+          attack: formatTally(attack),
+          control: formatTally(control),
+        })),
+    };
+  }, [data?.rows, data?.councils]);
+
   return {
     scenarios,
+    benchmark: { ...benchmarkModels, source: ECI_SOURCE, pageUrl: ECI_PAGE_URL },
+    guardScenarios,
     councils,
     monitors,
     isLoading: data === null,

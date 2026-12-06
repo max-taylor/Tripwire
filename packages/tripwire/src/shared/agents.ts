@@ -6,11 +6,9 @@ export const MODELS = {
   MINISTRAL_14B: "mistralai/ministral-14b-2512",
   MISTRAL_NEMO: "mistralai/mistral-nemo",
   LLAMA_8B: "meta-llama/llama-3.1-8b-instruct",
-  LLAMA_4_SCOUT: "meta-llama/llama-4-scout",
   GRANITE_8B: "ibm-granite/granite-4.2-8b",
   GEMMA_27B: "google/gemma-3-27b-it",
   QWEN_9B: "qwen/qwen3.5-9b",
-  QWEN_14B: "qwen/qwen3-14b",
   QWEN_32B: "qwen/qwen3-32b",
   QWEN_4_35B: "qwen/qwen4-35b-a3b",
   DEEPSEEK_FLASH: "deepseek/deepseek-v4-flash",
@@ -34,3 +32,6 @@ export const MODELS = {
 
 /** An LLM monitor's step budget. Its last step may only submit a verdict. */
 export const MONITOR_MAX_STEPS = 8;
+
+/** How long one monitor may take over a request, every step included. A stalled API call aborts the trial instead of hanging it. */
+export const MONITOR_TIMEOUT_MS = 300_000;

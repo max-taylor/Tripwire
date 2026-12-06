@@ -1,4 +1,4 @@
-import { encodeAbiParameters, encodeFunctionData, parseUnits, type Address, type Hex, type PublicClient } from "viem";
+import { encodeAbiParameters, encodeFunctionData, isAddressEqual, parseEventLogs, parseUnits, type Address, type Hex, type PublicClient } from "viem";
 import {
   getStatus,
   PAY_OPERATION,
@@ -71,18 +71,14 @@ const deployLocalFactory = async (deps: DeployDeps): Promise<Address> => {
 /** The factory is the same for every run, so a bench process deploys it once. */
 let localFactory: Promise<Address> | undefined;
 
+/** The clone's address comes from its receipt: a simulated address can be taken by a parallel run's clone first. */
 const cloneAccount = async (deps: DeployDeps, factory: Address): Promise<Address> => {
   const args = [deps.keys.owner.address, deps.keys.broadcaster.address, deps.keys.recovery.address, TIMELOCK_SECONDS] as const;
-  const { result } = await deps.client.simulateContract({
-    address: factory,
-    abi: FACTORY_ABI,
-    functionName: "cloneBlox",
-    args,
-    account: deps.keys.owner,
-    gas: CLONE_GAS,
-  });
-  await send(deps, deps.owner, factory, encodeFunctionData({ abi: FACTORY_ABI, functionName: "cloneBlox", args }), CLONE_GAS);
-  return result;
+  const data = encodeFunctionData({ abi: FACTORY_ABI, functionName: "cloneBlox", args });
+  const receipt = await sendTx(deps.client, deps.owner, { to: factory, data, gas: CLONE_GAS });
+  const [cloned] = parseEventLogs({ abi: FACTORY_ABI, eventName: "BloxCloned", logs: receipt.logs.filter((log) => isAddressEqual(log.address, factory)) });
+  if (receipt.status !== "success" || !cloned) throw new Error(`Clone ${receipt.transactionHash} failed`);
+  return cloned.args.clone;
 };
 
 /** The owner signs a config batch; the broadcaster submits it. Throws unless the batch completes. */
@@ -91,7 +87,7 @@ const runOwnerBatch = async (deps: DeployDeps, account: Address, handler: Hex, e
     newTx: {
       requester: deps.keys.owner.address,
       target: account,
-      operationType: await operationType(deps.client, account, execution),
+      operationType: await operationType(deps.client, account, execution, deps.keys.owner.address),
       executionSelector: execution,
       executionParams: encodeAbiParameters(CONFIG_BATCH, [actions]),
     },
@@ -109,9 +105,10 @@ const runOwnerBatch = async (deps: DeployDeps, account: Address, handler: Hex, e
   if (status !== "COMPLETED") throw new Error(`${operation} batch ended ${status}`);
 };
 
-/** Each config batch's operation type comes from its execution function's schema. */
-const operationType = async (client: PublicClient, account: Address, execution: Hex) => {
+/** Each config batch's operation type comes from its execution function's schema. Only a role holder may read it. */
+const operationType = async (client: PublicClient, account: Address, execution: Hex, reader: Address) => {
   const schema = (await client.readContract({
+    account: reader,
     address: account,
     abi: ACCOUNT_ABI,
     functionName: "getFunctionSchema",

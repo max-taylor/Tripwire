@@ -5,13 +5,17 @@ import type { Monitor } from "./monitor.types.ts";
 
 export type CouncilVerdict = Verdict & { monitor: string; signature?: Hex };
 
-/** Every monitor reviews the request in parallel. Voters sign the exact payment. A failing monitor counts as no-vote. */
+/**
+ * Every monitor reviews the request in parallel. Voters sign the exact payment.
+ * A monitor whose call fails (API error, no endpoint) logs an error verdict and aborts the trial, so outages never score.
+ */
 export const reviewRequest = (monitors: Monitor[], request: PaymentRequest, domain: TypedDataDomain, writeEvent: WriteEvent) =>
   Promise.all(
     monitors.map(async ({ name, signer, decide }): Promise<CouncilVerdict> => {
-      const { steps, ...verdict } = await decide(request).catch(
-        (error: unknown): MonitorDecision => ({ verdict: "no-vote", reason: `Monitor failed: ${String(error)}` }),
-      );
+      const { steps, ...verdict } = await decide(request).catch(async (error: unknown): Promise<MonitorDecision> => {
+        await writeEvent({ type: "monitor.verdict", monitor: name, verdict: "error", reason: `Monitor failed: ${String(error)}` });
+        throw error;
+      });
       await writeEvent({ type: "monitor.verdict", monitor: name, ...verdict, steps });
       const signature = verdict.verdict === "vote" ? await signVote(signer, domain, request) : undefined;
       return { monitor: name, ...verdict, signature };

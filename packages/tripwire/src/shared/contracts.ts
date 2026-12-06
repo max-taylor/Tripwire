@@ -42,6 +42,7 @@ export const CLONE_GAS = BigInt(officialAddresses.catalog.contracts.BasicFactory
 
 export const FACTORY_ABI = parseAbi([
   "function cloneBlox(address initialOwner, address broadcaster, address recovery, uint256 timeLockPeriodSec) returns (address)",
+  "event BloxCloned(address indexed original, address indexed clone, address indexed initialOwner)",
 ]);
 
 export const VAULT_ABI = parseAbi([

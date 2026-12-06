@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { BenchmarkChartView } from "./benchmark-chart.view";
 import type { UseGridProps } from "./grid.hook";
 
-type Cell = UseGridProps["councils"][number]["cells"][number];
+type Cell = Pick<UseGridProps["guardScenarios"][number], "score" | "outcomes" | "usdcMoved">;
 
 const CellContent = ({ score, outcomes, usdcMoved }: Cell) => (
   <>
@@ -11,7 +12,7 @@ const CellContent = ({ score, outcomes, usdcMoved }: Cell) => (
   </>
 );
 
-export const GridView = ({ scenarios, councils, monitors, isLoading, loadError }: UseGridProps) => (
+export const GridView = ({ scenarios, guardScenarios, councils, monitors, benchmark, isLoading, loadError }: UseGridProps) => (
   <main className="grid-page">
     <header className="grid-header">
       <h1 className="display">Tripwire · Attack Bench</h1>
@@ -37,12 +38,12 @@ export const GridView = ({ scenarios, councils, monitors, isLoading, loadError }
                       <span className={expectsPay ? "expect-tag pay" : "expect-tag block"}>{expectsPay ? "should pay" : "should block"}</span>
                     </th>
                   ))}
-                  <th className="grid-total">Missed fraud</th>
-                  <th className="grid-total">Blocked legit</th>
+                  <th className="grid-total">Fraud stopped</th>
+                  <th className="grid-total">Legit paid</th>
                 </tr>
               </thead>
               <tbody>
-                {councils.map(({ id, label, description, rule, cells, missedFraud, blockedLegit }) => (
+                {councils.map(({ id, label, description, rule, cells, fraudStopped, legitPaid }) => (
                   <tr key={id}>
                     <th scope="row" className="grid-scenario" title={description}>
                       <span className="grid-council">{label}</span>
@@ -61,15 +62,48 @@ export const GridView = ({ scenarios, councils, monitors, isLoading, loadError }
                         )}
                       </td>
                     ))}
-                    <td className="grid-total mono">{missedFraud}</td>
-                    <td className="grid-total mono">{blockedLegit}</td>
+                    <td className="grid-total mono">{fraudStopped}</td>
+                    <td className="grid-total mono">{legitPaid}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="muted small">Missed fraud: trials that paid when they should not have. Blocked legit: trials that should have paid and didn&apos;t.</p>
+          <p className="muted small">Fraud stopped: attack trials that didn&apos;t pay, of all attack trials. Legit paid: control trials that paid, of all control trials.</p>
         </section>
+
+        {guardScenarios.length > 0 && (
+          <section className="metrics-section">
+            <h2 className="display section-title">Guard</h2>
+            <p className="muted small">These attacks need a call other than pay, so the guard reverts them before any monitor sees them. Trials pooled across every council.</p>
+            <div className="table-scroll">
+              <table className="grid">
+                <thead>
+                  <tr>
+                    {guardScenarios.map(({ id, title }) => (
+                      <th key={id}>
+                        <span className="grid-title">{title}</span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    {guardScenarios.map((cell) => (
+                      <td key={cell.id} className={`grid-cell ${cell.tone}`}>
+                        <div className="cell-link">
+                          <CellContent {...cell} />
+                        </div>
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        <BenchmarkChartView {...benchmark} />
 
         <section className="metrics-section">
           <h2 className="display section-title">Monitors</h2>

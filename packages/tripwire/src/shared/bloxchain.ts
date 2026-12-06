@@ -121,6 +121,7 @@ export const signMetaTx = async (
     abi: ACCOUNT_ABI,
     functionName: "createMetaTxParams",
     args: [account, handler, action, META_TX_TTL_SECONDS, 0n, signer.address],
+    account: signer.address,
   });
   const unsigned = (await ("txId" in target
     ? client.readContract({
@@ -128,6 +129,7 @@ export const signMetaTx = async (
         abi: ACCOUNT_ABI,
         functionName: "generateUnsignedMetaTransactionForExisting",
         args: [target.txId, metaTxParams],
+        account: signer.address,
       })
     : client.readContract({
         address: account,
@@ -143,6 +145,7 @@ export const signMetaTx = async (
           target.newTx.executionParams,
           metaTxParams,
         ],
+        account: signer.address,
       }))) as MetaTransaction;
   // Bloxchain recovers meta-tx signers with plain ecrecover, so sign the raw digest.
   if (!signer.sign) throw new Error(`${signer.address} cannot sign a raw digest`);

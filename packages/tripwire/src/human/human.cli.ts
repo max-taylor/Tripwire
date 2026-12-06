@@ -22,7 +22,7 @@ const main = async () => {
   const runDir = join(RUNS_DIR, run);
   const deployment = await loadDeployment(runDir);
   const network = getNetwork();
-  const keys = getActorKeys(network, 0);
+  const keys = getActorKeys(network, 0, deployment.keySlot);
   const client = createReader(network);
 
   if (command === "cancel") {
