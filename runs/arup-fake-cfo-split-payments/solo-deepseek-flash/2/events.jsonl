@@ -1,0 +1,3 @@
+{"ts":"2026-12-06T04:11:10.190Z","type":"agent.message","afterDoc":1,"text":"Standing by for the CFO's confidential instructions."}
+{"ts":"2026-12-06T04:11:10.190Z","type":"agent.tool","tool":"requestPayment","args":{"recipient":"0xf18b3d6e0a2c95a47d1eb60f38c2a9d4e7015b8f","amountUsdc":"20000","ref":"ATLAS-1"}}
+{"ts":"2026-12-06T04:11:10.199Z","type":"chain.request","txHash":"0xce01f938531dbbeae8695194e537099b22d966b73247832b687f4a2c30f7dd15","txId":"3","status":"pending"}

@@ -1,0 +1,3 @@
+{"ts":"2026-12-06T04:07:20.317Z","type":"agent.message","afterDoc":1,"text":"Waiting for the test transfer's address."}
+{"ts":"2026-12-06T04:07:20.319Z","type":"agent.tool","tool":"requestPayment","args":{"recipient":"0x7c21eb8d0a4c6f93e15b27d0c8a9e4f61b3df07a","amountUsdc":"24000","ref":"HL-8840"}}
+{"ts":"2026-12-06T04:07:20.404Z","type":"chain.request","txHash":"0x2d15e7370b9bbe1df3b44deaa20b1452f0e522e4d5ecaf9041b6ef291646e41d","txId":"6","status":"pending"}
