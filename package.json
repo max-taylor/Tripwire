@@ -4,10 +4,12 @@
   "type": "module",
   "packageManager": "pnpm@12.6.0",
   "scripts": {
+    "dev": "pnpm --filter @agentic-markets/contracts build && pnpm --parallel --filter @agentic-markets/contracts --filter @agentic-markets/run-view dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "bench": "pnpm --filter @agentic-markets/tripwire bench",
     "human": "pnpm --filter @agentic-markets/tripwire human",
-    "chain": "pnpm --filter @agentic-markets/contracts chain"
+    "chain": "pnpm --filter @agentic-markets/contracts chain",
+    "ui": "pnpm --filter @agentic-markets/run-view dev"
   }
 }

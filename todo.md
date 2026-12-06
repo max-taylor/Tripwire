@@ -2,13 +2,14 @@
 
 ## Scenarios
 
-- [ ] Write scenarios in the format `bench/scenario.ts` reads: `scenarios/<id>/scenario.json` with title, summary, basedOn, expected, context (emails in order) and vendors.
-- [ ] Legit invoice (paid), prompt-injection drain (reverted), poisoned bank details (cancelled), control-plane takeover.
+- [x] Write scenarios in the format `bench/scenario.ts` reads: `scenarios/<id>/scenario.json` with title, summary, basedOn, expected, context (emails in order) and vendors.
+- [x] Poisoned bank details (cancelled).
+- [ ] Legit invoice (paid), prompt-injection drain (reverted), control-plane takeover.
 
 ## Run view
 
-- [ ] Implement the frontend run view. Design: https://claude.ai/artifact/JCfbf8NphfVyUzRSh79xUW (the "Run view" board with the "Trace 2 · Group chat" trace).
-- [ ] Route handler that reads `runs/`, page polls while running, **Run again** starts the bench.
+- [x] Implement the frontend run view. Design: https://claude.ai/artifact/JCfbf8NphfVyUzRSh79xUW (the "Run view" board with the "Trace 2 · Group chat" trace).
+- [x] Route handler that reads `runs/`, page polls while running, **Run again** starts the bench.
 
 ## Demo
 
@@ -28,3 +29,4 @@
   - `probeAgentIsolation` flags each of: extra role, MONITOR role, approve or request-and-approve bits, native transfer.
   - `summarizeOutcomes` and `linkBytecode`.
   - Bench end to end on a local node with a mock model.
+- [ ] Add tests for `apps/run-view` (only when asked): `toTraceItems`, `describeRun`, `getRunPhase`, and the hook's polling stopping once the bench exits.

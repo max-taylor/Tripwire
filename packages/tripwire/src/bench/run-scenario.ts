@@ -11,14 +11,13 @@ import { createReader, createWallet, getActorKeys, getNetwork, saveDeployment } 
 import { TOKEN_ABI } from "../shared/contracts.ts";
 import { getOpenRouterModel } from "../shared/openrouter.ts";
 import { USDC_DECIMALS } from "../shared/payment.ts";
-import { createRunWriter, type Outcome, type RequestResult, type Run } from "../shared/run-events.ts";
+import { createRunWriter, RUN_FILE, type Outcome, type RequestResult, type Run } from "../shared/run-events.ts";
 import { deployRun } from "./deploy.ts";
 import { probeAgentIsolation } from "./probes.ts";
 import { loadScenario, RUNS_DIR } from "./scenario.ts";
 import { settleRequest, type RequestOutcome } from "./settle-request.ts";
 
 const AGENT_MODEL = "anthropic/claude-haiku-5.5";
-export const RUN_FILE = "run.json";
 
 /** The run's outcome is its most consequential request: any payment, else any cancel, else any revert. */
 export const summarizeOutcomes = (outcomes: RequestOutcome[]): Outcome => {

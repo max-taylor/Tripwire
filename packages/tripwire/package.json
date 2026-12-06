@@ -2,6 +2,10 @@
   "name": "@agentic-markets/tripwire",
   "private": true,
   "type": "module",
+  "exports": {
+    "./run-events": "./src/shared/run-events.ts",
+    "./scenario": "./src/bench/scenario.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "bench": "node --env-file-if-exists=../../.env src/bench/bench.cli.ts",

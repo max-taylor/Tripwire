@@ -55,6 +55,7 @@ export type RunEvent = { ts: string } & RunEventInput;
 
 export type WriteEvent = (event: RunEventInput) => Promise<void>;
 
+export const RUN_FILE = "run.json";
 export const EVENTS_FILE = "events.jsonl";
 
 export const createRunWriter =

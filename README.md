@@ -14,9 +14,9 @@ See `brief.md` for the research and the reasoning behind this direction.
 | Bloxchain spike: monitors sign approvals and cancels for `pay` | Proven locally on a real `BasicAccount`, 6 tests passing |
 | `MockUSDC` | Built |
 | Agent, monitors (LLM and rules), council, broadcaster, human scripts | Built, no tests. Chain path checked by hand on a local node. |
-| Attack Bench (deploy, isolation probe, settle, compare) | Built. Waits on scenarios. |
-| Scenarios | Not started |
-| Run view | Designed, not built |
+| Attack Bench (deploy, isolation probe, settle, compare) | Built |
+| Scenarios | `poisoned-bank-details` written. Three to go. |
+| Run view | Built (`apps/run-view`), no tests |
 
 ## Architecture
 
@@ -186,7 +186,7 @@ Contracts use Hardhat 3 with Solidity tests (forge-std), compiled with `viaIR`. 
 Put `OPENROUTER_API_KEY` in `.env` at the repo root.
 
 ```sh
-pnpm chain                     # local node, in its own terminal
+pnpm dev                       # builds contracts, starts the local node and the run view (localhost:3000)
 pnpm bench                     # every scenario; or: pnpm bench <scenario-id>
 pnpm human cancel <scenario> <txId>
 pnpm human withdraw <scenario> <to> <amountUsdc>
@@ -205,8 +205,8 @@ packages/
     src/mocks/MockUSDC.sol
     test/             Solidity tests, incl. BloxchainSpike.t.sol (role config on a real BasicAccount)
   tripwire/           offchain actors: shared, agent, monitor, broadcaster, bench, human
-apps/                 (planned) run-view
-scenarios/            (planned) one inbox per scenario
+apps/run-view/        Next.js run view over runs/; starts the bench from the UI
+scenarios/            one inbox per scenario
 runs/                 (generated) run output the UI reads
 docs/bloxchain-feature-requests.md   gaps to raise with the Bloxchain team
 brief.md              research brief
