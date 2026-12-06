@@ -270,7 +270,6 @@ brief.md              research brief
 
 Out of scope for now:
 
-- **Per-monitor scores in the UI.** The verdicts are already in `events.jsonl`. A view could score each monitor against the expected outcome across every scenario.
 - **Resizing a live council.** Each run deploys its council fresh. Changing one in place would be a role-config batch (`ADD_WALLET`, `REVOKE_WALLET`). Because the vault reads membership live, revoking a monitor would also drop its earlier votes. The vault has an owner-only `setThreshold` for this, unused by the scripts.
 
 ## Caveats
