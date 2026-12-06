@@ -12,7 +12,7 @@ const USAGE = `Usage:
   pnpm human cancel <run> <txId>                Owner cancels a pending request
   pnpm human withdraw <run> <to> <amountUsdc>   Owner withdraws USDC from the vault
 
-<run> is a run's path under runs/, e.g. arup-fake-cfo-split-payments/mixed/1`;
+<run> is a run's path under runs/, e.g. arup-fake-cfo-split-payments/solo-haiku/1`;
 
 /** The human owner's scripts, against one run's contracts. */
 const main = async () => {

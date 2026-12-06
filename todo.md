@@ -14,7 +14,8 @@
 
 ## Councils
 
-- [x] `solo-*` ladder, `uniform`, `mixed` in `monitor/councils.ts`; bench runs every scenario × council × trial.
+- [x] `solo-*` ladder in `monitor/councils.ts`; bench runs every scenario × council × trial.
+- [ ] After the solo runs: bench single monitors with different focus prompts (e.g. a registrar checking payout and history, an analyst reading the inbox), then build multi-member councils from the monitors whose misses overlap least. The rules monitor (`rules-monitor.ts`) is kept for these.
 - [ ] Per-monitor scores across scenarios (data is in `events.jsonl`).
 
 ## Demo

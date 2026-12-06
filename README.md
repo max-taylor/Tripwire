@@ -14,7 +14,7 @@ See `brief.md` for the research and the reasoning behind this direction.
 | Bloxchain spike: monitors sign approvals and cancels for `pay` | Proven locally on a real `BasicAccount`, 6 tests passing |
 | `MockUSDC` | Built |
 | Scripted agent, monitors (LLM and rules), council, broadcaster, human scripts | Built, no tests. Chain path checked by hand on a local node. |
-| Councils (a `solo-*` ladder per model family, `uniform`, `mixed`) | Configured in `monitor/councils.ts` |
+| Councils (a `solo-*` ladder of single monitors) | Configured in `monitor/councils.ts` |
 | Attack Bench (deploy, isolation probe, settle, compare; every scenario × council × trial) | Built |
 | Scenarios | 15 written from real incidents: 3 paid, 3 reverted, 9 cancelled. Merged from two research passes in `docs/scenarios/` |
 | Run view (results grid and per-trial trace) | Built (`apps/run-view`), read-only, no tests |
@@ -150,9 +150,9 @@ type RunEvent = { ts: string } & (
 
 | Council | Members | To pay | Tests |
 |---|---|---|---|
-| `solo-*` | One LLM generalist. Anthropic (Haiku, Sonnet, Fable), OpenAI (Luna, Sol, Astra) and Google (Hydrogen, Neon, Carbon), cheapest to most capable | 1 of 1 | A single point of failure, and how far model capability alone gets you |
-| `uniform` | Three copies of the same LLM generalist | 2 of 3 | Redundancy without diversity |
-| `mixed` | Ledger (rules), Registrar (Sonnet), Analyst (Gemini) | 2 of 3 | Diversity in model, prompt and data source |
+| `solo-*` | One LLM generalist. 30 models: small open families (LFM, Mistral, Llama, Granite, Gemma, Qwen, DeepSeek, GPT-OSS), then Anthropic, OpenAI and Google, each least to most capable | 1 of 1 | How far model capability alone gets one monitor |
+
+Monitors are benched alone first. Multi-member councils come next, built from the solo monitors whose misses overlap least.
 
 To add a council, add an entry to `COUNCILS`. The bench, the deploy (MONITOR role size, vault threshold, keys) and the grid's columns all follow from it. Keep the scenarios and the agent the same across councils, so differences in outcome come from the council alone.
 
@@ -197,7 +197,7 @@ Every scenario runs under one AP policy (`shared/policy.ts`). Monitors get it in
 
 ### Demo
 
-The grid is the headline: the same attacks, one column per council, showing where a single monitor or a same-model council misses something the mixed council catches. Each cell opens the trace of one trial. It closes with the real incidents behind the scenarios (Bankr/Grok injection, AIXBT control-plane compromise, ElizaOS memory poisoning) against their onchain outcomes.
+The grid is the headline: the same attacks, one column per council, showing what each single monitor catches and misses. Each cell opens the trace of one trial. It closes with the real incidents behind the scenarios (Bankr/Grok injection, AIXBT control-plane compromise, ElizaOS memory poisoning) against their onchain outcomes.
 
 ## Setup
 
@@ -218,7 +218,7 @@ Put `OPENROUTER_API_KEY` in `.env` at the repo root.
 ```sh
 pnpm dev                                          # builds contracts, starts the local node and the run view (localhost:3000)
 pnpm bench                                        # every scenario × every council × 3 trials
-pnpm bench <scenario> --council mixed --trials 5  # narrow it down
+pnpm bench <scenario> --council solo-haiku --trials 5  # narrow it down
 pnpm bench --council solo-haiku solo-sonnet --trials 1   # several councils; replaces only their trials
 pnpm human cancel <scenario>/<council>/<trial> <txId>
 pnpm human withdraw <scenario>/<council>/<trial> <to> <amountUsdc>
