@@ -1,9 +1,9 @@
 "use client";
 
-import { useGrid } from "./grid.hook";
+import { useGrid, type GridTarget } from "./grid.hook";
 import { GridView } from "./grid.view";
 
-export const GridController = () => {
-  const props = useGrid();
+export const GridController = (target: GridTarget) => {
+  const props = useGrid(target);
   return <GridView {...props} />;
 };

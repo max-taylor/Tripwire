@@ -11,17 +11,30 @@ const CellContent = ({ score, outcomes, usdcMoved }: Cell) => (
   </>
 );
 
-export const GridView = ({ councils, rows, isLoading, loadError }: UseGridProps) => (
+export const GridView = ({ sweeps, selectedSweep, handleSweepChange, councils, rows, isLoading, loadError }: UseGridProps) => (
   <main className="grid-page">
     <header className="grid-header">
       <h1 className="display">Tripwire · Attack Bench</h1>
       <p className="summary">
         Each scenario against each council. A cell counts the trials that ended as the scenario expects. Run with{" "}
-        <code className="mono">pnpm bench</code>.
+        <code className="mono">pnpm bench</code>; each run is a new sweep.
       </p>
+      {sweeps.length > 0 && (
+        <label className="sweep-picker">
+          <span className="eyebrow">Sweep</span>
+          <select value={selectedSweep} onChange={(event) => handleSweepChange(event.target.value)}>
+            {sweeps.map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
     </header>
     {loadError && <p className="load-error">{loadError}</p>}
-    {!isLoading && rows.length === 0 && <p className="empty">No scenarios in ./scenarios yet.</p>}
+    {!isLoading && sweeps.length === 0 && <p className="empty">No sweeps yet.</p>}
+    {!isLoading && sweeps.length > 0 && rows.length === 0 && <p className="empty">No scenarios in ./scenarios yet.</p>}
     {rows.length > 0 && (
       <table className="grid">
         <thead>

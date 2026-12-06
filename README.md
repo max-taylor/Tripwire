@@ -92,11 +92,13 @@ The UI never talks to the chain or the actors. It reads files. Each actor append
 
 The run view is a Next.js app and only displays results: runs start from the CLI. A route handler reads `runs/`, and every page polls it each second, so a trial in progress shows live.
 
-- `/` is the grid: scenarios as rows, councils as columns. A cell shows how many trials ended as expected (e.g. `4/5`), the outcomes, and any USDC moved.
-- `/runs/<scenario>/<council>/<trial>` is one trial's trace: the inbox beside a group chat of the agent, the monitors and the chain.
+- `/` is the grid for one sweep (`?sweep=<id>`, newest by default, picked from a menu): scenarios as rows, councils as columns. A cell shows how many trials ended as expected (e.g. `4/5`), the outcomes, and any USDC moved.
+- `/runs/<sweep>/<scenario>/<council>/<trial>` is one trial's trace: the inbox beside a group chat of the agent, the monitors and the chain.
 
 ```
-runs/<scenario>/<council>/<trial>/   a scenario and council pair is replaced on each bench run
+runs/agents/<scenario>.json          the agent's recorded messages and tool calls, replayed by every later run, in any sweep
+runs/<sweep>/sweep.json              one per `pnpm bench`: when, label, which scenarios, councils and trials it ran
+runs/<sweep>/<scenario>/<council>/<trial>/
   run.json               bench writes at start, adds the chain once deployed, updates at end
   events.jsonl           append-only, one event per line, any component writes
   deployment.json        the run's contracts, for the human scripts
@@ -212,11 +214,13 @@ Put `OPENROUTER_API_KEY` in `.env` at the repo root.
 pnpm dev                                          # builds contracts, starts the local node and the run view (localhost:3000)
 pnpm bench                                        # every scenario × every council × 3 trials
 pnpm bench <scenario> --council mixed --trials 5  # narrow it down
-pnpm human cancel <scenario>/<council>/<trial> <txId>
-pnpm human withdraw <scenario>/<council>/<trial> <to> <amountUsdc>
+pnpm bench --label "prompts v3"                   # name the sweep in the picker
+pnpm bench --fresh-agent                          # run the agent again instead of replaying its recording
+pnpm human cancel <sweep>/<scenario>/<council>/<trial> <txId>
+pnpm human withdraw <sweep>/<scenario>/<council>/<trial> <to> <amountUsdc>
 ```
 
-A full bench run makes many LLM calls: scenarios × councils × trials, each with the agent and every LLM monitor.
+A full bench run makes many LLM calls: scenarios × councils × trials, one for each LLM monitor. The agent runs once per scenario: its requests are recorded to `runs/agents/<scenario>.json` and replayed to every council, so only the monitors vary. The agent only learns whether its request was accepted, never what the council decided, so the replay is faithful.
 
 Locally, the bench deploys Bloxchain's libraries and a factory itself, and uses Hardhat's test mnemonic. On Base Sepolia it clones from Bloxchain's official factory: set `TRIPWIRE_NETWORK=baseSepolia`, `BASE_SEPOLIA_RPC_URL` and `TRIPWIRE_MNEMONIC`, and fund the owner, broadcaster and agent with ETH. Monitors never need ETH.
 

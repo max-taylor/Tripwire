@@ -97,6 +97,8 @@ a:hover { color: #123e80; }
 
 .grid-page { padding: 32px 40px; display: flex; flex-direction: column; gap: 20px; }
 .grid-header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.01em; }
+.sweep-picker { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
+.sweep-picker select { align-self: flex-start; min-width: 280px; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; }
 .grid { border-collapse: separate; border-spacing: 8px; margin: 0 -8px; }
 .grid th { text-align: left; font-weight: 400; vertical-align: bottom; padding: 4px 8px; }
 .grid-council, .grid-title { display: block; font-weight: 600; font-size: 14px; }

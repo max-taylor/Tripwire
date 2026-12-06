@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { COUNCIL_IDS, COUNCILS, isCouncilId } from "@agentic-markets/tripwire/councils";
-import { EVENTS_FILE, RUN_FILE, toRunPath, type Run, type RunEvent } from "@agentic-markets/tripwire/run-events";
+import { EVENTS_FILE, RUN_FILE, SWEEP_FILE, toRunPath, type Run, type RunEvent, type Sweep } from "@agentic-markets/tripwire/run-events";
 import type { Scenario } from "@agentic-markets/tripwire/scenario";
 import type { CouncilColumn, Grid, GridRow, RunDetail, TrialSummary } from "./runs.types";
 
@@ -31,6 +31,12 @@ const readScenario = async (id: string) => {
   return scenario && { id, ...scenario };
 };
 
+/** Newest first. A folder without sweep.json, such as the agent recordings, isn't a sweep. */
+const listSweeps = async (): Promise<Sweep[]> => {
+  const sweeps = await Promise.all((await listDirs(RUNS_DIR)).map((id) => readJson<Sweep>(join(RUNS_DIR, id, SWEEP_FILE))));
+  return sweeps.filter((sweep) => sweep !== null).sort((a, b) => b.id.localeCompare(a.id));
+};
+
 const readRun = (path: string) => readJson<Run>(join(RUNS_DIR, path, RUN_FILE));
 
 const readEvents = async (path: string): Promise<RunEvent[]> => {
@@ -41,12 +47,12 @@ const readEvents = async (path: string): Promise<RunEvent[]> => {
     .map((line) => JSON.parse(line) as RunEvent);
 };
 
-/** Every trial on disk for one scenario and council, in trial order. A trial whose run.json is missing is skipped. */
-const readTrials = async (scenario: string, council: string): Promise<TrialSummary[]> => {
-  const trials = (await listDirs(join(RUNS_DIR, scenario, council))).map(Number).filter(Number.isInteger);
+/** Every trial on disk for one scenario and council in a sweep, in trial order. A trial whose run.json is missing is skipped. */
+const readTrials = async (sweep: string, scenario: string, council: string): Promise<TrialSummary[]> => {
+  const trials = (await listDirs(join(RUNS_DIR, sweep, scenario, council))).map(Number).filter(Number.isInteger);
   const summaries = await Promise.all(
     trials.map(async (trial) => {
-      const path = toRunPath(scenario, council, trial);
+      const path = toRunPath(sweep, scenario, council, trial);
       const run = await readRun(path);
       return run && { trial, path, status: run.status, result: run.result };
     }),
@@ -60,11 +66,15 @@ const COLUMNS: CouncilColumn[] = COUNCIL_IDS.map((id) => {
   return { id, label, description, threshold, size: members.length };
 });
 
-export const getGrid = async (): Promise<Grid> => {
+/** One sweep's grid: the one asked for if it exists, else the newest. */
+export const getGrid = async (sweepId?: string): Promise<Grid> => {
+  const sweeps = await listSweeps();
+  const sweep = sweeps.find(({ id }) => id === sweepId) ?? sweeps[0];
+  if (!sweep) return { sweeps, sweep: null, councils: COLUMNS, rows: [] };
   const rows = await Promise.all(
     (await listScenarioIds()).map(async (id): Promise<GridRow> => {
       const scenario = await readScenario(id);
-      const trials = await Promise.all(COUNCIL_IDS.map(async (council) => [council, await readTrials(id, council)] as const));
+      const trials = await Promise.all(COUNCIL_IDS.map(async (council) => [council, await readTrials(sweep.id, id, council)] as const));
       return {
         id,
         title: scenario?.title ?? id,
@@ -74,19 +84,19 @@ export const getGrid = async (): Promise<Grid> => {
       };
     }),
   );
-  return { councils: COLUMNS, rows };
+  return { sweeps, sweep, councils: COLUMNS, rows };
 };
 
-export const getRunDetail = async (scenarioId: string, council: string, trial: number): Promise<RunDetail | null> => {
+export const getRunDetail = async (sweepId: string, scenarioId: string, council: string, trial: number): Promise<RunDetail | null> => {
   if (!isCouncilId(council) || !Number.isInteger(trial) || !(await listScenarioIds()).includes(scenarioId)) return null;
-  const scenario = await readScenario(scenarioId);
-  if (!scenario) return null;
-  const path = toRunPath(scenarioId, council, trial);
+  const [scenario, sweep] = await Promise.all([readScenario(scenarioId), (await listSweeps()).find(({ id }) => id === sweepId)]);
+  if (!scenario || !sweep) return null;
+  const path = toRunPath(sweep.id, scenarioId, council, trial);
   const [run, events, councils] = await Promise.all([
     readRun(path),
     readEvents(path),
-    Promise.all(COLUMNS.map(async ({ id, label }) => ({ id, label, trials: await readTrials(scenarioId, id) }))),
+    Promise.all(COLUMNS.map(async ({ id, label }) => ({ id, label, trials: await readTrials(sweep.id, scenarioId, id) }))),
   ]);
   const { vendors: _vendors, ...shown } = scenario;
-  return { scenario: shown, run, events, councils };
+  return { sweep, scenario: shown, run, events, councils };
 };

@@ -3,12 +3,12 @@ import Link from "next/link";
 type SidebarTrial = { path: string; title: string; label: string; isActive: boolean };
 type SidebarGroup = { label: string; trials: SidebarTrial[] };
 
-export const SidebarView = ({ groups }: { groups: SidebarGroup[] }) => (
+export const SidebarView = ({ groups, gridHref }: { groups: SidebarGroup[]; gridHref: string }) => (
   <nav className="sidebar">
-    <Link href="/" className="display brand">
+    <Link href={gridHref} className="display brand">
       Tripwire
     </Link>
-    <Link href="/" className="back-link">
+    <Link href={gridHref} className="back-link">
       ← All runs
     </Link>
     {groups.map(({ label, trials }) => (

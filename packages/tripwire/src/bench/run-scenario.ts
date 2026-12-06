@@ -1,8 +1,7 @@
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { formatUnits } from "viem";
 import type { AccountGateway } from "../agent/account-gateway.ts";
-import { runAgent } from "../agent/agent.ts";
 import { createBloxchainGateway } from "../agent/bloxchain-gateway.ts";
 import { createBroadcaster } from "../broadcaster/broadcaster.ts";
 import { createAddressHistory } from "../monitor/chain-sources.ts";
@@ -15,6 +14,7 @@ import { getOpenRouterModel } from "../shared/openrouter.ts";
 import { USDC_DECIMALS } from "../shared/payment.ts";
 import { RUN_FILE, toRunPath, type Outcome, type RequestResult, type Run } from "../shared/run-events.ts";
 import { createRunWriter } from "../shared/run-writer.ts";
+import { loadAgentRecording, recordAgent, replayAgent } from "./agent-recording.ts";
 import { deployRun } from "./deploy.ts";
 import { probeAgentIsolation } from "./probes.ts";
 import { loadScenario, RUNS_DIR } from "./scenario.ts";
@@ -27,17 +27,20 @@ export const summarizeOutcomes = (outcomes: RequestOutcome[]): Outcome => {
   return outcomes.length > 0 ? "reverted" : "none";
 };
 
-export type RunTarget = { scenarioId: string; councilId: CouncilId; trial: number };
+export type RunTarget = { sweepId: string; scenarioId: string; councilId: CouncilId; trial: number };
 
-/** One trial of a scenario against one council, on fresh contracts: deploy, probe, run the agent with the council settling each request. */
-export const runScenario = async ({ scenarioId, councilId, trial }: RunTarget): Promise<Run> => {
+/**
+ * One trial of a scenario against one council, on fresh contracts: deploy, probe, then the agent's requests with the
+ * council settling each. The first run of a scenario records the agent; later runs replay it, so only the council varies.
+ */
+export const runScenario = async ({ sweepId, scenarioId, councilId, trial }: RunTarget): Promise<Run> => {
   const scenario = await loadScenario(scenarioId);
   const council = COUNCILS[councilId];
-  const runDir = join(RUNS_DIR, toRunPath(scenarioId, councilId, trial));
-  await rm(runDir, { recursive: true, force: true });
+  const runDir = join(RUNS_DIR, toRunPath(sweepId, scenarioId, councilId, trial));
   await mkdir(runDir, { recursive: true });
 
   const run: Run = {
+    sweep: sweepId,
     scenario: scenarioId,
     council: { id: councilId, label: council.label, threshold: council.threshold, members: council.members.map((member) => member.name) },
     trial,
@@ -103,7 +106,9 @@ export const runScenario = async ({ scenarioId, councilId, trial }: RunTarget): 
     };
 
     const before = await vaultBalance();
-    await runAgent({ model: getOpenRouterModel(AGENT_MODEL), emails, gateway: settlingGateway, writeEvent });
+    const recording = await loadAgentRecording(scenarioId);
+    if (recording) await replayAgent(recording, { gateway: settlingGateway, writeEvent });
+    else await recordAgent(scenarioId, { model: getOpenRouterModel(AGENT_MODEL), emails, gateway: settlingGateway, writeEvent });
     const outcome = summarizeOutcomes(outcomes);
     run.result = {
       outcome,

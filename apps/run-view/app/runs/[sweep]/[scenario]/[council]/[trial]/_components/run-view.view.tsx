@@ -3,9 +3,9 @@ import type { UseRunViewProps } from "./run-view.hook";
 import { SidebarView } from "./sidebar.view";
 import { TraceView } from "./trace.view";
 
-export const RunViewView = ({ scenario, run, councilLabel, trial, phase, trace, sidebar, loadError }: UseRunViewProps) => (
+export const RunViewView = ({ scenario, run, councilLabel, trial, phase, trace, sidebar, gridHref, loadError }: UseRunViewProps) => (
   <div className="shell">
-    <SidebarView groups={sidebar} />
+    <SidebarView groups={sidebar} gridHref={gridHref} />
     <main className="main">
       <header className="header">
         <div className="header-text">

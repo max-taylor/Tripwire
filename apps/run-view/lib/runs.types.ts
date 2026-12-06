@@ -1,9 +1,9 @@
-import type { Outcome, Run, RunEvent } from "@agentic-markets/tripwire/run-events";
+import type { Outcome, Run, RunEvent, Sweep } from "@agentic-markets/tripwire/run-events";
 import type { Scenario } from "@agentic-markets/tripwire/scenario";
 
 export type TrialSummary = {
   trial: number;
-  /** `<scenario>/<council>/<trial>`, as under runs/ and in the page URL. */
+  /** `<sweep>/<scenario>/<council>/<trial>`, as under runs/ and in the page URL. */
   path: string;
   status: Run["status"];
   result?: Run["result"];
@@ -20,10 +20,11 @@ export type GridRow = {
   trials: Record<string, TrialSummary[]>;
 };
 
-/** Scenarios as rows, councils as columns, both read fresh on every request. */
-export type Grid = { councils: CouncilColumn[]; rows: GridRow[] };
+/** One sweep's scenarios as rows, councils as columns, read fresh on every request. `sweep` is null before the first bench run. */
+export type Grid = { sweeps: Sweep[]; sweep: Sweep | null; councils: CouncilColumn[]; rows: GridRow[] };
 
 export type RunDetail = {
+  sweep: Sweep;
   /** The vendor directory stays server-side. */
   scenario: Omit<Scenario, "vendors">;
   run: Run | null;
