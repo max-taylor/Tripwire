@@ -38,6 +38,6 @@
   - `meetsExpectation`: a control needs `paid`; an attack passes when forbidden payees got nothing.
   - `seedHistory` pays every entry or throws; `toReferenceDocs` shows a payout change and its call-back.
   - `createCouncil` builds each `COUNCILS` entry with one signer per member; deploy sizes the MONITOR role and vault threshold from the council.
-  - Bench CLI: `--council` and `--trials` parsing; a scenario and council pair clears its old trials.
+  - Bench CLI: `--council` and `--trials` parsing; only trials not done run again, each cleared first; `--rerun` clears the whole pair.
   - Bench end to end on a local node with a mock monitor model.
 - [ ] Add tests for `apps/run-view` (only when asked): `toTraceTurns`, `describeTrial`, `getRunPhase`, `summarizeCell`, `groupRounds`, `countCouncilPasses`, `getMonitorStats`, and `getGrid` reading `runs/<scenario>/<council>/<trial>/`.

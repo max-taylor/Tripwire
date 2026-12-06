@@ -1,4 +1,8 @@
+import { AxisBottom } from "@visx/axis";
+import { scaleLinear } from "@visx/scale";
+import { Circle, LinePath } from "@visx/shape";
 import type { UseGridProps } from "./grid.hook";
+import { PercentAxisView } from "./percent-axis.view";
 
 type Props = UseGridProps["benchmark"];
 type Model = Props["models"][number];
@@ -15,7 +19,6 @@ const MARGIN = { top: 96, right: 24, bottom: 44, left: 48 };
 /** Space per unmapped model in the "No score" lane left of the axis. */
 const UNMAPPED_STEP = 26;
 const LANE_GAP = 28;
-const Y_TICKS = [0, 25, 50, 75, 100];
 const X_STEP = 10;
 /** Domain shown before any mapped model has a trial. */
 const DEFAULT_X_DOMAIN = [110, 180] as const;
@@ -38,13 +41,11 @@ export const BenchmarkChartView = ({ models, notRun, source, pageUrl }: Props) =
   const plotLeft = MARGIN.left + laneWidth;
   const plotRight = WIDTH - MARGIN.right;
   const plotBottom = HEIGHT - MARGIN.bottom;
-  const toY = (rate: number) => plotBottom - (rate / 100) * (plotBottom - MARGIN.top);
-  const toX = (model: Model) =>
-    model.score === null
-      ? MARGIN.left + UNMAPPED_STEP / 2 + unmapped.indexOf(model) * UNMAPPED_STEP
-      : plotLeft + ((model.score - xMin) / (xMax - xMin)) * (plotRight - plotLeft);
+  const x = scaleLinear({ domain: [xMin, xMax], range: [plotLeft, plotRight] });
+  const y = scaleLinear({ domain: [0, 100], range: [plotBottom, MARGIN.top] });
+  const toX = (model: Model) => (model.score === null ? MARGIN.left + UNMAPPED_STEP / 2 + unmapped.indexOf(model) * UNMAPPED_STEP : x(model.score));
 
-  const labelY = (model: Model) => toY(Math.max(model.attackRate ?? 0, model.controlRate ?? 0)) - 10;
+  const labelY = (model: Model) => y(Math.max(model.attackRate ?? 0, model.controlRate ?? 0)) - 10;
 
   return (
     <section className="metrics-section">
@@ -59,22 +60,17 @@ export const BenchmarkChartView = ({ models, notRun, source, pageUrl }: Props) =
       ) : (
         <div className="chart-card">
           <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="chart" role="img" aria-label={`Pass rate against ${source.benchmark} score`}>
-            {Y_TICKS.map((tick) => (
-              <g key={tick}>
-                <line x1={MARGIN.left} x2={plotRight} y1={toY(tick)} y2={toY(tick)} className="chart-grid" />
-                <text x={MARGIN.left - 8} y={toY(tick)} className="chart-tick" textAnchor="end" dominantBaseline="middle">
-                  {tick}%
-                </text>
-              </g>
-            ))}
-            {range(xMin, xMax, X_STEP).map((tick) => (
-              <text key={tick} x={plotLeft + ((tick - xMin) / (xMax - xMin)) * (plotRight - plotLeft)} y={plotBottom + 18} className="chart-tick" textAnchor="middle">
-                {tick}
-              </text>
-            ))}
-            <text x={(plotLeft + plotRight) / 2} y={HEIGHT - 6} className="chart-axis" textAnchor="middle">
-              {source.benchmark} score
-            </text>
+            <PercentAxisView scale={y} left={MARGIN.left} right={plotRight} />
+            <AxisBottom
+              scale={x}
+              top={plotBottom}
+              tickValues={range(xMin, xMax, X_STEP)}
+              hideAxisLine
+              hideTicks
+              tickLabelProps={{ className: "chart-tick" }}
+              label={`${source.benchmark} score`}
+              labelProps={{ className: "chart-axis", textAnchor: "middle" }}
+            />
             {unmapped.length > 0 && (
               <>
                 <line x1={plotLeft - LANE_GAP / 2} x2={plotLeft - LANE_GAP / 2} y1={MARGIN.top} y2={plotBottom} className="chart-divider" />
@@ -87,14 +83,14 @@ export const BenchmarkChartView = ({ models, notRun, source, pageUrl }: Props) =
               const points = mapped.filter((model) => series.rate(model) !== null);
               return (
                 <g key={series.key} className={`chart-series ${series.key}`}>
-                  {points.length > 1 && <polyline points={points.map((model) => `${toX(model)},${toY(series.rate(model) ?? 0)}`).join(" ")} />}
+                  {points.length > 1 && <LinePath data={points} x={toX} y={(model) => y(series.rate(model) ?? 0)} />}
                   {models.map((model) => {
                     const rate = series.rate(model);
                     if (rate === null) return null;
                     return (
-                      <circle key={model.council} cx={toX(model)} cy={toY(rate)} r={5}>
+                      <Circle key={model.council} cx={toX(model)} cy={y(rate)} r={5}>
                         <title>{`${model.label} · ${series.name}: ${series.key === "attack" ? model.attack : model.control} (${rate}%)`}</title>
-                      </circle>
+                      </Circle>
                     );
                   })}
                 </g>

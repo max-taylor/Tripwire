@@ -10,6 +10,8 @@
     "bench": "pnpm --filter @agentic-markets/tripwire bench",
     "human": "pnpm --filter @agentic-markets/tripwire human",
     "chain": "pnpm --filter @agentic-markets/contracts chain",
-    "ui": "pnpm --filter @agentic-markets/run-view dev"
+    "ui": "pnpm --filter @agentic-markets/run-view dev",
+    "video": "pnpm --filter @agentic-markets/video studio",
+    "video:sync": "pnpm --filter @agentic-markets/video sync"
   }
 }

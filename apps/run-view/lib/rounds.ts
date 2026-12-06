@@ -10,7 +10,7 @@ export const groupRounds = (events: RunEvent[]): MonitorVerdict[][] => {
   let round: MonitorVerdict[] = [];
   for (const event of events) {
     if (event.type === "monitor.verdict") {
-      round.push({ monitor: event.monitor, verdict: event.verdict, reason: event.reason });
+      round.push({ monitor: event.monitor, verdict: event.verdict, reason: event.reason, costUsd: event.costUsd });
       continue;
     }
     if (round.length > 0) rounds.push(round);

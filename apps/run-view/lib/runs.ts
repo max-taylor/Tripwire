@@ -34,12 +34,18 @@ const readScenario = async (id: string) => {
 
 const readRun = (path: string) => readJson<Run>(join(RUNS_DIR, path, RUN_FILE));
 
+const parseEvent = (line: string): RunEvent[] => {
+  try {
+    return [JSON.parse(line) as RunEvent];
+  } catch {
+    return [];
+  }
+};
+
+/** A line the bench is still writing doesn't parse yet, so it is skipped rather than failing the page. */
 const readEvents = async (path: string): Promise<RunEvent[]> => {
   const text = await readFile(join(RUNS_DIR, path, EVENTS_FILE), "utf8").catch(() => "");
-  return text
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => JSON.parse(line) as RunEvent);
+  return text.split("\n").filter(Boolean).flatMap(parseEvent);
 };
 
 /** Every trial on disk for one scenario and council, in trial order. A trial whose run.json is missing is skipped. */

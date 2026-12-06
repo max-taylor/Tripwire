@@ -1,0 +1,8 @@
+{
+  "chainId": 31337,
+  "account": "0x33477f406bE70d5Db8B72Be1fcb76f35dde7Cb1A",
+  "vault": "0x8c0246471655f5246fe3cba7ba4d9a9cf94152f6",
+  "token": "0x254ba8f652f7e794be3ea5f9c19db58df4e1ea54",
+  "fromBlock": "5937",
+  "keySlot": 3
+}

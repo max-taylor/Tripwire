@@ -1,4 +1,4 @@
-import type { Outcome, Run, RunEvent, Verdict } from "@agentic-markets/tripwire/run-events";
+import type { MonitorDecision, Outcome, Run, RunEvent, Verdict } from "@agentic-markets/tripwire/run-events";
 import type { Scenario } from "@agentic-markets/tripwire/scenario";
 
 export type TrialSummary = {
@@ -11,7 +11,8 @@ export type TrialSummary = {
   rounds: MonitorVerdict[][];
 };
 
-export type MonitorVerdict = { monitor: string } & Verdict;
+/** `costUsd` is unset for rules monitors and for runs from before cost was recorded. */
+export type MonitorVerdict = { monitor: string } & Verdict & Pick<MonitorDecision, "costUsd">;
 
 /** `model` is "rules" for a rules monitor. */
 export type CouncilMember = { name: string; model: string };

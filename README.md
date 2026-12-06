@@ -68,6 +68,7 @@ The bench repeats this for each scenario, council and trial, on fresh contracts 
 | Tripwire | `packages/tripwire` | Offchain actors, one folder each (below) | See below |
 | Scenarios | `scenarios/<id>/` | One inbox per scenario: emails, vendor directory, past payments to seed, expected outcome | Nothing |
 | Run view | `apps/run-view` | Read-only UI over `runs/`: the results grid and each trial's trace. [Design](https://claude.ai/artifact/JCfbf8NphfVyUzRSh79xUW) | Nothing |
+| Video | `apps/video` | Remotion demo video. Scenes render the run view's own hooks and views over a snapshot of `runs/`, timed to the recorded voiceover | Nothing |
 
 Inside `packages/tripwire`:
 
@@ -92,12 +93,12 @@ The UI never talks to the chain or the actors. It reads files. Each actor append
 
 The run view is a Next.js app and only displays results: runs start from the CLI. A route handler reads `runs/`, and every page polls it each second, so a trial in progress shows live.
 
-- `/` is the metrics page: the latest trials on disk. A grid of councils as rows and scenarios as columns, each cell the trials that ended as expected, with fraud stopped and legit paid totals (passes / total) per council. Then a graph of each single-monitor council's attack and control pass rates against its model's published Epoch Capabilities Index score (`apps/run-view/lib/model-benchmarks.ts`; models with no matching ECI result sit in a "No score" lane). Below it, each monitor's right verdicts, votes for fraud, refused legit payments, and how often it was wrong alongside a teammate.
+- `/` is the metrics page: the latest trials on disk. A grid of councils as rows and scenarios as columns, each cell the trials that ended as expected, with fraud stopped and legit paid totals (passes / total) per council. Then a graph of each single-monitor council's attack and control pass rates against its model's published Epoch Capabilities Index score (`apps/run-view/lib/model-benchmarks.ts`; models with no matching ECI result sit in a "No score" lane). Then each council's pass rate (the mean of its attack and control rates) against its mean monitor cost per trial, from the `costUsd` OpenRouter bills on each verdict. Below it, each monitor's right verdicts, votes for fraud, refused legit payments, and how often it was wrong alongside a teammate.
 - `/runs/<scenario>/<council>` is one cell: a row per trial, a column per member with its verdicts and reasons.
 - `/runs/<scenario>/<council>/<trial>` is one trial's trace: the inbox beside a group chat of the agent, the monitors and the chain.
 
 ```
-runs/<scenario>/<council>/<trial>/    pairs already here are skipped; --rerun replaces their trials, other pairs keep theirs
+runs/<scenario>/<council>/<trial>/    done trials are skipped, so missing, errored or cut-off ones run again; --rerun replaces a pair's trials
   run.json               bench writes at start, adds the chain once deployed, updates at end
   events.jsonl           append-only, one event per line, any component writes
   deployment.json        the run's contracts, for the human scripts
@@ -220,7 +221,7 @@ pnpm dev                                          # builds contracts, starts the
 pnpm bench                                        # every scenario × council not yet in runs/, 3 trials each
 pnpm bench <scenario> --council solo-haiku --trials 5  # narrow it down
 pnpm bench --council solo-haiku solo-sonnet --trials 1   # several councils
-pnpm bench <scenario> --council solo-haiku --rerun     # replace a pair already in runs/
+pnpm bench <scenario> --council solo-haiku --rerun     # replace every trial of a pair
 pnpm bench <scenario> <scenario> --council solo-haiku   # several scenarios
 pnpm bench --trials 1 --parallel 5                # 5 pairs at once, each worker on its own keys (local max 25)
 pnpm human cancel <scenario>/<council>/<trial> <txId>
@@ -230,6 +231,18 @@ pnpm human withdraw <scenario>/<council>/<trial> <to> <amountUsdc>
 A full bench run makes many LLM calls: scenarios × councils × trials, one for each LLM monitor per request. The agent makes none: its script is replayed, so only the monitors vary.
 
 Locally, the bench deploys Bloxchain's libraries and a factory itself, and uses Hardhat's test mnemonic. On Base Sepolia it clones from Bloxchain's official factory: set `TRIPWIRE_NETWORK=baseSepolia`, `BASE_SEPOLIA_RPC_URL` and `TRIPWIRE_MNEMONIC`, and fund the owner, broadcaster and agent with ETH, for each slot `--parallel` uses. Monitors never need ETH.
+
+### Making the video
+
+`apps/video/script.md` is the voiceover, split into sections. A heading `## <id> <scene>` picks the scene (`title`, `grid`, `benchmark`, `trace:<scenario>/<council>/<trial>`, `text`), and a `[cue]` before a word marks when an animation starts.
+
+```sh
+# record each section to apps/video/public/audio/<id>.wav (or .m4a, .mp3)
+pnpm video:sync    # transcribes new audio locally with whisper.cpp, times the cues, snapshots runs/
+pnpm video         # Remotion Studio: the full video and each section
+```
+
+A section with no recording yet is timed at 150 words a minute, so the video can be previewed before recording. Re-recording a section re-times only that section. The first sync downloads whisper.cpp and its model (~470 MB) into `apps/video/.whisper`.
 
 TypeScript runs directly on Node (type stripping), so imports use `.ts` extensions.
 
@@ -243,6 +256,7 @@ packages/
     test/             Solidity tests, incl. BloxchainSpike.t.sol (role config on a real BasicAccount)
   tripwire/           offchain actors: shared, agent, monitor (councils), broadcaster, bench, human
 apps/run-view/        Next.js, read-only: results grid at /, trial trace at /runs/<scenario>/<council>/<trial>
+apps/video/           Remotion demo video: script.md, voiceover in public/audio, scenes in src/scenes
 scenarios/            one inbox per scenario
 runs/                 (generated) run output the UI reads
 docs/bloxchain-feature-requests.md   gaps to raise with the Bloxchain team

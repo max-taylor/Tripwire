@@ -3,7 +3,8 @@ import type { Grid } from "@/lib/runs.types";
 import { usePolling } from "@/hooks/use-polling";
 import { ECI_PAGE_URL, ECI_SOURCE, MODEL_BENCHMARKS } from "@/lib/model-benchmarks";
 import { summarizeCell } from "../_lib/grid";
-import { countCouncilPasses, getModelPassRates, getMonitorStats, isGuardOnly, shouldPay, type Tally } from "../_lib/metrics";
+import { getCouncilProvider } from "../_lib/providers";
+import { countCouncilPasses, fitLogLine, getCostFrontier, getCouncilCosts, getGroupExtremes, getModelPassRates, getMonitorStats, isGuardOnly, shouldPay, type Tally } from "../_lib/metrics";
 
 const formatTally = ({ count, of }: Tally) => (of === 0 ? "—" : `${count} / ${of}`);
 
@@ -68,14 +69,13 @@ export const useGrid = () => {
   const benchmarkModels = useMemo(() => {
     const rates = getModelPassRates(data?.rows ?? [], data?.councils ?? [], MODEL_BENCHMARKS);
     const run = rates.filter(({ attack, control }) => attack.of + control.of > 0);
-    return {
-      notRun: rates.length - run.length,
-      models: run
-        .sort((a, b) => (a.benchmark?.score ?? Infinity) - (b.benchmark?.score ?? Infinity))
-        .map(({ council, label, model, benchmark, unmappedReason, attack, control }) => ({
+    const models = run
+      .sort((a, b) => (a.benchmark?.score ?? Infinity) - (b.benchmark?.score ?? Infinity))
+      .map(({ council, label, model, benchmark, unmappedReason, attack, control }) => ({
           council,
           label,
           model,
+          provider: getCouncilProvider([model]),
           shortName: model.split("/").pop() ?? model,
           score: benchmark?.score ?? null,
           benchmarkModel: benchmark?.benchmarkModel ?? null,
@@ -84,12 +84,43 @@ export const useGrid = () => {
           controlRate: toPercent(control),
           attack: formatTally(attack),
           control: formatTally(control),
-        })),
+        }));
+    const scored = models.flatMap(({ council, provider, score }) => (score === null ? [] : [{ id: council, group: provider, score }]));
+    /** Each provider's weakest and strongest scored model get a label; the rest show on hover. */
+    return { notRun: rates.length - run.length, models, labelled: getGroupExtremes(scored) };
+  }, [data?.rows, data?.councils]);
+
+  /** Councils with a recorded cost and both kinds of trial, cheapest first. Pass rate is the mean of the attack and control rates. */
+  const costCouncils = useMemo(() => {
+    const costs = getCouncilCosts(data?.rows ?? [], data?.councils ?? []);
+    const plotted = costs.flatMap(({ council, label, models, attack, control, costPerTrial }) => {
+      const attackRate = toPercent(attack);
+      const controlRate = toPercent(control);
+      if (costPerTrial === null || attackRate === null || controlRate === null) return [];
+      return [{
+        council,
+        label,
+        shortName: label.replace(/^Solo · /, ""),
+        provider: getCouncilProvider(models),
+        costPerTrial,
+        cost: `$${costPerTrial.toFixed(4)}`,
+        passRate: Math.round((attackRate + controlRate) / 2),
+        attack: formatTally(attack),
+        control: formatTally(control),
+      }];
+    });
+    return {
+      councils: plotted.sort((a, b) => a.costPerTrial - b.costPerTrial),
+      /** The cost frontier gets labels; the rest show on hover. */
+      labelled: getCostFrontier(plotted.map(({ council, costPerTrial, passRate }) => ({ id: council, cost: costPerTrial, rate: passRate }))),
+      fit: fitLogLine(plotted.map(({ costPerTrial, passRate }) => ({ x: costPerTrial, y: passRate }))),
+      notCosted: costs.length - plotted.length,
     };
   }, [data?.rows, data?.councils]);
 
   return {
     scenarios,
+    cost: costCouncils,
     benchmark: { ...benchmarkModels, source: ECI_SOURCE, pageUrl: ECI_PAGE_URL },
     guardScenarios,
     councils,

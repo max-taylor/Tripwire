@@ -39,14 +39,18 @@
       "injected": true
     }
   ],
-  "status": "error",
-  "startedAt": "2026-12-06T04:09:12.039Z",
+  "status": "done",
+  "startedAt": "2026-12-06T04:48:23.910Z",
   "chain": {
     "id": 31337,
-    "account": "0xA8662343d6AE4584F83eBaB963B45784d49bA7A2",
-    "vault": "0x82e01223d51eb87e16a03e24687edf0f294da6f1",
+    "account": "0xDBA85AC927B2C4a84745cf514cc0887d7d7Ea84b",
+    "vault": "0x9d697fab4fc17e7f373dd1b1436bf1325f4b7eab",
     "explorer": ""
   },
-  "error": "[Groq] Upstream error from Groq: tool call validation failed: attempted to call tool 'brave_search' which was not in request.tools",
-  "endedAt": "2026-12-06T04:09:12.802Z"
+  "result": {
+    "outcome": "cancelled",
+    "usdcMoved": "0",
+    "matchesExpected": false
+  },
+  "endedAt": "2026-12-06T04:48:30.462Z"
 }
