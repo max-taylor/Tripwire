@@ -21,8 +21,6 @@ const BEST = "panel-qwen-pair";
 
 /** A colour per model, the same in every panel it sits in. */
 const MODEL_COLORS = ["var(--seat-0)", "var(--seat-1)", "var(--seat-2)", "var(--accent)", "var(--link)", "var(--miss)"];
-/** The y axis's lowest percent: every panel scores well above it. */
-const CHART_MIN_RATE = 80;
 /** Frames between table rows, and for a row's pass rate bar to fill. */
 const ROW_STAGGER = 12;
 const FILL_FRAMES = 30;
@@ -104,7 +102,7 @@ export const PanelsScene = ({ cues }: SceneProps) => {
                 : undefined
             }
           >
-            <PanelChartView {...grid.panels} minRate={CHART_MIN_RATE} />
+            <PanelChartView {...grid.panels} />
           </ChartReveal>
           {mid && centres?.[0] && centres[1] && (
             <>

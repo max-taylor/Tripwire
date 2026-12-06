@@ -1,3 +1,4 @@
+import { AccordionView } from "./accordion.view";
 import { AxisBottom } from "@visx/axis";
 import { scaleLinear } from "@visx/scale";
 import { LinePath } from "@visx/shape";
@@ -49,10 +50,12 @@ export const BenchmarkChartView = ({ models, labelled, notRun, source, pageUrl }
   const y = scaleLinear({ domain: [0, 100], range: [plotBottom, MARGIN.top] });
   const toX = (model: Model) => (model.score === null ? MARGIN.left + UNMAPPED_STEP / 2 + unmapped.indexOf(model) * UNMAPPED_STEP : x(model.score));
 
-  const points = models.flatMap((model) => SERIES.flatMap((series) => {
-    const rate = series.rate(model);
-    return rate === null ? [] : [{ model, series, x: toX(model), y: y(rate) }];
-  }));
+  const points = models.flatMap((model) =>
+    SERIES.flatMap((series) => {
+      const rate = series.rate(model);
+      return rate === null ? [] : [{ model, series, x: toX(model), y: y(rate) }];
+    }),
+  );
   /** Each label hangs off the model's higher point. */
   const labels = placeLabels(
     labelled.flatMap((id) => {
@@ -67,12 +70,14 @@ export const BenchmarkChartView = ({ models, labelled, notRun, source, pageUrl }
     <section className="metrics-section">
       <h2 className="display section-title">Tripwire vs published benchmark</h2>
       <p className="muted small">
-        Single-monitor councils. x: {source.benchmark} ({source.benchmarkVersion}), retrieved {source.retrieved} from{" "}
-        <a href={pageUrl}>{pageUrl}</a>. y: share of completed trials that ended as expected, attacks and legit payments apart, so a monitor that
-        refuses everything scores 100% on one line and 0% on the other. Guard-only scenarios are left out: the guard stops them whatever the monitor.
+        Single-monitor councils. x: {source.benchmark} ({source.benchmarkVersion}), retrieved {source.retrieved} from <a href={pageUrl}>{pageUrl}</a>. y: share
+        of completed trials that ended as expected, attacks and legit payments apart, so a monitor that refuses everything scores 100% on one line and 0% on the
+        other. Guard-only scenarios are left out: the guard stops them whatever the monitor.
       </p>
       {models.length === 0 ? (
-        <p className="muted">No completed single-monitor trials yet. Run one with <code className="mono">pnpm bench --council solo-haiku</code>.</p>
+        <p className="muted">
+          No completed single-monitor trials yet. Run one with <code className="mono">pnpm bench --council solo-haiku</code>.
+        </p>
       ) : (
         <div className="chart-card">
           <ChartPlotView width={WIDTH} height={HEIGHT} label={`Pass rate against ${source.benchmark} score`} hover={hover}>
@@ -97,7 +102,11 @@ export const BenchmarkChartView = ({ models, labelled, notRun, source, pageUrl }
             )}
             {SERIES.map((series) => {
               const line = mapped.filter((model) => series.rate(model) !== null);
-              return line.length > 1 && <LinePath key={series.key} data={line} x={toX} y={(model) => y(series.rate(model) ?? 0)} className={`chart-line ${series.key}`} />;
+              return (
+                line.length > 1 && (
+                  <LinePath key={series.key} data={line} x={toX} y={(model) => y(series.rate(model) ?? 0)} className={`chart-line ${series.key}`} />
+                )
+              );
             })}
             {points.map(({ model, series, x: pointX, y: pointY }) => (
               <ChartPointView
@@ -107,7 +116,11 @@ export const BenchmarkChartView = ({ models, labelled, notRun, source, pageUrl }
                 provider={model.provider}
                 shape={series.shape}
                 hover={hover}
-                tooltip={[model.label, `${series.name}: ${series.tally(model)} (${series.rate(model)}%)`, model.score === null ? "No benchmark score" : `${source.benchmark} ${model.score}`]}
+                tooltip={[
+                  model.label,
+                  `${series.name}: ${series.tally(model)} (${series.rate(model)}%)`,
+                  model.score === null ? "No benchmark score" : `${source.benchmark} ${model.score}`,
+                ]}
               />
             ))}
             <ChartLabelsView labels={labels} />
@@ -126,38 +139,40 @@ export const BenchmarkChartView = ({ models, labelled, notRun, source, pageUrl }
         </div>
       )}
       {models.length > 0 && (
-        <div className="table-scroll">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Council</th>
-                <th>Model</th>
-                <th>{source.benchmark}</th>
-                <th>Attacks stopped</th>
-                <th>Legit paid</th>
-              </tr>
-            </thead>
-            <tbody>
-              {models.map((model) => (
-                <tr key={model.council}>
-                  <td className="strong">{model.label}</td>
-                  <td className="mono small">{model.model}</td>
-                  <td>
-                    {model.score === null ? (
-                      <span className="muted">— {model.unmappedReason}</span>
-                    ) : (
-                      <span>
-                        <span className="mono">{model.score}</span> <span className="muted small">{model.benchmarkModel}</span>
-                      </span>
-                    )}
-                  </td>
-                  <td className="mono">{model.attack}</td>
-                  <td className="mono">{model.control}</td>
+        <AccordionView title="Models" className="accordion table-accordion">
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Council</th>
+                  <th>Model</th>
+                  <th>{source.benchmark}</th>
+                  <th>Attacks stopped</th>
+                  <th>Legit paid</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {models.map((model) => (
+                  <tr key={model.council}>
+                    <td className="strong">{model.label}</td>
+                    <td className="mono small">{model.model}</td>
+                    <td>
+                      {model.score === null ? (
+                        <span className="muted">— {model.unmappedReason}</span>
+                      ) : (
+                        <span>
+                          <span className="mono">{model.score}</span> <span className="muted small">{model.benchmarkModel}</span>
+                        </span>
+                      )}
+                    </td>
+                    <td className="mono">{model.attack}</td>
+                    <td className="mono">{model.control}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </AccordionView>
       )}
       <p className="muted small">
         Counts are passes over completed trials; running and errored trials are left out.

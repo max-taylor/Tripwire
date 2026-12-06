@@ -169,3 +169,9 @@ a:hover { color: #123e80; }
 .legend-line.control { border-top-style: dashed; }
 .legend-dash { width: 18px; border-top: 1.5px dashed var(--ink-soft); }
 .legend-note { color: var(--muted); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 14px; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
+.tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+.accordion > summary { cursor: pointer; }
+.table-accordion > summary { font-size: 15px; margin-bottom: 8px; }

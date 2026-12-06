@@ -4,8 +4,12 @@ import { useChartHover } from "./chart-hover.hook";
 import { ChartLabelsView, ChartPlotView, ChartPointView, CostAxisView, getCostTicks, PercentAxisView } from "./chart-parts.view";
 import type { UseGridProps } from "./grid.hook";
 
-/** `minRate`: the y axis's lowest percent, to zoom in on panels that all score high. */
-type Props = UseGridProps["panels"] & { minRate?: number };
+/** The pass-rate axis's lowest percent, to zoom in on panels that all score high. */
+export const PANEL_MIN_RATE = 75;
+/** 5-point gridlines, so 75–100 reads 75, 80, 85, 90, 95, 100. */
+const RATE_STEP = 5;
+
+type Props = UseGridProps["panels"];
 
 const WIDTH = 820;
 const HEIGHT = 380;
@@ -14,7 +18,7 @@ const MARGIN = { top: 40, right: 24, bottom: 44, left: 48 };
 const COST_STEPS = [1, 2, 5];
 const TITLE = "Panels vs the cheapest saturating model";
 
-export const PanelChartView = ({ reference, panels, minRate = 0 }: Props) => {
+export const PanelChartView = ({ reference, panels }: Props) => {
   const hover = useChartHover();
   if (panels.length === 0) {
     return (
@@ -31,7 +35,7 @@ export const PanelChartView = ({ reference, panels, minRate = 0 }: Props) => {
   const plotRight = WIDTH - MARGIN.right;
   const plotBottom = HEIGHT - MARGIN.bottom;
   const x = scaleLog({ domain: [ticks[0] ?? 1, ticks.at(-1) ?? 1], range: [MARGIN.left, plotRight] });
-  const y = scaleLinear({ domain: [minRate, 100], range: [plotBottom, MARGIN.top] });
+  const y = scaleLinear({ domain: [PANEL_MIN_RATE, 100], range: [plotBottom, MARGIN.top] });
   const labels = placeLabels(
     points.map((point) => ({ id: point.council, x: x(point.costPerTrial), y: y(point.passRate), text: point.shortName })),
     points.map((point) => ({ x: x(point.costPerTrial), y: y(point.passRate) })),
@@ -48,7 +52,7 @@ export const PanelChartView = ({ reference, panels, minRate = 0 }: Props) => {
       </p>
       <div className="chart-card">
         <ChartPlotView width={WIDTH} height={HEIGHT} label="Panel pass rate against cost, beside the cheapest saturating solo model" hover={hover}>
-          <PercentAxisView scale={y} left={MARGIN.left} right={plotRight} />
+          <PercentAxisView scale={y} left={MARGIN.left} right={plotRight} step={RATE_STEP} />
           <CostAxisView scale={x} top={plotBottom} ticks={ticks} />
           {reference && <line x1={MARGIN.left} x2={plotRight} y1={y(reference.passRate)} y2={y(reference.passRate)} className="chart-fit" />}
           {points.map((point) => (

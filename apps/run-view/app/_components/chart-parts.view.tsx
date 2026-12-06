@@ -6,16 +6,17 @@ import type { PlacedLabel } from "../_lib/chart-labels";
 import { PROVIDERS, type Provider } from "../_lib/providers";
 import type { ChartHover } from "./chart-hover.hook";
 
-/** Gridlines and labels: five evenly spaced, from the scale's lowest percent to its highest. */
+/** Gridlines and labels: five evenly spaced, from the scale's lowest percent to its highest, unless a chart sets its own step. */
 const PERCENT_TICK_COUNT = 5;
 /** Bigger than the mark, so small points are easy to hover. */
 const HIT_RADIUS = 12;
 const MARKER_SIZE = 9;
 
 /** The percent y axis and its grid lines. */
-export const PercentAxisView = ({ scale, left, right }: { scale: ReturnType<typeof scaleLinear<number>>; left: number; right: number }) => {
+export const PercentAxisView = ({ scale, left, right, step }: { scale: ReturnType<typeof scaleLinear<number>>; left: number; right: number; step?: number }) => {
   const [low = 0, high = 100] = scale.domain();
-  const ticks = Array.from({ length: PERCENT_TICK_COUNT }, (_, index) => low + (index * (high - low)) / (PERCENT_TICK_COUNT - 1));
+  const gap = step ?? (high - low) / (PERCENT_TICK_COUNT - 1);
+  const ticks = Array.from({ length: Math.round((high - low) / gap) + 1 }, (_, index) => low + index * gap);
   return (
     <>
       <GridRows scale={scale} left={left} width={right - left} tickValues={ticks} className="chart-grid" />

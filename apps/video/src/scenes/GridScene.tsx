@@ -75,7 +75,7 @@ export const GridScene = ({ cues }: SceneProps) => {
       <AbsoluteFill style={{ opacity: gridIn }}>
         <Camera shots={shots} width={PAGE_WIDTH}>
           <div ref={page}>
-            <GridView {...props} />
+            <GridView {...props} defaultTab="scenarios" tablesOpen />
           </div>
         </Camera>
       </AbsoluteFill>

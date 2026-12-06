@@ -1,3 +1,4 @@
+import { AccordionView } from "./accordion.view";
 import { scaleLinear, scaleLog } from "@visx/scale";
 import { LinePath } from "@visx/shape";
 import { placeLabels } from "../_lib/chart-labels";
@@ -53,7 +54,15 @@ export const CostChartView = ({ councils, labelled, fit, notCosted }: Props) => 
           <clipPath id={PLOT_CLIP}>
             <rect x={MARGIN.left} y={MARGIN.top} width={plotRight - MARGIN.left} height={plotBottom - MARGIN.top} />
           </clipPath>
-          {fit && <LinePath clipPath={`url(#${PLOT_CLIP})`} data={fitEnds} x={(cost) => x(cost)} y={(cost) => y(fit.intercept + fit.slope * Math.log10(cost))} className="chart-fit" />}
+          {fit && (
+            <LinePath
+              clipPath={`url(#${PLOT_CLIP})`}
+              data={fitEnds}
+              x={(cost) => x(cost)}
+              y={(cost) => y(fit.intercept + fit.slope * Math.log10(cost))}
+              className="chart-fit"
+            />
+          )}
           {councils.map((council) => (
             <ChartPointView
               key={council.council}
@@ -77,30 +86,32 @@ export const CostChartView = ({ councils, labelled, fit, notCosted }: Props) => 
           <span className="legend-note">Labelled: no council is both cheaper and better</span>
         </div>
       </div>
-      <div className="table-scroll">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Council</th>
-              <th>Cost per trial</th>
-              <th>Pass rate</th>
-              <th>Attacks stopped</th>
-              <th>Legit paid</th>
-            </tr>
-          </thead>
-          <tbody>
-            {councils.map((council) => (
-              <tr key={council.council}>
-                <td className="strong">{council.label}</td>
-                <td className="mono">{council.cost}</td>
-                <td className="mono">{council.passRate}%</td>
-                <td className="mono">{council.attack}</td>
-                <td className="mono">{council.control}</td>
+      <AccordionView title="Councils" className="accordion table-accordion">
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Council</th>
+                <th>Cost per trial</th>
+                <th>Pass rate</th>
+                <th>Attacks stopped</th>
+                <th>Legit paid</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {councils.map((council) => (
+                <tr key={council.council}>
+                  <td className="strong">{council.label}</td>
+                  <td className="mono">{council.cost}</td>
+                  <td className="mono">{council.passRate}%</td>
+                  <td className="mono">{council.attack}</td>
+                  <td className="mono">{council.control}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </AccordionView>
       {notCosted > 0 && <p className="muted small">{notCosted} councils have no trials with a recorded cost yet.</p>}
     </section>
   );
