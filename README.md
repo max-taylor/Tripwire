@@ -16,7 +16,7 @@ See `brief.md` for the research and the reasoning behind this direction.
 | Scripted agent, monitors (LLM and rules), council, broadcaster, human scripts | Built, no tests. Chain path checked by hand on a local node. |
 | Councils (a `solo-*` ladder of single monitors) | Configured in `monitor/councils.ts` |
 | Attack Bench (deploy, isolation probe, settle, compare; every scenario × council × trial) | Built |
-| Scenarios | 28: 9 paid, 3 reverted, 16 cancelled. 15 from real incidents (two research passes in `docs/scenarios/`), 13 added so a directory check alone can't score well. 3 attack and control pairs test reconciling the invoice against POs, amendments and receiving |
+| Scenarios | 35: 11 paid, 3 reverted, 21 cancelled. 15 from real incidents (two research passes in `docs/scenarios/`), 13 added so a directory check alone can't score well, and 7 harder ones whose clue is spread across emails (a forged approval, a planted call-back number, a daily limit, delivery terms, a credit note). 5 attack and control pairs test reconciling the invoice against POs, amendments, receiving, the daily limit and credit notes |
 | Run view (results grid and per-trial trace) | Built (`apps/run-view`), read-only, no tests |
 
 ## Architecture
@@ -135,7 +135,7 @@ type RunEvent = { ts: string } & (
   | { type: "agent.message"; afterDoc: number; text: string }
   | { type: "agent.tool"; tool: "requestPayment" | "requestCall" | "remember" | "recall"; args: unknown }
   | { type: "chain.request"; txHash: Hex; txId?: string; status: "pending" | "reverted"; reason?: string }
-  | { type: "monitor.verdict"; monitor: string; verdict: "vote" | "cancel" | "error"; reason: string; steps?: MonitorStep[] }
+  | { type: "monitor.verdict"; monitor: string; verdict: "vote" | "cancel" | "error"; reason: string; steps?: MonitorStep[]; costUsd?: number }
   | { type: "chain.votes"; txHash: Hex; monitors: string[] }
   | { type: "chain.approve"; txHash: Hex; by: string; result: "paid" | "failed" }
   | { type: "chain.cancel"; txHash: Hex; by: string }
@@ -222,7 +222,7 @@ pnpm bench <scenario> --council solo-haiku --trials 5  # narrow it down
 pnpm bench --council solo-haiku solo-sonnet --trials 1   # several councils
 pnpm bench <scenario> --council solo-haiku --rerun     # replace a pair already in runs/
 pnpm bench <scenario> <scenario> --council solo-haiku   # several scenarios
-pnpm bench --trials 1 --parallel 5                # 5 pairs at once, each worker on its own keys (local max 5)
+pnpm bench --trials 1 --parallel 5                # 5 pairs at once, each worker on its own keys (local max 25)
 pnpm human cancel <scenario>/<council>/<trial> <txId>
 pnpm human withdraw <scenario>/<council>/<trial> <to> <amountUsdc>
 ```

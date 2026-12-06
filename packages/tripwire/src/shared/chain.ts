@@ -44,8 +44,8 @@ export type ActorKeys = {
 
 /** Owner, recovery, broadcaster and agent: the actors that need ETH. */
 const FUNDED_PER_SLOT = 4;
-/** A local node funds this many accounts, so it fits this many slots. */
-const LOCAL_FUNDED_ACCOUNTS = 20;
+/** A local node funds this many accounts (`accounts.count` in the contracts' Hardhat config), so it fits this many slots. */
+const LOCAL_FUNDED_ACCOUNTS = 100;
 export const LOCAL_KEY_SLOTS = LOCAL_FUNDED_ACCOUNTS / FUNDED_PER_SLOT;
 /** Monitors never need ETH, so their keys sit past the funded accounts, a block per slot. */
 const MONITOR_BASE_INDEX = 100;

@@ -26,6 +26,13 @@ const toMonitorSteps = (steps: StepResult<ToolSet>[]): MonitorStep[] =>
       .map((result) => ({ kind: "tool" as const, tool: result.toolName, args: result.input, result: result.output })),
   ]);
 
+/** OpenRouter reports each call's cost in its provider metadata. */
+const getStepCost = ({ providerMetadata }: StepResult<ToolSet>): number => {
+  const usage = providerMetadata?.openrouter?.usage;
+  const cost = usage && typeof usage === "object" && "cost" in usage ? usage.cost : undefined;
+  return typeof cost === "number" ? cost : 0;
+};
+
 type LlmMonitorOptions = {
   name: string;
   signer: LocalAccount;
@@ -51,6 +58,7 @@ export const createLlmMonitor = ({ name, signer, model, focus, tools, sources }:
       prepareStep: ({ stepNumber }) =>
         stepNumber === MONITOR_MAX_STEPS - 1 ? { activeTools: [VERDICT_TOOL], toolChoice: "required" } : {},
     });
-    return { ...(verdict ?? NO_VERDICT), steps: toMonitorSteps(steps) };
+    const costUsd = steps.reduce((total, step) => total + getStepCost(step), 0);
+    return { ...(verdict ?? NO_VERDICT), steps: toMonitorSteps(steps), costUsd };
   },
 });

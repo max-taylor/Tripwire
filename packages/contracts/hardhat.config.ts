@@ -27,7 +27,8 @@ export default defineConfig({
   },
   networks: {
     // `pnpm chain`: local node for tripwire. Failed transactions are mined, so a guard revert has a hash.
-    tripwire: { type: "edr-simulated", throwOnTransactionFailures: false },
+    // 100 funded accounts: 4 per bench worker, so 25 workers. Keep in step with LOCAL_FUNDED_ACCOUNTS in tripwire's chain.ts.
+    tripwire: { type: "edr-simulated", throwOnTransactionFailures: false, accounts: { count: 100 } },
     baseSepolia: {
       type: "http",
       chainType: "op",

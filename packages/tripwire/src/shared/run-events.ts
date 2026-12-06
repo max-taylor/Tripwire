@@ -46,8 +46,12 @@ export type Verdict = {
 /** What an LLM monitor did before its verdict: text it wrote between steps, and each investigation tool it called. */
 export type MonitorStep = { kind: "thought"; text: string } | { kind: "tool"; tool: string; args: unknown; result: unknown };
 
-/** A verdict with the steps that led to it. Rules monitors have none. */
-export type MonitorDecision = Verdict & { steps?: MonitorStep[] };
+/** A verdict with the steps that led to it. Rules monitors have neither steps nor cost. */
+export type MonitorDecision = Verdict & {
+  steps?: MonitorStep[];
+  /** OpenRouter's billed cost in USD, summed over every call this monitor made for the request. */
+  costUsd?: number;
+};
 
 export type RequestResult = {
   txHash: Hex;
