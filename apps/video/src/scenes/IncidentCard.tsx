@@ -43,7 +43,7 @@ export const IncidentCard = ({ from, countFrom, eyebrow, title, loss, children }
         {title}
       </div>
       <div style={{ minHeight: 200 }}>{children}</div>
-      <div className="display" style={{ fontSize: 96, color: "var(--miss)", opacity: frame >= countFrom ? 1 : 0 }}>
+      <div className="display" style={{ fontSize: 96, color: "var(--miss)", textShadow: "var(--glow-miss)", opacity: frame >= countFrom ? 1 : 0 }}>
         {loss.format(lost)}
       </div>
     </div>

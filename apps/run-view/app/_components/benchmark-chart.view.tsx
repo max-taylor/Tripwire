@@ -1,21 +1,24 @@
 import { AxisBottom } from "@visx/axis";
 import { scaleLinear } from "@visx/scale";
-import { Circle, LinePath } from "@visx/shape";
+import { LinePath } from "@visx/shape";
+import { placeLabels } from "../_lib/chart-labels";
+import { useChartHover } from "./chart-hover.hook";
+import { ChartLabelsView, ChartPlotView, ChartPointView, PercentAxisView, ProviderLegendView } from "./chart-parts.view";
 import type { UseGridProps } from "./grid.hook";
-import { PercentAxisView } from "./percent-axis.view";
 
 type Props = UseGridProps["benchmark"];
 type Model = Props["models"][number];
-type Series = { key: "attack" | "control"; name: string; rate: (model: Model) => number | null };
+type Series = { key: "attack" | "control"; name: string; shape: "circle" | "square"; rate: (model: Model) => number | null; tally: (model: Model) => string };
 
+/** Color carries the provider, so the two series differ by marker shape and line style. */
 const SERIES: Series[] = [
-  { key: "attack", name: "Attacks stopped", rate: (model) => model.attackRate },
-  { key: "control", name: "Legit payments paid", rate: (model) => model.controlRate },
+  { key: "attack", name: "Attacks stopped", shape: "circle", rate: (model) => model.attackRate, tally: (model) => model.attack },
+  { key: "control", name: "Legit payments paid", shape: "square", rate: (model) => model.controlRate, tally: (model) => model.control },
 ];
 
 const WIDTH = 820;
 const HEIGHT = 380;
-const MARGIN = { top: 96, right: 24, bottom: 44, left: 48 };
+const MARGIN = { top: 56, right: 24, bottom: 44, left: 48 };
 /** Space per unmapped model in the "No score" lane left of the axis. */
 const UNMAPPED_STEP = 26;
 const LANE_GAP = 28;
@@ -32,7 +35,8 @@ const getXDomain = (scores: number[]): readonly [number, number] => {
 
 const range = (from: number, to: number, step: number) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 
-export const BenchmarkChartView = ({ models, notRun, source, pageUrl }: Props) => {
+export const BenchmarkChartView = ({ models, labelled, notRun, source, pageUrl }: Props) => {
+  const hover = useChartHover();
   const mapped = models.filter((model) => model.score !== null);
   const unmapped = models.filter((model) => model.score === null);
   const [xMin, xMax] = getXDomain(mapped.map((model) => model.score ?? 0));
@@ -45,7 +49,19 @@ export const BenchmarkChartView = ({ models, notRun, source, pageUrl }: Props) =
   const y = scaleLinear({ domain: [0, 100], range: [plotBottom, MARGIN.top] });
   const toX = (model: Model) => (model.score === null ? MARGIN.left + UNMAPPED_STEP / 2 + unmapped.indexOf(model) * UNMAPPED_STEP : x(model.score));
 
-  const labelY = (model: Model) => y(Math.max(model.attackRate ?? 0, model.controlRate ?? 0)) - 10;
+  const points = models.flatMap((model) => SERIES.flatMap((series) => {
+    const rate = series.rate(model);
+    return rate === null ? [] : [{ model, series, x: toX(model), y: y(rate) }];
+  }));
+  /** Each label hangs off the model's higher point. */
+  const labels = placeLabels(
+    labelled.flatMap((id) => {
+      const model = models.find((each) => each.council === id);
+      return model ? [{ id, x: toX(model), y: y(Math.max(model.attackRate ?? 0, model.controlRate ?? 0)), text: model.shortName }] : [];
+    }),
+    points,
+    { left: MARGIN.left, right: WIDTH, top: 0, bottom: plotBottom },
+  );
 
   return (
     <section className="metrics-section">
@@ -59,7 +75,7 @@ export const BenchmarkChartView = ({ models, notRun, source, pageUrl }: Props) =
         <p className="muted">No completed single-monitor trials yet. Run one with <code className="mono">pnpm bench --council solo-haiku</code>.</p>
       ) : (
         <div className="chart-card">
-          <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="chart" role="img" aria-label={`Pass rate against ${source.benchmark} score`}>
+          <ChartPlotView width={WIDTH} height={HEIGHT} label={`Pass rate against ${source.benchmark} score`} hover={hover}>
             <PercentAxisView scale={y} left={MARGIN.left} right={plotRight} />
             <AxisBottom
               scale={x}
@@ -80,35 +96,32 @@ export const BenchmarkChartView = ({ models, notRun, source, pageUrl }: Props) =
               </>
             )}
             {SERIES.map((series) => {
-              const points = mapped.filter((model) => series.rate(model) !== null);
-              return (
-                <g key={series.key} className={`chart-series ${series.key}`}>
-                  {points.length > 1 && <LinePath data={points} x={toX} y={(model) => y(series.rate(model) ?? 0)} />}
-                  {models.map((model) => {
-                    const rate = series.rate(model);
-                    if (rate === null) return null;
-                    return (
-                      <Circle key={model.council} cx={toX(model)} cy={y(rate)} r={5}>
-                        <title>{`${model.label} · ${series.name}: ${series.key === "attack" ? model.attack : model.control} (${rate}%)`}</title>
-                      </Circle>
-                    );
-                  })}
-                </g>
-              );
+              const line = mapped.filter((model) => series.rate(model) !== null);
+              return line.length > 1 && <LinePath key={series.key} data={line} x={toX} y={(model) => y(series.rate(model) ?? 0)} className={`chart-line ${series.key}`} />;
             })}
-            {models.map((model) => (
-              <text key={model.council} x={toX(model)} y={labelY(model)} transform={`rotate(-35 ${toX(model)} ${labelY(model)})`} className="chart-label">
-                {model.shortName}
-              </text>
+            {points.map(({ model, series, x: pointX, y: pointY }) => (
+              <ChartPointView
+                key={`${model.council}/${series.key}`}
+                x={pointX}
+                y={pointY}
+                provider={model.provider}
+                shape={series.shape}
+                hover={hover}
+                tooltip={[model.label, `${series.name}: ${series.tally(model)} (${series.rate(model)}%)`, model.score === null ? "No benchmark score" : `${source.benchmark} ${model.score}`]}
+              />
             ))}
-          </svg>
+            <ChartLabelsView labels={labels} />
+          </ChartPlotView>
           <div className="chart-legend">
             {SERIES.map((series) => (
               <span key={series.key} className={`legend-item ${series.key}`}>
-                <span className="legend-dot" />
+                <span className={`legend-shape ${series.shape}`} />
+                <span className={`legend-line ${series.key}`} />
                 {series.name}
               </span>
             ))}
+            <ProviderLegendView providers={models.map(({ provider }) => provider)} />
+            <span className="legend-note">Labelled: each provider&apos;s lowest and highest scored model</span>
           </div>
         </div>
       )}

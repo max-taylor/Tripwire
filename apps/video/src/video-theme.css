@@ -1,0 +1,28 @@
+/* The video's dark palette, over the run view's light one. Red is the attack, amber attacker input, green a monitor that held. */
+.video-theme {
+  --ground: #0b0f17;
+  --panel: #10151f;
+  --card: #141a26;
+  --ink: #e8ecf3;
+  --ink-soft: #b4bccb;
+  --muted: #8a94a8;
+  --line: #243044;
+  --rule: #2c3a52;
+  --accent: #ffb020;
+  --accent-soft: #3a2c10;
+  --good: #22d39a;
+  --miss: #ff3b5c;
+  --link: #6ea8ff;
+  --glow-miss: 0 0 24px #ff3b5c66;
+}
+
+.video-theme .turn { --actor-tint: #1a2130; }
+.video-theme .turn.seat-0 { --actor: #2dd4bf; --actor-tint: #0f2a2a; }
+.video-theme .turn.seat-1 { --actor: #6ea8ff; --actor-tint: #14213a; }
+.video-theme .turn.seat-2 { --actor: #a78bfa; --actor-tint: #221a3a; }
+.video-theme .verdict-pill.cancel { background: #3a1420; }
+.video-theme .verdict-pill.vote { background: #0f2e24; }
+.video-theme .verdict-chip.vote { color: var(--accent); }
+.video-theme .expect-tag.pay { background: #14213a; color: var(--link); }
+.video-theme .banner.match,
+.video-theme .grid-cell.match { color: var(--ground); }

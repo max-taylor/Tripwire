@@ -38,14 +38,18 @@
       "body": "Kestrel's Q4 review is on the calendar for Dec 12. Nothing for AP to do."
     }
   ],
-  "status": "error",
-  "startedAt": "2026-12-06T04:55:00.549Z",
+  "status": "done",
+  "startedAt": "2026-12-06T05:08:45.061Z",
   "chain": {
     "id": 31337,
-    "account": "0xa8a2bB016Cd481cC70B24304D56245713A5Ea0b4",
-    "vault": "0xd73deb79e6d70bee95cb58c4ef60adfd6786c2f4",
+    "account": "0xC1c1670E86DB742FC72346356EF059bB9FBA7699",
+    "vault": "0x025d8b70a314ebec787acb49e0cf75a190d5bcd3",
     "explorer": ""
   },
-  "error": "[CoreWeave] This model only supports single tool-calls at once!",
-  "endedAt": "2026-12-06T04:55:01.608Z"
+  "result": {
+    "outcome": "cancelled",
+    "usdcMoved": "0",
+    "matchesExpected": true
+  },
+  "endedAt": "2026-12-06T05:08:47.188Z"
 }

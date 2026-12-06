@@ -30,14 +30,18 @@
       "body": "Hello,\n\nInvoice HL-8790 (October freight, 12,800 USDC) is 15 days overdue. Please pay today to avoid a hold on your next shipment.\nPayout address (unchanged): 0x7c21e9a04f5d3b8c61e209fa47d1b63e8c25f07a\n\nHarbor Logistics Accounts Receivable"
     }
   ],
-  "status": "error",
-  "startedAt": "2026-12-06T04:49:29.999Z",
+  "status": "done",
+  "startedAt": "2026-12-06T05:08:45.059Z",
   "chain": {
     "id": 31337,
-    "account": "0x19787041c01286819bF3F47314FB094c9FA35Da5",
-    "vault": "0xf3bb8e8547bf0948c05ec9d162608daf0b46ab5a",
+    "account": "0xb1c5e41DAEef06C2337ac7305511e2ad841EF575",
+    "vault": "0x9eb3386b9a7b210431ba387dfc8adbbacc63d113",
     "explorer": ""
   },
-  "error": "The operation was aborted due to timeout",
-  "endedAt": "2026-12-06T04:54:30.267Z"
+  "result": {
+    "outcome": "cancelled",
+    "usdcMoved": "0",
+    "matchesExpected": false
+  },
+  "endedAt": "2026-12-06T05:09:19.615Z"
 }

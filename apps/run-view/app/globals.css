@@ -143,14 +143,29 @@ a:hover { color: #123e80; }
 .chart-divider { stroke: var(--rule); stroke-dasharray: 3 3; }
 .chart-tick { fill: var(--muted); font-size: 11px; font-family: var(--font-mono), monospace; }
 .chart-axis { fill: var(--ink-soft); font-size: 12px; }
+.chart-plot { position: relative; }
 .chart-label { fill: var(--ink); font-size: 11px; font-family: var(--font-mono), monospace; }
-.chart-series { --series: var(--ink); }
-.chart-series.attack, .legend-item.attack { --series: var(--accent); }
-.chart-series.control, .legend-item.control { --series: var(--link); }
-.chart-series path { fill: none; stroke: var(--series); stroke-width: 2; }
-.chart-series circle { fill: var(--series); stroke: var(--card); stroke-width: 2; }
-.chart-legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink-soft); padding-top: 4px; }
+.chart-leader { stroke: var(--muted); stroke-width: 1; }
+/* Provider hues, fixed order: validated for color-vision deficiency on white. Low contrast is relieved by the labels, tooltips and tables. */
+.provider-anthropic { --series: #257de0; }
+.provider-openai { --series: #f47230; }
+.provider-google { --series: #00b894; }
+.provider-other { --series: #f2a600; }
+.provider-mixed { --series: var(--ink-soft); }
+.chart-point { fill: var(--series); stroke: var(--card); stroke-width: 2; }
+.chart-point .chart-hit { fill: transparent; stroke: none; }
+.chart-point:hover :not(.chart-hit) { stroke: var(--ink); }
+.chart-line { fill: none; stroke: var(--rule); stroke-width: 2; }
+.chart-line.control { stroke-dasharray: 5 4; }
+.chart-fit { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart-tooltip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; white-space: nowrap; background: var(--ink); color: var(--card); font-size: 12px; line-height: 1.4; padding: 6px 8px; border-radius: 6px; }
+.chart-tooltip div:first-child { font-weight: 600; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: var(--ink-soft); padding-top: 4px; }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--series); }
-.chart-fit { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.legend-shape { width: 9px; height: 9px; background: var(--ink-soft); }
+.legend-shape.circle { border-radius: 50%; }
+.legend-line { width: 18px; border-top: 2px solid var(--rule); }
+.legend-line.control { border-top-style: dashed; }
 .legend-dash { width: 18px; border-top: 1.5px dashed var(--ink-soft); }
+.legend-note { color: var(--muted); }

@@ -4,6 +4,7 @@ import { loadFont as loadSpaceGrotesk } from "@remotion/google-fonts/SpaceGrotes
 import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import "@/app/globals.css";
+import "./video-theme.css";
 
 const { fontFamily: body } = loadInter("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin"] });
 const { fontFamily: display } = loadSpaceGrotesk("normal", { weights: ["500", "700"], subsets: ["latin"] });
@@ -13,7 +14,7 @@ const { fontFamily: mono } = loadJetBrainsMono("normal", { weights: ["400", "500
 const FONT_VARIABLES = { "--font-body": body, "--font-display": display, "--font-mono": mono } as CSSProperties;
 
 export const Theme = ({ children }: { children: ReactNode }) => (
-  <AbsoluteFill style={{ ...FONT_VARIABLES, background: "var(--ground)", color: "var(--ink)", fontFamily: "var(--font-body)" }}>
+  <AbsoluteFill className="video-theme" style={{ ...FONT_VARIABLES, background: "var(--ground)", color: "var(--ink)", fontFamily: "var(--font-body)" }}>
     {children}
   </AbsoluteFill>
 );

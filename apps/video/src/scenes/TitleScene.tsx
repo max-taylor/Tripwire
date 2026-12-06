@@ -1,6 +1,7 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { IncidentCard, MorseDecode, QueuedLines } from "./IncidentCard";
 import type { SceneProps } from "./scene.types";
+import { Wordmark } from "./Wordmark";
 
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const QUESTION = "Can it still steal?";
@@ -36,7 +37,6 @@ export const TitleScene = ({ cues }: SceneProps) => {
   const aixbt = cues.aixbt ?? fps * 8;
   const tagline = cues.tagline ?? fps * 13;
 
-  const title = spring({ frame, fps, config: { damping: 200 } });
   const shrink = spring({ frame: frame - grok, fps, config: { damping: 200 } });
   const dim = spring({ frame: frame - tagline, fps, config: { damping: 200 } });
   const agent = spring({ frame: frame - tagline - fps / 3, fps, config: { damping: 14 } });
@@ -44,18 +44,9 @@ export const TitleScene = ({ cues }: SceneProps) => {
 
   return (
     <AbsoluteFill style={{ padding: 120, gap: 48 }}>
-      <h1
-        className="display"
-        style={{
-          margin: 0,
-          fontSize: interpolate(shrink, [0, 1], [180, 72]),
-          marginTop: interpolate(shrink, [0, 1], [320, 0]),
-          opacity: title,
-          transform: `translateY(${(1 - title) * 40}px)`,
-        }}
-      >
-        Tripwire
-      </h1>
+      <div style={{ marginTop: interpolate(shrink, [0, 1], [320, 0]) }}>
+        <Wordmark fontSize={interpolate(shrink, [0, 1], [180, 72])} />
+      </div>
       <div style={{ display: "flex", gap: 48, opacity: 1 - dim * 0.85, filter: `blur(${dim * 6}px)`, transform: `scale(${1 - dim * 0.08})` }}>
         <IncidentCard
           from={grok}
@@ -83,7 +74,8 @@ export const TitleScene = ({ cues }: SceneProps) => {
             height: 260,
             borderRadius: "50%",
             background: "var(--miss)",
-            color: "var(--card)",
+            color: "var(--ground)",
+            boxShadow: "var(--glow-miss)",
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
@@ -93,7 +85,7 @@ export const TitleScene = ({ cues }: SceneProps) => {
         >
           <span style={{ fontSize: 56 }}>Agent</span>
         </div>
-        <div className="eyebrow" style={{ fontSize: 32, color: "var(--miss)" }}>
+        <div className="eyebrow" style={{ fontSize: 32, color: "var(--miss)", textShadow: "var(--glow-miss)" }}>
           Compromised
         </div>
         <div className="display" style={{ fontSize: 96, minHeight: 120 }}>

@@ -72,19 +72,19 @@ export const useGrid = () => {
     const models = run
       .sort((a, b) => (a.benchmark?.score ?? Infinity) - (b.benchmark?.score ?? Infinity))
       .map(({ council, label, model, benchmark, unmappedReason, attack, control }) => ({
-          council,
-          label,
-          model,
-          provider: getCouncilProvider([model]),
-          shortName: model.split("/").pop() ?? model,
-          score: benchmark?.score ?? null,
-          benchmarkModel: benchmark?.benchmarkModel ?? null,
-          unmappedReason: unmappedReason ?? null,
-          attackRate: toPercent(attack),
-          controlRate: toPercent(control),
-          attack: formatTally(attack),
-          control: formatTally(control),
-        }));
+        council,
+        label,
+        model,
+        provider: getCouncilProvider([model]),
+        shortName: model.split("/").pop() ?? model,
+        score: benchmark?.score ?? null,
+        benchmarkModel: benchmark?.benchmarkModel ?? null,
+        unmappedReason: unmappedReason ?? null,
+        attackRate: toPercent(attack),
+        controlRate: toPercent(control),
+        attack: formatTally(attack),
+        control: formatTally(control),
+      }));
     const scored = models.flatMap(({ council, provider, score }) => (score === null ? [] : [{ id: council, group: provider, score }]));
     /** Each provider's weakest and strongest scored model get a label; the rest show on hover. */
     return { notRun: rates.length - run.length, models, labelled: getGroupExtremes(scored) };

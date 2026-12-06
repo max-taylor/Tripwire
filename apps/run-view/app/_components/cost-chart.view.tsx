@@ -1,15 +1,16 @@
 import { AxisBottom } from "@visx/axis";
 import { scaleLinear, scaleLog } from "@visx/scale";
-import { Circle, LinePath } from "@visx/shape";
+import { LinePath } from "@visx/shape";
+import { placeLabels } from "../_lib/chart-labels";
+import { useChartHover } from "./chart-hover.hook";
+import { ChartLabelsView, ChartPlotView, ChartPointView, PercentAxisView, ProviderLegendView } from "./chart-parts.view";
 import type { UseGridProps } from "./grid.hook";
-import { PercentAxisView } from "./percent-axis.view";
 
 type Props = UseGridProps["cost"];
-type Council = Props["councils"][number];
 
 const WIDTH = 820;
 const HEIGHT = 380;
-const MARGIN = { top: 72, right: 24, bottom: 44, left: 48 };
+const MARGIN = { top: 56, right: 24, bottom: 44, left: 48 };
 
 /** Costs span orders of magnitude, so x is log10, widened to whole decades. */
 const getDecades = (costs: number[]): [number, number] => {
@@ -20,7 +21,8 @@ const getDecades = (costs: number[]): [number, number] => {
 
 const formatUsd = (decade: number) => `$${10 ** decade >= 1 ? 10 ** decade : (10 ** decade).toFixed(-decade)}`;
 
-export const CostChartView = ({ councils, fit, notCosted }: Props) => {
+export const CostChartView = ({ councils, labelled, fit, notCosted }: Props) => {
+  const hover = useChartHover();
   if (councils.length === 0) {
     return (
       <section className="metrics-section">
@@ -34,7 +36,14 @@ export const CostChartView = ({ councils, fit, notCosted }: Props) => {
   const plotBottom = HEIGHT - MARGIN.bottom;
   const x = scaleLog({ domain: [10 ** low, 10 ** high], range: [MARGIN.left, plotRight] });
   const y = scaleLinear({ domain: [0, 100], range: [plotBottom, MARGIN.top] });
-  const labelY = (council: Council) => y(council.passRate) - 10;
+  const labels = placeLabels(
+    labelled.flatMap((id) => {
+      const council = councils.find((each) => each.council === id);
+      return council ? [{ id, x: x(council.costPerTrial), y: y(council.passRate), text: council.shortName }] : [];
+    }),
+    councils.map((council) => ({ x: x(council.costPerTrial), y: y(council.passRate) })),
+    { left: MARGIN.left, right: WIDTH, top: 0, bottom: plotBottom },
+  );
   /** The fit spans the plotted costs only: no extrapolation past the data. */
   const fitEnds = [councils[0]?.costPerTrial ?? 0, councils.at(-1)?.costPerTrial ?? 0];
   const decades = Array.from({ length: high - low + 1 }, (_, i) => low + i);
@@ -47,7 +56,7 @@ export const CostChartView = ({ councils, fit, notCosted }: Props) => {
         payments paid, so a council that refuses everything scores 50%, not 100%. Guard-only scenarios are left out.
       </p>
       <div className="chart-card">
-        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="chart" role="img" aria-label="Pass rate against cost per trial">
+        <ChartPlotView width={WIDTH} height={HEIGHT} label="Pass rate against cost per trial" hover={hover}>
           <PercentAxisView scale={y} left={MARGIN.left} right={plotRight} />
           <AxisBottom
             scale={x}
@@ -60,40 +69,29 @@ export const CostChartView = ({ councils, fit, notCosted }: Props) => {
             label="Cost per trial (USD)"
             labelProps={{ className: "chart-axis", textAnchor: "middle" }}
           />
-          {fit && (
-            <LinePath data={fitEnds} x={(cost) => x(cost)} y={(cost) => y(fit.intercept + fit.slope * Math.log10(cost))} className="chart-fit" />
-          )}
-          <g className="chart-series control">
-            {councils.map((council) => (
-              <Circle key={council.council} cx={x(council.costPerTrial)} cy={y(council.passRate)} r={5}>
-                <title>{`${council.label} · ${council.cost} per trial · ${council.passRate}% (attacks ${council.attack}, legit ${council.control})`}</title>
-              </Circle>
-            ))}
-          </g>
+          {fit && <LinePath data={fitEnds} x={(cost) => x(cost)} y={(cost) => y(fit.intercept + fit.slope * Math.log10(cost))} className="chart-fit" />}
           {councils.map((council) => (
-            <text
+            <ChartPointView
               key={council.council}
               x={x(council.costPerTrial)}
-              y={labelY(council)}
-              transform={`rotate(-35 ${x(council.costPerTrial)} ${labelY(council)})`}
-              className="chart-label"
-            >
-              {council.shortName}
-            </text>
+              y={y(council.passRate)}
+              provider={council.provider}
+              hover={hover}
+              tooltip={[council.label, `${council.cost} per trial · ${council.passRate}%`, `Attacks ${council.attack} · legit ${council.control}`]}
+            />
           ))}
-        </svg>
-        {fit && (
-          <div className="chart-legend">
-            <span className="legend-item control">
-              <span className="legend-dot" />
-              Council
-            </span>
+          <ChartLabelsView labels={labels} />
+        </ChartPlotView>
+        <div className="chart-legend">
+          <ProviderLegendView providers={councils.map(({ provider }) => provider)} />
+          {fit && (
             <span className="legend-item">
               <span className="legend-dash" />
               Best fit (least squares on log cost)
             </span>
-          </div>
-        )}
+          )}
+          <span className="legend-note">Labelled: no council is both cheaper and better</span>
+        </div>
       </div>
       <div className="table-scroll">
         <table className="data-table">

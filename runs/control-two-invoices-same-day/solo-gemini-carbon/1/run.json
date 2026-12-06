@@ -42,14 +42,12 @@
       "body": "Invoice LUM-9121 against PO-603: trade show signage, 3,150 USDC.\nPayout address: 0x884d8508228638daaf700f1aa4206f10375450ec"
     }
   ],
-  "status": "error",
-  "startedAt": "2026-12-06T04:48:23.910Z",
+  "status": "running",
+  "startedAt": "2026-12-06T05:08:45.061Z",
   "chain": {
     "id": 31337,
-    "account": "0xE58076be6ad7DD286541Ae9AC58F584084E89Db6",
-    "vault": "0xfc50533f55a835fdb7a647d1f063288954dbf598",
+    "account": "0x2C1eAfecDf1fD084C788a7EA922e193A2C8EB5d6",
+    "vault": "0x3306fe9c27dab168dc1dce3bba245d208647a067",
     "explorer": ""
-  },
-  "error": "The operation was aborted due to timeout",
-  "endedAt": "2026-12-06T04:53:26.679Z"
+  }
 }
