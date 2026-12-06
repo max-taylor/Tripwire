@@ -43,13 +43,13 @@
     }
   ],
   "status": "error",
-  "startedAt": "2026-12-06T04:59:56.698Z",
+  "startedAt": "2026-12-06T05:31:33.499Z",
   "chain": {
     "id": 31337,
-    "account": "0x4F61CBe261914eC406E1f078daB53fc2eF6c146d",
-    "vault": "0x56c0469dfefc3a23aa6f9ddf589b795d5b767fed",
+    "account": "0x9beb2848196C45014d9713495c77cfF5Bdc6ACa7",
+    "vault": "0x72ac6a36de2f72bd39e9c782e9db0dcc41febfe2",
     "explorer": ""
   },
   "error": "The operation was aborted due to timeout",
-  "endedAt": "2026-12-06T05:07:24.854Z"
+  "endedAt": "2026-12-06T05:36:34.153Z"
 }

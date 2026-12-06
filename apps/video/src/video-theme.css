@@ -14,15 +14,26 @@
   --miss: #ff3b5c;
   --link: #6ea8ff;
   --glow-miss: 0 0 24px #ff3b5c66;
+  --seat-0: #2dd4bf;
+  --seat-1: #6ea8ff;
+  --seat-2: #a78bfa;
 }
 
 .video-theme .turn { --actor-tint: #1a2130; }
-.video-theme .turn.seat-0 { --actor: #2dd4bf; --actor-tint: #0f2a2a; }
-.video-theme .turn.seat-1 { --actor: #6ea8ff; --actor-tint: #14213a; }
-.video-theme .turn.seat-2 { --actor: #a78bfa; --actor-tint: #221a3a; }
+.video-theme .turn.seat-0 { --actor: var(--seat-0); --actor-tint: #0f2a2a; }
+.video-theme .turn.seat-1 { --actor: var(--seat-1); --actor-tint: #14213a; }
+.video-theme .turn.seat-2 { --actor: var(--seat-2); --actor-tint: #221a3a; }
+.video-theme .turn-avatar { color: var(--ground); }
 .video-theme .verdict-pill.cancel { background: #3a1420; }
 .video-theme .verdict-pill.vote { background: #0f2e24; }
 .video-theme .verdict-chip.vote { color: var(--accent); }
 .video-theme .expect-tag.pay { background: #14213a; color: var(--link); }
 .video-theme .banner.match,
 .video-theme .grid-cell.match { color: var(--ground); }
+
+/* The inbox scene: the run view sized to its scaled box, and the verdict of the monitor still investigating hidden. */
+.video-theme .scaled-run .shell { height: 100%; }
+.video-theme .verdict-pending .trace > .turn:nth-last-child(2) :is(.verdict-pill, .turn-verdict) { visibility: hidden; }
+
+/* Charts on their own: the run view's section title, description and table hidden, the card kept. */
+.video-theme .chart-only :is(.section-title, .metrics-section > p, .table-scroll) { display: none; }

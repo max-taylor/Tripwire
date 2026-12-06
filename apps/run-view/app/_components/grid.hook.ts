@@ -4,7 +4,7 @@ import { usePolling } from "@/hooks/use-polling";
 import { ECI_PAGE_URL, ECI_SOURCE, MODEL_BENCHMARKS } from "@/lib/model-benchmarks";
 import { summarizeCell } from "../_lib/grid";
 import { getCouncilProvider } from "../_lib/providers";
-import { countCouncilPasses, fitLogLine, getCostFrontier, getCouncilCosts, getGroupExtremes, getModelPassRates, getMonitorStats, isGuardOnly, shouldPay, type Tally } from "../_lib/metrics";
+import { countCouncilPasses, fitLogLine, getCostFrontier, getCouncilCosts, getGroupExtremes, getModelPassRates, getMonitorStats, getPanelComparison, isGuardOnly, shouldPay, type Tally } from "../_lib/metrics";
 
 const formatTally = ({ count, of }: Tally) => (of === 0 ? "—" : `${count} / ${of}`);
 
@@ -86,13 +86,15 @@ export const useGrid = () => {
         control: formatTally(control),
       }));
     const scored = models.flatMap(({ council, provider, score }) => (score === null ? [] : [{ id: council, group: provider, score }]));
-    /** Each provider's weakest and strongest scored model get a label; the rest show on hover. */
-    return { notRun: rates.length - run.length, models, labelled: getGroupExtremes(scored) };
+    const unscored = models.flatMap(({ council, score }) => (score === null ? [council] : []));
+    /** Each provider's weakest and strongest scored model get a label, then the unscored ones, whose position says nothing. The rest show on hover. */
+    return { notRun: rates.length - run.length, models, labelled: [...getGroupExtremes(scored), ...unscored] };
   }, [data?.rows, data?.councils]);
+
+  const costs = useMemo(() => getCouncilCosts(data?.rows ?? [], data?.councils ?? []), [data?.rows, data?.councils]);
 
   /** Councils with a recorded cost and both kinds of trial, cheapest first. Pass rate is the mean of the attack and control rates. */
   const costCouncils = useMemo(() => {
-    const costs = getCouncilCosts(data?.rows ?? [], data?.councils ?? []);
     const plotted = costs.flatMap(({ council, label, models, attack, control, costPerTrial }) => {
       const attackRate = toPercent(attack);
       const controlRate = toPercent(control);
@@ -116,11 +118,30 @@ export const useGrid = () => {
       fit: fitLogLine(plotted.map(({ costPerTrial, passRate }) => ({ x: costPerTrial, y: passRate }))),
       notCosted: costs.length - plotted.length,
     };
-  }, [data?.rows, data?.councils]);
+  }, [costs]);
+
+  /** Each panel against the cheapest solo council that passed every trial. Pass rate is the mean of the attack and control rates. */
+  const panels = useMemo(() => {
+    const { reference, panels } = getPanelComparison(costs);
+    const toPoint = ({ council, label, models, attack, control, costPerTrial }: (typeof panels)[number]) => ({
+      council,
+      label,
+      shortName: label.replace(/^(Solo|Panel) · /, ""),
+      provider: getCouncilProvider(models),
+      costPerTrial,
+      passRate: Math.round(((toPercent(attack) ?? 0) + (toPercent(control) ?? 0)) / 2),
+      attack: formatTally(attack),
+      control: formatTally(control),
+      cost: `$${costPerTrial.toFixed(4)}`,
+      costShare: reference ? `${Math.round((costPerTrial / reference.costPerTrial) * 100)}% of the reference's cost` : null,
+    });
+    return { reference: reference && toPoint(reference), panels: panels.map(toPoint) };
+  }, [costs]);
 
   return {
     scenarios,
     cost: costCouncils,
+    panels,
     benchmark: { ...benchmarkModels, source: ECI_SOURCE, pageUrl: ECI_PAGE_URL },
     guardScenarios,
     councils,

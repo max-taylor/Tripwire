@@ -1,25 +1,17 @@
-import { AxisBottom } from "@visx/axis";
 import { scaleLinear, scaleLog } from "@visx/scale";
 import { LinePath } from "@visx/shape";
 import { placeLabels } from "../_lib/chart-labels";
 import { useChartHover } from "./chart-hover.hook";
-import { ChartLabelsView, ChartPlotView, ChartPointView, PercentAxisView, ProviderLegendView } from "./chart-parts.view";
+import { ChartLabelsView, ChartPlotView, ChartPointView, CostAxisView, getDecades, PercentAxisView, ProviderLegendView } from "./chart-parts.view";
 import type { UseGridProps } from "./grid.hook";
 
 type Props = UseGridProps["cost"];
 
 const WIDTH = 820;
 const HEIGHT = 380;
+/** Keeps the fit line inside 0–100%. */
+const PLOT_CLIP = "cost-chart-plot";
 const MARGIN = { top: 56, right: 24, bottom: 44, left: 48 };
-
-/** Costs span orders of magnitude, so x is log10, widened to whole decades. */
-const getDecades = (costs: number[]): [number, number] => {
-  const low = Math.floor(Math.log10(Math.min(...costs)));
-  const high = Math.ceil(Math.log10(Math.max(...costs)));
-  return [low, Math.max(high, low + 1)];
-};
-
-const formatUsd = (decade: number) => `$${10 ** decade >= 1 ? 10 ** decade : (10 ** decade).toFixed(-decade)}`;
 
 export const CostChartView = ({ councils, labelled, fit, notCosted }: Props) => {
   const hover = useChartHover();
@@ -46,7 +38,6 @@ export const CostChartView = ({ councils, labelled, fit, notCosted }: Props) => 
   );
   /** The fit spans the plotted costs only: no extrapolation past the data. */
   const fitEnds = [councils[0]?.costPerTrial ?? 0, councils.at(-1)?.costPerTrial ?? 0];
-  const decades = Array.from({ length: high - low + 1 }, (_, i) => low + i);
 
   return (
     <section className="metrics-section">
@@ -58,18 +49,11 @@ export const CostChartView = ({ councils, labelled, fit, notCosted }: Props) => 
       <div className="chart-card">
         <ChartPlotView width={WIDTH} height={HEIGHT} label="Pass rate against cost per trial" hover={hover}>
           <PercentAxisView scale={y} left={MARGIN.left} right={plotRight} />
-          <AxisBottom
-            scale={x}
-            top={plotBottom}
-            tickValues={decades.map((decade) => 10 ** decade)}
-            tickFormat={(_, i) => formatUsd(decades[i] ?? 0)}
-            hideAxisLine
-            hideTicks
-            tickLabelProps={{ className: "chart-tick" }}
-            label="Cost per trial (USD)"
-            labelProps={{ className: "chart-axis", textAnchor: "middle" }}
-          />
-          {fit && <LinePath data={fitEnds} x={(cost) => x(cost)} y={(cost) => y(fit.intercept + fit.slope * Math.log10(cost))} className="chart-fit" />}
+          <CostAxisView scale={x} top={plotBottom} low={low} high={high} />
+          <clipPath id={PLOT_CLIP}>
+            <rect x={MARGIN.left} y={MARGIN.top} width={plotRight - MARGIN.left} height={plotBottom - MARGIN.top} />
+          </clipPath>
+          {fit && <LinePath clipPath={`url(#${PLOT_CLIP})`} data={fitEnds} x={(cost) => x(cost)} y={(cost) => y(fit.intercept + fit.slope * Math.log10(cost))} className="chart-fit" />}
           {councils.map((council) => (
             <ChartPointView
               key={council.council}

@@ -1,6 +1,6 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { CLAMP, progress } from "./animate";
 
-const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const WORD = "Tripwire";
 const LETTER_STAGGER = 3;
 const WIRE_START = 18;
@@ -13,7 +13,7 @@ const TWANG_CYCLES = 4;
 export const Wordmark = ({ fontSize }: { fontSize: number }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const drawn = interpolate(frame, [WIRE_START, WIRE_START + WIRE_FRAMES], [0, 1], { ...CLAMP, easing: (t) => 1 - (1 - t) ** 3 });
+  const drawn = progress(frame, WIRE_START, WIRE_FRAMES);
   const twangAt = frame - WIRE_START - WIRE_FRAMES;
   const decay = interpolate(twangAt, [0, TWANG_FRAMES], [1, 0], CLAMP);
   const twang = Math.sin((twangAt / TWANG_FRAMES) * TWANG_CYCLES * 2 * Math.PI) * TWANG_HEIGHT * decay;

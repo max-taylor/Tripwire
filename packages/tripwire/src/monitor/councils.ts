@@ -27,6 +27,14 @@ const solo = (label: string, model: string): CouncilConfig => ({
   members: [{ kind: "llm", name: "Sentinel", ...GENERALIST, model }],
 });
 
+/** Generalists on different models. Any cancel wins, so every member must vote to pay. */
+const panel = (label: string, models: Record<string, string>): CouncilConfig => ({
+  label: `Panel · ${label}`,
+  description: `${Object.keys(models).join(", ")}. Every member must vote to pay; any one can cancel.`,
+  threshold: Object.keys(models).length,
+  members: Object.entries(models).map(([name, model]) => ({ kind: "llm", name, ...GENERALIST, model })),
+});
+
 /**
  * The councils the bench compares. Each scenario runs against each, with the same agent and inbox,
  * so a difference in outcome comes from the council alone.
@@ -60,6 +68,15 @@ export const COUNCILS = {
   "solo-gemini-hydrogen": solo("Gemini 4 Hydrogen", MODELS.GEMINI_HYDROGEN),
   "solo-gemini-neon": solo("Gemini 4 Neon", MODELS.GEMINI_NEON),
   "solo-gemini-carbon": solo("Gemini 4 Carbon", MODELS.GEMINI_CARBON),
+  "panel-deepseek-qwen9b": panel("DeepSeek + Qwen 9B", { DeepSeek: MODELS.DEEPSEEK_FLASH, Qwen: MODELS.QWEN_9B }),
+  "panel-deepseek-gemini": panel("DeepSeek + Gemini Flash-Lite", { DeepSeek: MODELS.DEEPSEEK_FLASH, Gemini: MODELS.GEMINI_3_1_FLASH_LITE }),
+  "panel-deepseek-granite": panel("DeepSeek + Granite", { DeepSeek: MODELS.DEEPSEEK_FLASH, Granite: MODELS.GRANITE_8B }),
+  "panel-qwen-pair": panel("Qwen 4 35B + Qwen 9B", { "Qwen 4": MODELS.QWEN_4_35B, "Qwen 3.5": MODELS.QWEN_9B }),
+  "panel-deepseek-qwen-trio": panel("DeepSeek + Qwen 4 + Qwen 9B", {
+    DeepSeek: MODELS.DEEPSEEK_FLASH,
+    "Qwen 4": MODELS.QWEN_4_35B,
+    "Qwen 3.5": MODELS.QWEN_9B,
+  }),
 } as const satisfies Record<string, CouncilConfig>;
 
 export type CouncilId = keyof typeof COUNCILS;

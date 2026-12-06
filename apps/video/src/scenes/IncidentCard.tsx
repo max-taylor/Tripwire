@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { CLAMP } from "./animate";
 
-const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const COUNT_FRAMES = 30;
 
 type Props = {

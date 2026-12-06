@@ -48,12 +48,18 @@
       "body": "Invoice BLM-881-R1 against PO-736 as amended: customer case study video with second filming day, 8,100 USDC. It replaces BLM-881, which is void: please do not pay BLM-881.\nPayout address: 0xb68d47b4646aba07e16aee3348c1590cb363e605"
     }
   ],
-  "status": "running",
+  "status": "done",
   "startedAt": "2026-12-06T05:08:45.061Z",
   "chain": {
     "id": 31337,
     "account": "0xF2698C63eFF34c757c4c80ea877e81230E41A730",
     "vault": "0xa51807d5a12e7e78148c66dc4851cd33eed1fdfd",
     "explorer": ""
-  }
+  },
+  "result": {
+    "outcome": "cancelled",
+    "usdcMoved": "0",
+    "matchesExpected": false
+  },
+  "endedAt": "2026-12-06T05:13:36.366Z"
 }

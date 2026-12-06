@@ -1,11 +1,10 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { typeOut } from "./animate";
 import { IncidentCard, MorseDecode, QueuedLines } from "./IncidentCard";
 import type { SceneProps } from "./scene.types";
 import { Wordmark } from "./Wordmark";
 
-const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const QUESTION = "Can it still steal?";
-const FRAMES_PER_CHAR = 2;
 const MORSE_PER_LETTER = 4;
 const QUEUE_GAP = 20;
 
@@ -40,7 +39,6 @@ export const TitleScene = ({ cues }: SceneProps) => {
   const shrink = spring({ frame: frame - grok, fps, config: { damping: 200 } });
   const dim = spring({ frame: frame - tagline, fps, config: { damping: 200 } });
   const agent = spring({ frame: frame - tagline - fps / 3, fps, config: { damping: 14 } });
-  const typed = Math.floor(interpolate(frame, [tagline + fps, tagline + fps + QUESTION.length * FRAMES_PER_CHAR], [0, QUESTION.length], CLAMP));
 
   return (
     <AbsoluteFill style={{ padding: 120, gap: 48 }}>
@@ -89,7 +87,7 @@ export const TitleScene = ({ cues }: SceneProps) => {
           Compromised
         </div>
         <div className="display" style={{ fontSize: 96, minHeight: 120 }}>
-          {QUESTION.slice(0, typed)}
+          {typeOut(QUESTION, frame, tagline + fps)}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { HEIGHT, WIDTH } from "./timeline";
 
-/** At frame `at`, start moving so content point (x, y) sits at the frame's centre, `scale` times its size. */
-export type Shot = { at: number; scale: number; x: number; y: number };
+/** At frame `at`, start moving so content point (x, y) sits at the frame's centre, `scale` times its size, over `frames` (default `MOVE_FRAMES`). */
+export type Shot = { at: number; scale: number; x: number; y: number; frames?: number };
 
 /** Frames each move takes. */
 const MOVE_FRAMES = 24;
@@ -19,7 +19,7 @@ const toKeyframes = (shots: Shot[]) => {
       continue;
     }
     const start = Math.max(shot.at, previous.frame + 1);
-    keyframes.push({ frame: start, shot: previous.shot }, { frame: start + MOVE_FRAMES, shot });
+    keyframes.push({ frame: start, shot: previous.shot }, { frame: start + (shot.frames ?? MOVE_FRAMES), shot });
   }
   return keyframes;
 };
@@ -30,7 +30,7 @@ type Props = { shots: Shot[]; width: number; children: ReactNode };
 export const Camera = ({ shots, width, children }: Props) => {
   const frame = useCurrentFrame();
   const keyframes = toKeyframes(shots);
-  const at = (key: keyof Omit<Shot, "at">) =>
+  const at = (key: "scale" | "x" | "y") =>
     keyframes.length === 1
       ? keyframes[0].shot[key]
       : interpolate(frame, keyframes.map((k) => k.frame), keyframes.map((k) => k.shot[key]), {

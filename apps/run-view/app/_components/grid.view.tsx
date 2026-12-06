@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BenchmarkChartView } from "./benchmark-chart.view";
 import { CostChartView } from "./cost-chart.view";
+import { PanelChartView } from "./panel-chart.view";
 import type { UseGridProps } from "./grid.hook";
 
 type Cell = Pick<UseGridProps["guardScenarios"][number], "score" | "outcomes" | "usdcMoved">;
@@ -13,7 +14,7 @@ const CellContent = ({ score, outcomes, usdcMoved }: Cell) => (
   </>
 );
 
-export const GridView = ({ scenarios, guardScenarios, councils, monitors, benchmark, cost, isLoading, loadError }: UseGridProps) => (
+export const GridView = ({ scenarios, guardScenarios, councils, monitors, benchmark, cost, panels, isLoading, loadError }: UseGridProps) => (
   <main className="grid-page">
     <header className="grid-header">
       <h1 className="display">Tripwire · Attack Bench</h1>
@@ -107,6 +108,8 @@ export const GridView = ({ scenarios, guardScenarios, councils, monitors, benchm
         <BenchmarkChartView {...benchmark} />
 
         <CostChartView {...cost} />
+
+        <PanelChartView {...panels} />
 
         <section className="metrics-section">
           <h2 className="display section-title">Monitors</h2>

@@ -4,8 +4,8 @@ export type PlacedLabel = LabelPoint & {
   labelX: number;
   labelY: number;
   anchor: "start" | "middle" | "end";
-  /** True when the label sits far enough from its point to need a line back to it. */
-  hasLeader: boolean;
+  /** Where a line back to the point ends, at the label's near edge. Null when the label sits beside its point. */
+  leaderTo: { x: number; y: number } | null;
 };
 
 type Box = { left: number; right: number; top: number; bottom: number };
@@ -53,7 +53,9 @@ export const placeLabels = (labels: LabelPoint[], points: { x: number; y: number
       const box = getTextBox(label.x + dx, label.y + dy, label.text, anchor);
       if (!isInside(box, bounds) || taken.some((other) => overlaps(box, other))) continue;
       taken.push(box);
-      return [{ ...label, labelX: label.x + dx, labelY: label.y + dy, anchor, hasLeader }];
+      const leaderX = anchor === "start" ? box.left : anchor === "end" ? box.right : label.x + dx;
+      const leaderY = dy < 0 ? box.bottom : box.top;
+      return [{ ...label, labelX: label.x + dx, labelY: label.y + dy, anchor, leaderTo: hasLeader ? { x: leaderX, y: leaderY } : null }];
     }
     return [];
   });

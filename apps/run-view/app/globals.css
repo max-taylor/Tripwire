@@ -139,12 +139,12 @@ a:hover { color: #123e80; }
 
 .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
 .chart { display: block; width: 100%; height: auto; font-family: var(--font-body), sans-serif; }
-.chart-grid { stroke: var(--line); }
+.chart-grid line { stroke: var(--line); }
 .chart-divider { stroke: var(--rule); stroke-dasharray: 3 3; }
 .chart-tick { fill: var(--muted); font-size: 11px; font-family: var(--font-mono), monospace; }
 .chart-axis { fill: var(--ink-soft); font-size: 12px; }
 .chart-plot { position: relative; }
-.chart-label { fill: var(--ink); font-size: 11px; font-family: var(--font-mono), monospace; }
+.chart-label { fill: var(--ink); font-size: 11px; font-family: var(--font-mono), monospace; paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
 .chart-leader { stroke: var(--muted); stroke-width: 1; }
 /* Provider hues, fixed order: validated for color-vision deficiency on white. Low contrast is relieved by the labels, tooltips and tables. */
 .provider-anthropic { --series: #257de0; }

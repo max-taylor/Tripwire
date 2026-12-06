@@ -1,6 +1,6 @@
-import { AxisLeft } from "@visx/axis";
+import { AxisBottom, AxisLeft } from "@visx/axis";
 import { GridRows } from "@visx/grid";
-import type { scaleLinear } from "@visx/scale";
+import type { scaleLinear, scaleLog } from "@visx/scale";
 import type { ReactNode } from "react";
 import type { PlacedLabel } from "../_lib/chart-labels";
 import { PROVIDERS, type Provider } from "../_lib/providers";
@@ -45,7 +45,7 @@ export const ChartLabelsView = ({ labels }: { labels: PlacedLabel[] }) => (
   <g>
     {labels.map((label) => (
       <g key={label.id}>
-        {label.hasLeader && <line x1={label.x} y1={label.y} x2={label.labelX} y2={label.labelY - 4} className="chart-leader" />}
+        {label.leaderTo && <line x1={label.x} y1={label.y} x2={label.leaderTo.x} y2={label.leaderTo.y} className="chart-leader" />}
         <text x={label.labelX} y={label.labelY} textAnchor={label.anchor} className="chart-label">
           {label.text}
         </text>
@@ -81,3 +81,30 @@ export const ProviderLegendView = ({ providers }: { providers: Provider[] }) => 
     ))}
   </>
 );
+
+/** Costs span orders of magnitude, so x is log10, widened to whole decades. */
+export const getDecades = (costs: number[]): [number, number] => {
+  const low = Math.floor(Math.log10(Math.min(...costs)));
+  const high = Math.ceil(Math.log10(Math.max(...costs)));
+  return [low, Math.max(high, low + 1)];
+};
+
+const formatUsd = (decade: number) => `$${10 ** decade >= 1 ? 10 ** decade : (10 ** decade).toFixed(-decade)}`;
+
+/** The log cost x axis, one tick per decade from 10^low to 10^high. */
+export const CostAxisView = ({ scale, top, low, high }: { scale: ReturnType<typeof scaleLog<number>>; top: number; low: number; high: number }) => {
+  const decades = Array.from({ length: high - low + 1 }, (_, i) => low + i);
+  return (
+    <AxisBottom
+      scale={scale}
+      top={top}
+      tickValues={decades.map((decade) => 10 ** decade)}
+      tickFormat={(_, i) => formatUsd(decades[i] ?? 0)}
+      hideAxisLine
+      hideTicks
+      tickLabelProps={{ className: "chart-tick" }}
+      label="Cost per trial (USD)"
+      labelProps={{ className: "chart-axis", textAnchor: "middle" }}
+    />
+  );
+};

@@ -93,7 +93,7 @@ The UI never talks to the chain or the actors. It reads files. Each actor append
 
 The run view is a Next.js app and only displays results: runs start from the CLI. A route handler reads `runs/`, and every page polls it each second, so a trial in progress shows live.
 
-- `/` is the metrics page: the latest trials on disk. A grid of councils as rows and scenarios as columns, each cell the trials that ended as expected, with fraud stopped and legit paid totals (passes / total) per council. Then a graph of each single-monitor council's attack and control pass rates against its model's published Epoch Capabilities Index score (`apps/run-view/lib/model-benchmarks.ts`; models with no matching ECI result sit in a "No score" lane). Then each council's pass rate (the mean of its attack and control rates) against its mean monitor cost per trial, from the `costUsd` OpenRouter bills on each verdict. Below it, each monitor's right verdicts, votes for fraud, refused legit payments, and how often it was wrong alongside a teammate.
+- `/` is the metrics page: the latest trials on disk. A grid of councils as rows and scenarios as columns, each cell the trials that ended as expected, with fraud stopped and legit paid totals (passes / total) per council. Then a graph of each single-monitor council's attack and control pass rates against its model's published Epoch Capabilities Index score (`apps/run-view/lib/model-benchmarks.ts`; models with no matching ECI result sit in a "No score" lane). Then each council's pass rate (the mean of its attack and control rates) against its mean monitor cost per trial, from the `costUsd` OpenRouter bills on each verdict, with a least-squares line on log cost. Both graphs color points by provider, label only the notable ones (each provider's lowest and highest scored model; the cost frontier) where they fit without overlap, and show the rest on hover. They use visx, which renders plain SVG, so the video renders them the same way. Then each multi-member council's pass rate against its cost, beside the cheapest solo council that passed every trial. Below it, each monitor's right verdicts, votes for fraud, refused legit payments, and how often it was wrong alongside a teammate.
 - `/runs/<scenario>/<council>` is one cell: a row per trial, a column per member with its verdicts and reasons.
 - `/runs/<scenario>/<council>/<trial>` is one trial's trace: the inbox beside a group chat of the agent, the monitors and the chain.
 
@@ -152,8 +152,9 @@ type RunEvent = { ts: string } & (
 | Council | Members | To pay | Tests |
 |---|---|---|---|
 | `solo-*` | One LLM generalist. 28 models: small open families (LFM, Mistral, Llama, Granite, Gemma, Qwen, DeepSeek, GPT-OSS), then Anthropic, OpenAI and Google, each least to most capable | 1 of 1 | How far model capability alone gets one monitor |
+| `panel-*` | 2–3 cheap LLM generalists on different models, picked from the solo runs for low shared misses | All of them (any cancel wins) | Whether cheap models with different blind spots match one costly model |
 
-Monitors are benched alone first. Multi-member councils come next, built from the solo monitors whose misses overlap least.
+Monitors were benched alone first. The `panel-*` councils combine the cheap solo monitors whose misses overlap least.
 
 To add a council, add an entry to `COUNCILS`. The bench, the deploy (MONITOR role size, vault threshold, keys) and the grid's columns all follow from it. Keep the scenarios and the agent the same across councils, so differences in outcome come from the council alone.
 
@@ -234,7 +235,7 @@ Locally, the bench deploys Bloxchain's libraries and a factory itself, and uses 
 
 ### Making the video
 
-`apps/video/script.md` is the voiceover, split into sections. A heading `## <id> <scene>` picks the scene (`title`, `grid`, `benchmark`, `trace:<scenario>/<council>/<trial>`, `text`), and a `[cue]` before a word marks when an animation starts.
+`apps/video/script.md` is the voiceover, split into sections. A heading `## <id> <scene>` picks the scene (`title`, `flow`, `inbox`, `grid`, `benchmark`, `trace:<scenario>/<council>/<trial>`, `text`), and a `[cue]` before a word marks when an animation starts.
 
 ```sh
 # record each section to apps/video/public/audio/<id>.wav (or .m4a, .mp3)

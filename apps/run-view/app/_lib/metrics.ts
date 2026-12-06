@@ -151,7 +151,23 @@ export const getCouncilCosts = (rows: GridRow[], councils: CouncilColumn[]): Cou
     };
   });
 
-export type LogFit = { slope: number; intercept: number };
+type CostedCouncil = CouncilCost & { costPerTrial: number };
+
+const isSaturated = ({ attack, control }: CouncilCost) => attack.count === attack.of && control.count === control.of;
+
+/**
+ * Multi-member councils beside one solo reference: the cheapest solo council that passed every trial, or null if none did.
+ * Only councils with a cost and both kinds of trial count.
+ */
+export const getPanelComparison = (costs: CouncilCost[]): { reference: CostedCouncil | null; panels: CostedCouncil[] } => {
+  const costed = costs.filter((cost): cost is CostedCouncil => cost.costPerTrial !== null && cost.attack.of > 0 && cost.control.of > 0);
+  const [reference = null] = costed
+    .filter((council) => council.models.length === 1 && isSaturated(council))
+    .sort((a, b) => a.costPerTrial - b.costPerTrial);
+  return { reference, panels: costed.filter(({ models }) => models.length > 1) };
+};
+
+export type LogFit ={ slope: number; intercept: number };
 
 /** Least-squares fit of y on log10(x): y ≈ intercept + slope · log10(x). Null below two distinct x values. */
 export const fitLogLine = (points: { x: number; y: number }[]): LogFit | null => {

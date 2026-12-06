@@ -121,7 +121,7 @@ export const BenchmarkChartView = ({ models, labelled, notRun, source, pageUrl }
               </span>
             ))}
             <ProviderLegendView providers={models.map(({ provider }) => provider)} />
-            <span className="legend-note">Labelled: each provider&apos;s lowest and highest scored model</span>
+            <span className="legend-note">Labelled: each provider&apos;s lowest and highest scored model, and unscored models</span>
           </div>
         </div>
       )}
