@@ -4,10 +4,10 @@ import { usePolling } from "@/hooks/use-polling";
 import { summarizeCell } from "@/app/_lib/grid";
 import { describeTrial } from "../_lib/describe-trial";
 
-export type CellTarget = { sweep: string; scenario: string; council: string };
+export type CellTarget = { scenario: string; council: string };
 
-export const useCell = ({ sweep, scenario, council }: CellTarget) => {
-  const { data, loadError } = usePolling<CellDetail>(`/api/runs/${sweep}/${scenario}/${council}`);
+export const useCell = ({ scenario, council }: CellTarget) => {
+  const { data, loadError } = usePolling<CellDetail>(`/api/runs/${scenario}/${council}`);
   const members = data?.council.members;
   const expected = data?.scenario.expected ?? "none";
 
@@ -30,12 +30,12 @@ export const useCell = ({ sweep, scenario, council }: CellTarget) => {
   return {
     title: data?.scenario.title ?? "Loading…",
     summary: data?.scenario.summary,
-    eyebrow: data ? `Sweep ${data.sweep.id.replace("T", " ")} · ${data.council.label} council` : "",
+    eyebrow: data ? `${data.council.label} council` : "",
     expected,
     score: summarizeCell(data?.trials ?? []),
     members: members ?? [],
     trials,
-    gridHref: `/?sweep=${sweep}`,
+    gridHref: "/",
     loadError,
   };
 };

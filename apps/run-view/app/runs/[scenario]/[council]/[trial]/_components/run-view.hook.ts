@@ -5,10 +5,10 @@ import { usePolling } from "@/hooks/use-polling";
 import { getRunPhase } from "../_lib/status";
 import { toTraceTurns } from "../_lib/trace";
 
-export type RunTarget = { sweep: string; scenario: string; council: string; trial: number };
+export type RunTarget = { scenario: string; council: string; trial: number };
 
-export const useRunView = ({ sweep, scenario, council, trial }: RunTarget) => {
-  const path = toRunPath(sweep, scenario, council, trial);
+export const useRunView = ({ scenario, council, trial }: RunTarget) => {
+  const path = toRunPath(scenario, council, trial);
   const detail = usePolling<RunDetail>(`/api/runs/${path}`);
 
   const run = detail.data?.run ?? null;
@@ -25,7 +25,7 @@ export const useRunView = ({ sweep, scenario, council, trial }: RunTarget) => {
     phase: getRunPhase(run),
     trace,
     /** The cell this trial belongs to. */
-    backHref: `/runs/${sweep}/${scenario}/${council}`,
+    backHref: `/runs/${scenario}/${council}`,
     loadError: detail.loadError,
   };
 };

@@ -1,19 +1,13 @@
-import { useRouter } from "next/navigation";
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import type { Grid } from "@/lib/runs.types";
 import { usePolling } from "@/hooks/use-polling";
 import { summarizeCell } from "../_lib/grid";
 import { countCouncilErrors, getMonitorStats, shouldPay, type Tally } from "../_lib/metrics";
 
-/** No sweep in the URL shows the newest, so a bench run just started appears on its own. */
-export type GridTarget = { sweep?: string };
-
 const formatTally = ({ count, of }: Tally) => (of === 0 ? "—" : `${count} / ${of}`);
 
-export const useGrid = ({ sweep }: GridTarget) => {
-  const router = useRouter();
-  const { data, loadError } = usePolling<Grid>(sweep ? `/api/runs?sweep=${encodeURIComponent(sweep)}` : "/api/runs");
-  const sweepId = data?.sweep?.id;
+export const useGrid = () => {
+  const { data, loadError } = usePolling<Grid>("/api/runs");
 
   const scenarios = useMemo(
     () => (data?.rows ?? []).map(({ id, title, expected }) => ({ id, title, expectsPay: shouldPay(expected) })),
@@ -34,12 +28,12 @@ export const useGrid = ({ sweep }: GridTarget) => {
         blockedLegit: formatTally(blockedLegit),
         cells: rows.map((row) => ({
           scenario: row.id,
-          href: `/runs/${sweepId}/${row.id}/${council.id}`,
+          href: `/runs/${row.id}/${council.id}`,
           ...summarizeCell(row.trials[council.id] ?? []),
         })),
       };
     });
-  }, [data?.rows, data?.councils, sweepId]);
+  }, [data?.rows, data?.councils]);
 
   const monitors = useMemo(
     () =>
@@ -56,21 +50,7 @@ export const useGrid = ({ sweep }: GridTarget) => {
     [data?.rows, data?.councils],
   );
 
-  const sweeps = useMemo(
-    () =>
-      (data?.sweeps ?? []).map(({ id, label, status }) => ({
-        id,
-        name: [id.replace("T", " "), label, status === "running" ? "running" : undefined].filter(Boolean).join(" · "),
-      })),
-    [data?.sweeps],
-  );
-
-  const handleSweepChange = useCallback((id: string) => router.push(`/?sweep=${encodeURIComponent(id)}`), [router]);
-
   return {
-    sweeps,
-    selectedSweep: sweepId ?? "",
-    handleSweepChange,
     scenarios,
     councils,
     monitors,

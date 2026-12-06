@@ -16,7 +16,7 @@ const INVESTIGATION_TOOLS = {
     }),
   lookupVendor: (sources: MonitorSources) =>
     tool({
-      description: "Find a registered vendor by exact name, domain or payout address.",
+      description: "Find a registered vendor by exact name, domain or payout address, with any recent change to its payout address.",
       inputSchema: z.object({ query: z.string() }),
       execute: async ({ query }) => findVendor(sources.vendors, query) ?? "No registered vendor matches",
     }),

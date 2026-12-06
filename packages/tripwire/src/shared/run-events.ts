@@ -15,25 +15,10 @@ export type ContextDoc = {
 /** The council a run used, as the UI shows it. */
 export type RunCouncil = { id: string; label: string; threshold: number; members: string[] };
 
-/** Runs live at `runs/<sweep>/<scenario>/<council>/<trial>/`, trials counted from 1. */
-export const toRunPath = (sweep: string, scenario: string, council: string, trial: number) =>
-  `${sweep}/${scenario}/${council}/${trial}`;
-
-/** One `pnpm bench` invocation, at `runs/<id>/sweep.json`. A partial sweep lists only the scenarios and councils it ran. */
-export type Sweep = {
-  /** Its start time, sortable: `2026-12-06T01-02-03`. */
-  id: string;
-  label?: string;
-  scenarios: string[];
-  councils: string[];
-  trials: number;
-  status: "running" | "done";
-  startedAt: string;
-  endedAt?: string;
-};
+/** Runs live at `runs/<scenario>/<council>/<trial>/`, trials counted from 1. A rerun replaces its scenario and council's trials. */
+export const toRunPath = (scenario: string, council: string, trial: number) => `${scenario}/${council}/${trial}`;
 
 export type Run = {
-  sweep: string;
   scenario: string;
   council: RunCouncil;
   trial: number;
@@ -83,8 +68,10 @@ export type RunEventInput =
 
 export type RunEvent = { ts: string } & RunEventInput;
 
+/** What the agent said and called, as a recording or a scenario's script holds it. Chain results are left out. */
+export type AgentEvent = Extract<RunEventInput, { type: "agent.message" | "agent.tool" }>;
+
 export type WriteEvent = (event: RunEventInput) => Promise<void>;
 
-export const SWEEP_FILE = "sweep.json";
 export const RUN_FILE = "run.json";
 export const EVENTS_FILE = "events.jsonl";

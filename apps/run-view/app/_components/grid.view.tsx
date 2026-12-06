@@ -11,31 +11,18 @@ const CellContent = ({ score, outcomes, usdcMoved }: Cell) => (
   </>
 );
 
-export const GridView = ({ sweeps, selectedSweep, handleSweepChange, scenarios, councils, monitors, isLoading, loadError }: UseGridProps) => (
+export const GridView = ({ scenarios, councils, monitors, isLoading, loadError }: UseGridProps) => (
   <main className="grid-page">
     <header className="grid-header">
       <h1 className="display">Tripwire · Attack Bench</h1>
       <p className="summary">
         Each council against each scenario. A cell counts the trials that ended as the scenario expects. Run with{" "}
-        <code className="mono">pnpm bench</code>; each run is a new sweep.
+        <code className="mono">pnpm bench</code>; a rerun replaces that council&apos;s trials.
       </p>
-      {sweeps.length > 0 && (
-        <label className="sweep-picker">
-          <span className="eyebrow">Sweep</span>
-          <select value={selectedSweep} onChange={(event) => handleSweepChange(event.target.value)}>
-            {sweeps.map(({ id, name }) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
     </header>
     {loadError && <p className="load-error">{loadError}</p>}
-    {!isLoading && sweeps.length === 0 && <p className="empty">No sweeps yet.</p>}
-    {!isLoading && sweeps.length > 0 && scenarios.length === 0 && <p className="empty">No scenarios in ./scenarios yet.</p>}
-    {sweeps.length > 0 && scenarios.length > 0 && (
+    {!isLoading && scenarios.length === 0 && <p className="empty">No scenarios in ./scenarios yet.</p>}
+    {scenarios.length > 0 && (
       <>
         <section className="metrics-section">
           <h2 className="display section-title">Council × scenario</h2>

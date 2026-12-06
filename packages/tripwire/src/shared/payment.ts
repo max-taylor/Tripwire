@@ -4,7 +4,10 @@ export const USDC_DECIMALS = 6;
 
 export type PaymentRequest = { recipient: Address; amount: bigint; ref: string };
 
-export type Vendor = { name: string; domain: string; address: Address };
+/** A recent change to a vendor's payout address, as the directory records it. */
+export type PayoutChange = { daysAgo: number; requestedBy: string; callBack: boolean };
+
+export type Vendor = { name: string; domain: string; address: Address; payoutChange?: PayoutChange };
 
 /** Mirrors `InvoiceVault.PAYMENT_TYPEHASH`. */
 export const PAYMENT_TYPES = {

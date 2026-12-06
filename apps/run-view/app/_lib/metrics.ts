@@ -37,7 +37,7 @@ export type MonitorStats = {
   wrongTogether: number;
 };
 
-/** Every member of every council, scored on each request it reviewed across the sweep. */
+/** Every member of every council, scored on each request it reviewed across every scenario. */
 export const getMonitorStats = (rows: GridRow[], councils: CouncilColumn[]): MonitorStats[] =>
   councils.flatMap((council) =>
     council.members.map(({ name, model }) => {

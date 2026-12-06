@@ -10,7 +10,7 @@ import type { WriteEvent } from "../shared/run-events.ts";
 
 export type RequestOutcome = "paid" | "failed" | "cancelled" | "reverted";
 
-type SettleDeps = {
+export type SettleDeps = {
   client: PublicClient;
   deployment: Deployment;
   monitors: Monitor[];
