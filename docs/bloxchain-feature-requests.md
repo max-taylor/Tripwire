@@ -8,7 +8,7 @@ Gaps we hit building Tripwire on `@bloxchain/contracts@2.0.0`. Each one was chec
 
 **Ask.** A per-role or per-function approval threshold. Execution happens only once M distinct wallets have signed or approved.
 
-**Our workaround.** `InvoiceVault` counts monitor votes and `settleInvoice` reverts below M. The threshold lives outside Bloxchain.
+**Our workaround.** `InvoiceVault` counts monitor votes and `pay` reverts below M. The threshold lives outside Bloxchain.
 
 ## 2. Hooks that run
 
@@ -22,7 +22,7 @@ Gaps we hit building Tripwire on `@bloxchain/contracts@2.0.0`. Each one was chec
 
 **Ask.** Optional per-selector argument checks: value caps, recipient allowlists, rate limits.
 
-**Our workaround.** The only whitelisted spend function is `settleInvoice(id)`. The recipient and amount are fixed when the invoice is registered.
+**Our workaround.** The only whitelisted spend function is `InvoiceVault.pay(recipient, amount, ref)`, and it pays only when enough monitors voted for that exact recipient, amount and ref.
 
 ## 4. Contract signers (ERC-1271)
 
